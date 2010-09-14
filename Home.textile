@@ -37,11 +37,15 @@ class Customer
   end
 end
 
-# Some examples how to index relationship to support advanced queries:
+</code>
+</pre>
+h2. Some examples how to index relationship to support advanced queries:
 
-# Example 1
-# 
-# Find customers who have made orders with a total cost above ...
+h3. Example 1
+Find customers who have made orders with a total cost above ...
+
+<pre>
+<code>
 Customer.find("orders.total_cost > 20000")
 
 # Needs index on orders.total_cost:
@@ -63,5 +67,34 @@ end
 
 #etc...
 
+</code>
+</pre>
+
+h3. Example 2
+Find all products that customer with age between 20 & 30 have bought 
+
+<pre>
+<code>
+Product.find('orders.customer.age' => 20..30)
+
+# That will need index on 
+Product.index('order.customer.age')
+
+# Which will generate the following event listener/index updater
+
+Product.update_index_when(PropertyChangedEvent.fired_on(Customer).with_property('age')).for_each_relation(:orders) do |index, customer, relation, order|
+  order.relations(:products).each do |r|
+    index << {:id => "#{product.neo_node_id}.#{relation.neo_relation_id}.#{r.neo_relation_id}", :"orders.customer.age" => order.total_cost}
+  end
+end
+
+Product.update_index_when(RelationshipDeletedEvent.fired_on(Order).with_relation_name('customer')) do |index, order, relation, customer|
+  order.relations(:products).each do |r|
+    product = r.end_node
+    index.delete("#{product.neo_node_id}.#{relation.neo_relation_id}.#{r.neo_relation_id}")
+  end
+end
+
+#etc...
 </code>
 </pre>
