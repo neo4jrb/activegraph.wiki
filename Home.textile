@@ -2,7 +2,9 @@ For documentation see the README.rdoc
 
 I'm currently working on a spike on lucene index for neo relationships.
 
-# Here is an example of Customer-Order-Product relationship
+Here is an example of Customer-Order-Product relationship
+<pre>
+<code>
 
 class Order; end
 class Customer; end
@@ -60,3 +62,6 @@ Customer.update_index_when(RelationshipDeletedEvent.fired_on(Order).with_relatio
 end
 
 #etc...
+
+</code>
+</pre>
