@@ -2,7 +2,7 @@ For documentation see the README.rdoc
 
 I'm currently working on a spike on lucene index for neo relationships.
 
-h2 Customer-Order-Product
+h2. Customer-Order-Product
 
 Here is an example of Customer-Order-Product relationship
 
