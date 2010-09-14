@@ -2,7 +2,10 @@ For documentation see the README.rdoc
 
 I'm currently working on a spike on lucene index for neo relationships.
 
+h2 Customer-Order-Product
+
 Here is an example of Customer-Order-Product relationship
+
 <pre>
 <code>
 
@@ -39,9 +42,14 @@ end
 
 </code>
 </pre>
-h2. Some examples how to index relationship to support advanced queries:
+
+
+h2. Queries
+
+Some examples how to index relationship to support advanced queries:
 
 h3. Example 1
+
 Find customers who have made orders with a total cost above ...
 
 <pre>
@@ -71,6 +79,7 @@ end
 </pre>
 
 h3. Example 2
+
 Find all products that customer with age between 20 & 30 have bought 
 
 <pre>
