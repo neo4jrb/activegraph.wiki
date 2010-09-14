@@ -3,7 +3,8 @@ h1. Spike: DSL for Node and Relationship definitions
 What is the best way of writing a DSL for Node's and Relationships ?
 
 h2. Example Actor-Role-Movie
-See the Java example for neo4j http://wiki.neo4j.org/content/IMDB_The_Domain
+
+See the Java example for neo4j "IMDB":http://wiki.neo4j.org/content/IMDB_The_Domain
 
 Maybe we can express the domain like this:
 
