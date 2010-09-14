@@ -1,3 +1,5 @@
+h1. Lucene Index on Neo Relationship Spike
+
 For documentation see the README.rdoc
 
 I'm currently working on a spike on lucene index for neo relationships.
