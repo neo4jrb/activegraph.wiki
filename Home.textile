@@ -1,4 +1,62 @@
-Welcome to the neo4j.rb wiki!
+For documentation see the README.rdoc
 
-Currently working on Graph Queries
-http://gist.github.com/5801
+I'm currently working on a spike on lucene index for neo relationships.
+
+# Here is an example of Customer-Order-Product relationship
+
+class Order; end
+class Customer; end
+
+class Product
+  include Neo4j::Node
+  properties :product_name
+  properties :units_in_stock
+  properties :unit_price
+  belongs_to :zero_or_more, Order
+end
+
+class Order
+  include Neo4j::Node
+  properties :total_cost
+  properties :dispatched
+  has :one_or_more, Product
+  has :one, Customer
+end
+
+class Customer
+  include Neo4j::Node
+  properties :name      
+  properties :age
+
+  belongs_to :zero_or_more, Order  # contains incoming relationship of type 'orders'
+
+  def to_s
+    "Customer [name=#{name}]"
+  end
+end
+
+# Some examples how to index relationship to support advanced queries:
+
+# Example 1
+# 
+# Find customers who have made orders with a total cost above ...
+Customer.find("orders.total_cost > 20000")
+
+# Needs index on orders.total_cost:
+Customer.index "orders.total_cost"
+
+# Which will generate the following event listener/index updater
+
+Customer.update_index_when(PropertyChangedEvent.fired_on(Order).with_property('total_cost')).for_each_relation(:customer) do |index, order, relation, customer|
+  index << {:id => "#{customer.neo_node_id}.#{relation.neo_relation_id}", :total_cost => order.total_cost}
+end
+
+Customer.update_index_when(RelationshipAddedEvent.fired_on(Order).with_relation_name('customer')) do |index, order, relation, customer|
+  index << {:id => "#{customer.neo_node_id}.#{relation.neo_relation_id}", :total_cost => order.total_cost}
+end
+
+Customer.update_index_when(RelationshipDeletedEvent.fired_on(Order).with_relation_name('customer')) do |index, order, relation, customer|
+  index.delete("#{customer.neo_node_id}.#{relation.neo_relation_id}")
+end
+
+#etc...
