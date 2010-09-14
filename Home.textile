@@ -1,111 +1,47 @@
-h1. Lucene Index on Neo Relationship Spike
+h1. Spike: DSL for Node and Relationship definitions
 
-For documentation see the README.rdoc
+What is the best way of writing a DSL for Node's and Relationships ?
 
-I'm currently working on a spike on lucene index for neo relationships.
+h2. Example Actor-Role-Movie
+See the Java example for neo4j http://wiki.neo4j.org/content/IMDB_The_Domain
 
-h2. Customer-Order-Product
-
-Here is an example of Customer-Order-Product relationship
-
-<pre>
-<code>
-
-class Order; end
-class Customer; end
-
-class Product
-  include Neo4j::Node
-  properties :product_name
-  properties :units_in_stock
-  properties :unit_price
-  belongs_to :zero_or_more, Order
-end
-
-class Order
-  include Neo4j::Node
-  properties :total_cost
-  properties :dispatched
-  has :one_or_more, Product
-  has :one, Customer
-end
-
-class Customer
-  include Neo4j::Node
-  properties :name      
-  properties :age
-
-  belongs_to :zero_or_more, Order  # contains incoming relationship of type 'orders'
-
-  def to_s
-    "Customer [name=#{name}]"
-  end
-end
-
-</code>
-</pre>
-
-
-h2. Queries
-
-Some examples how to index relationship to support advanced queries:
-
-h3. Example 1
-
-Find customers who have made orders with a total cost above ...
+Maybe we can express the domain like this:
 
 <pre>
 <code>
-Customer.find("orders.total_cost > 20000")
 
-# Needs index on orders.total_cost:
-Customer.index "orders.total_cost"
+      class Role
+        include Neo4j::Relation
+        properties :name
+      end
 
-# Which will generate the following event listener/index updater
+      class Actor
+        include Neo4j::Node { 
+        has(:acted_in).zero_or_more(Movie).with_relation(Role)
+      end
 
-Customer.update_index_when(PropertyChangedEvent.fired_on(Order).with_property('total_cost')).for_each_relation(:customer) do |index, order, relation, customer|
-  index << {:id => "#{customer.neo_node_id}.#{relation.neo_relation_id}", :total_cost => order.total_cost}
-end
+      class Movie
+        include Neo4j::Node     
+        properties :title
+        properties :year
+      end
 
-Customer.update_index_when(RelationshipAddedEvent.fired_on(Order).with_relation_name('customer')) do |index, order, relation, customer|
-  index << {:id => "#{customer.neo_node_id}.#{relation.neo_relation_id}", :total_cost => order.total_cost}
-end
+     k_reeves = Actor.new
+     k_reeves = 'Keanu Reeves'
 
-Customer.update_index_when(RelationshipDeletedEvent.fired_on(Order).with_relation_name('customer')) do |index, order, relation, customer|
-  index.delete("#{customer.neo_node_id}.#{relation.neo_relation_id}")
-end
+     matrix = Movie.new
+     matrix.title = 'The Matrix'
+     matrix.year = '1999'
 
-#etc...
+     # There are two ways of connecting those two nodes, k_reeves and matrix
+     # Example 1
+     role = k_reeves.acted_in.new(matrix)
+     role.name = 'neo'
 
-</code>
-</pre>
+    # Example 2
+    k_reeves.acted_in < matrix
+    role = k_reeves.relations(:acted_in).outgoing(matrix)
+    role.name = 'neo'
 
-h3. Example 2
-
-Find all products that customer with age between 20 & 30 have bought 
-
-<pre>
-<code>
-Product.find('orders.customer.age' => 20..30)
-
-# That will need index on 
-Product.index('order.customer.age')
-
-# Which will generate the following event listener/index updater
-
-Product.update_index_when(PropertyChangedEvent.fired_on(Customer).with_property('age')).for_each_relation(:orders) do |index, customer, relation, order|
-  order.relations(:products).each do |r|
-    index << {:id => "#{product.neo_node_id}.#{relation.neo_relation_id}.#{r.neo_relation_id}", :"orders.customer.age" => order.total_cost}
-  end
-end
-
-Product.update_index_when(RelationshipDeletedEvent.fired_on(Order).with_relation_name('customer')) do |index, order, relation, customer|
-  order.relations(:products).each do |r|
-    product = r.end_node
-    index.delete("#{product.neo_node_id}.#{relation.neo_relation_id}.#{r.neo_relation_id}")
-  end
-end
-
-#etc...
 </code>
 </pre>
