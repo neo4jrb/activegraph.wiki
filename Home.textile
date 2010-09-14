@@ -1,4 +1,11 @@
-Maybe I will put my documentation here instead. Testing testing.
+h1. Overview
 
-Nice with some pictures:
+Neo4j.rb is a graph database for JRuby
+It uses the powerful and mature Java libraries Neo4J (www.neo4j.org/)
+
+h2. The advantage if a graph database
+Why a graph database ? 
+Here is a good summary http://www.oscon.com/oscon2009/public/schedule/detail/8364
+Also, another great benefit is "Whiteboard friendly". 
+
 !http://neo4j.org/favicon.ico!
