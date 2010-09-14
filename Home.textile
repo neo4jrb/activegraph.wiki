@@ -1,3 +1,4 @@
 Welcome to the neo4j.rb wiki!
 
-Test Test
+Currently working on Graph Queries
+http://gist.github.com/5801
