@@ -28,7 +28,7 @@ Maybe we can express the domain like this:
       end
 
      k_reeves = Actor.new
-     k_reeves = 'Keanu Reeves'
+     k_reeves.name = 'Keanu Reeves'
 
      matrix = Movie.new
      matrix.title = 'The Matrix'
