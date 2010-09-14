@@ -1,0 +1,4 @@
+Maybe I will put my documentation here instead. Testing testing.
+
+Nice with some pictures:
+!http://neo4j.org/favicon.ico!
