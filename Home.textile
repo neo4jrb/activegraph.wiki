@@ -2,7 +2,7 @@ h1. Overview of Neo4j.rb 1.0.0
 
 Neo4j.rb is a graph database for JRuby
 It uses the powerful and mature Java libraries 
-* [[Neo4j|www.neo4j.org/]] for for persistence and traversal of the graph 
+* [[Neo4j|http://www.neo4j.org/]] for for persistence and traversal of the graph 
 * [[Lucene|http://lucene.apache.org/java/docs/index.html]] for querying and indexing.
 
 Here is an example what you can do:
@@ -24,7 +24,8 @@ andreas.email = Node::Node.new(:work_email => 'a@b')
 andreas.friends << Person.new :name => 'peter'
 
 Employee.senior #=> [andreas]
-Employee.find('name: andreas', :type => :fulltext)
+node = Employee.find('name: andreas', :type => :fulltext)
+node.senior? # => true
 </code></pre>
 
 h2. Basic - Nodes, Properties and Relationships
