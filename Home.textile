@@ -3,7 +3,7 @@ h1. Overview of Neo4j.rb 1.0.0
 Neo4j.rb is a graph database for JRuby
 It uses the powerful and mature Java libraries Neo4J (www.neo4j.org/)
 
-h2. Three Minute Tutorial
+h2. Basic - Nodes, Properties and Relationships
 
 Neo node space consists of three basic elements: nodes, relationships that connect nodes and properties attached
 to both nodes and relationships. All relationships have a type, for example if the node space represents
@@ -93,7 +93,7 @@ Example:
 
 For more info about traversing see the java documetation of filter and prune: [[JavaDoc|http://api.neo4j.org/current/org/neo4j/graphdb/traversal/TraversalDescription.html]]
 
-h3. Indexing
+h2. Indexing
 
 <pre><code class="ruby">
   Neo4j::Transaction.run do
