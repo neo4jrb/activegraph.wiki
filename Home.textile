@@ -23,10 +23,9 @@ Example of creating a Neo4j::Node
     node = Neo4j::Node.new
   end
 </code></pre>
-h3. Transactions
+h3. Transactions.
 
 All Neo4j write operation must be wrapped in a transaction as shown above.
-In all the following examples we assume that the operations are inside an Neo4j transaction.
 Here is one way of creating transaction:
 
 <pre><code class="ruby">
@@ -37,9 +36,9 @@ Here is one way of creating transaction:
 
 For more info [[Neo4j Transactions|http://wiki.neo4j.org/content/Transactions]]
 
-h3. Properties
+h3. Properties.
 
-Example of setting properties
+Example of setting properties.
 
 <pre><code class="ruby">
   Neo4j::Node.new :name=>'foo', :age=>123, :hungry => false, 4 => 3.14
@@ -52,7 +51,8 @@ Example of setting properties
   node[:age] #  => 123
 </code></pre>
 
-h3 Creating Relationships
+h3. Creating Relationships
+
 Example of creating an outgoing Neo4j::Relationship from node1 to node2 of type friends
 
 <pre><code class="ruby">
@@ -64,6 +64,7 @@ Example of creating an outgoing Neo4j::Relationship from node1 to node2 of type 
 </code></pre>
 
 h3. Accessing Relationships
+
 Example of getting relationships
 
 <pre><code class="ruby">
@@ -73,7 +74,7 @@ Example of getting relationships
   node1.rels(:friends).outgoing # => all outgoing relationship of type friends
 </code></pre>
 
-h3. Properties on Relationships
+h4. Properties on Relationships
 Example of setting properties on relationships
 
 <pre><code class="ruby">
@@ -81,3 +82,12 @@ Example of setting properties on relationships
   rel[:since] = 1982
 </code></pre>
 
+h3. Accessing/Traversing Nodes
+
+Example:
+<pre><code class="ruby">
+  node.outgoing(:work).depth(4).filter{|path| path.length == 2}]
+  node.outgoing(:work).depth(4).prune{|path| true}
+</code></pre>
+
+For more info about traversing see the java documetation of filter and prune: [[JavaDoc|http://api.neo4j.org/current/org/neo4j/graphdb/traversal/TraversalDescription.html]]
