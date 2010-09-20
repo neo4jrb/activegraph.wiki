@@ -1,7 +1,31 @@
 h1. Overview of Neo4j.rb 1.0.0
 
 Neo4j.rb is a graph database for JRuby
-It uses the powerful and mature Java libraries Neo4J (www.neo4j.org/)
+It uses the powerful and mature Java libraries 
+* [[Neo4j|www.neo4j.org/]] for for persistence and traversal of the graph 
+* [[Lucene|http://lucene.apache.org/java/docs/index.html]] for querying and indexing.
+
+Here is an example what you can do:
+
+<pre><code class="ruby">
+class Person
+  include Neo4j::NodeMixin
+  has_n :friends
+  property :name
+  index :name, :type => :fulltext
+end
+class Employee < Person
+  has_one :email
+  rule(:senior) {|node| node[:years_employeed] > 5}
+end
+
+andreas = Employee.new :name => 'andreas'
+andreas.email = Node::Node.new(:work_email => 'a@b')
+andreas.friends << Person.new :name => 'peter'
+
+Employee.senior #=> [andreas]
+Employee.find('name: andreas', :type => :fulltext)
+</code></pre>
 
 h2. Basic - Nodes, Properties and Relationships
 
