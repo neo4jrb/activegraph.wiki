@@ -96,9 +96,9 @@ For more info about traversing see the java documetation of filter and prune: [[
 h2. Indexing
 
 <pre><code class="ruby">
+  Neo4j::Node.index :name, :type => :fulltext  # => adds a fulltext lucene index on the property name, (default is exact)
+  ...
   Neo4j::Transaction.run do
-    Neo4j::Node.index :name, :type => :fulltext  # => adds a fulltext lucene index on the property name, (default is exact)
-
     new_node = Neo4j::Node.new :name => 'andreas'
   end  # the indexing now takes place
  
