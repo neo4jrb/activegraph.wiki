@@ -47,7 +47,7 @@ Example of setting properties
   node = Neo4j::Node.new
   node[:name] = 'foo'
   node[:age]  = 123
-  node[:hungry] = false
+  node['hungry'] = false
   node[4] = 3.14
   node[:age] #  => 123
 </code></pre>
@@ -60,31 +60,24 @@ Example of creating an outgoing Neo4j::Relationship from node1 to node2 of type 
   node2 = Neo4j::Node.new
   Neo4j::Relationship.new(:friends, node1, node2)
   # which is same as
-  node1.rels.outgoing(:friends) << node2
+  node1.outgoing(:friends) << node2
 </code></pre>
 
 === Accessing Relationships
 Example of getting relationships
 
 <pre><code class="ruby">
-  node1.rels.empty? # => false
-
-  # The rels method returns an enumeration of relationship objects.
-  # The nodes method on the relationships returns the nodes instead.
-  node1.rels.nodes.include?(node2) # => true
-  
-  node1.rels.first # => the first relationship this node1 has which is between node1 and node2 of any type
-  node1.rels.nodes.first # => node2  first node of any relationship type
-  node2.rels.incoming(:friends).nodes.first # => node1  first node of relationship type 'friends'
-  node2.rels.incoming(:friends).first # => a relationship object between node1 and node2
+  node1.rels # => an Enumerable of all incoming and outgoing relationship of any type
+  node1.rel?  # => true if there are any relationship of any type
+  node1.rels(:friends) # => all relationship of type friends, both incoming and outgoing
+  node1.rels(:friends).outgoing # => all outgoing relationship of type friends
 </code></pre>
 
 === Properties on Relationships
 Example of setting properties on relationships
 
 <pre><code class="ruby">
-  rel = node1.rels.outgoing(:friends).first
+  rel = node1.rels(:friends).outgoing.first  # get the first relationship object 
   rel[:since] = 1982
-  node1.rels.first[:since] # => 1982 (there is only one relationship defined on node1 in this example)
 </code></pre>
 
