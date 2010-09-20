@@ -1,4 +1,4 @@
-h1. Overview
+h1. Overview of Neo4j.rb 1.0.0
 
 Neo4j.rb is a graph database for JRuby
 It uses the powerful and mature Java libraries Neo4J (www.neo4j.org/)
@@ -92,3 +92,19 @@ Example:
 </code></pre>
 
 For more info about traversing see the java documetation of filter and prune: [[JavaDoc|http://api.neo4j.org/current/org/neo4j/graphdb/traversal/TraversalDescription.html]]
+
+h3. Indexing
+
+<pre><code class="ruby">
+  Neo4j::Transaction.run do
+    Neo4j::Node.index :name, :type => :fulltext  # => adds a fulltext lucene index on the property name, (default is exact)
+
+    new_node = Neo4j::Node.new :name => 'andreas'
+  end  # the indexing now takes place
+ 
+  # we can now query using the lucene query syntax
+  Neo4j::Node.find('name: andreas', :type => :fulltext)
+
+</code></pre>    
+
+   
