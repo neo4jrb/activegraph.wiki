@@ -63,7 +63,7 @@ Example of creating an outgoing Neo4j::Relationship from node1 to node2 of type 
   node1.outgoing(:friends) << node2
 </code></pre>
 
-=== Accessing Relationships
+h3. Accessing Relationships
 Example of getting relationships
 
 <pre><code class="ruby">
@@ -73,7 +73,7 @@ Example of getting relationships
   node1.rels(:friends).outgoing # => all outgoing relationship of type friends
 </code></pre>
 
-=== Properties on Relationships
+h3. Properties on Relationships
 Example of setting properties on relationships
 
 <pre><code class="ruby">
