@@ -23,7 +23,7 @@ Example of creating a Neo4j::Node
     node = Neo4j::Node.new
   end
 </code></pre>
-h3. Transactions.
+h3. Transactions
 
 All Neo4j write operation must be wrapped in a transaction as shown above.
 Here is one way of creating transaction:
@@ -36,7 +36,7 @@ Here is one way of creating transaction:
 
 For more info [[Neo4j Transactions|http://wiki.neo4j.org/content/Transactions]]
 
-h3. Properties.
+h3. Properties
 
 Example of setting properties.
 
@@ -75,6 +75,7 @@ Example of getting relationships
 </code></pre>
 
 h4. Properties on Relationships
+
 Example of setting properties on relationships
 
 <pre><code class="ruby">
@@ -87,7 +88,7 @@ h3. Accessing/Traversing Nodes
 Example:
 <pre><code class="ruby">
   node.outgoing(:work).depth(4).filter{|path| path.length == 2}]
-  node.outgoing(:work).depth(4).prune{|path| true}
+  node.outgoing(:work).depth(4).prune{|path| ...}
 </code></pre>
 
 For more info about traversing see the java documetation of filter and prune: [[JavaDoc|http://api.neo4j.org/current/org/neo4j/graphdb/traversal/TraversalDescription.html]]
