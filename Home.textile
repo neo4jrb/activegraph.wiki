@@ -14,18 +14,41 @@ class Person
   property :name
   index :name, :type => :fulltext
 end
+
 class Employee < Person
   has_one :email
-  rule(:senior) {|node| node[:years_employeed] > 5}
+  # Generate accessor methods for node property 'employed_year'
+  property :employed_year
+  
+  # Example of rule which is evaluated in the context of a node 
+  # which will have access to the genereated method 'employed_year'
+  rule(:senior) {employed__year + 10 > Time.now.year}
+  
+  # Example of a rule that will receive the node as a parameter
+  # instead of getting evaluated in a node context
+  rule(:male) {|node| node[:sex] == 'male'}
 end
 
-andreas = Employee.new :name => 'andreas'
+andreas = Employee.new :name => 'andreas', :employed_year => 2001
 andreas.email = Node::Node.new(:work_email => 'a@b')
-andreas.friends << Person.new :name => 'peter'
+andreas.friends << Person.new(:name => 'peter') 
 
-Employee.senior #=> [andreas]
+# Find all senior employees
+Employee.senior #=> [andreas] (an enumerable)
+
+# Find all male senior employees 
+Employee.senior.male #=> [andreas] (an enumerable)
+
+# Example of rule accessors on node instances
+andreas.senior? # => true
+andreas.male?   # => true
+
+# Find All employees with name 'andreas'
 node = Employee.find('name: andreas', :type => :fulltext)
-node.senior? # => true
+
+# Traverse andreas friends friends
+andreas.friends.depth(2) # => an enumerable of friends friends.
+
 </code></pre>
 
 h2. Basic - Nodes, Properties and Relationships
