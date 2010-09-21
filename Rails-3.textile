@@ -1,6 +1,6 @@
 h3. install JRuby
 
-I recommend using [[RVM|http://rvm.beginrescueend.com/]
+I recommend using [[RVM|http://rvm.beginrescueend.com/]]
 
 
 h3. Install Rails
