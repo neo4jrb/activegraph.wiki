@@ -19,7 +19,10 @@ Add the following line to your Gemfile
 <pre>
 gem 'neo4j', '1.0.0.beta.1'
 </pre>
+
 h3. Create app
+<pre>
 rails new neo4j-rails-example -m http://jruby.org/rails3.rb
 cd neo4j-rails-example
 rails generate scaffold actor -o=neo4j
+</pre>
