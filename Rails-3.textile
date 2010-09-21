@@ -1,4 +1,7 @@
-h3. Install Rails for JRuby
+h3. install JRuby
+Use RVM
+
+h3. Install Rails
 
 <pre>
 gem install rails
