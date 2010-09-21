@@ -5,7 +5,7 @@ It uses the powerful and mature Java libraries
 * [[Neo4j|http://www.neo4j.org/]] for for persistence and traversal of the graph 
 * [[Lucene|http://lucene.apache.org/java/docs/index.html]] for querying and indexing.
 
-Here is an example what you can do:
+Here is an example of what you can do:
 
 <pre><code class="ruby">
 class Person
