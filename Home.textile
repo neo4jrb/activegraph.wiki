@@ -12,46 +12,62 @@ class Person
   include Neo4j::NodeMixin
   has_n :friends
   property :name
+  property :born
   index :name, :type => :fulltext
+  
+  rule(:senior, :trigger => :readers){ born < 1950}
+  rule(:loner){ friends.count == 0}
+  rule(:socialite){ friends.count > 1}  
 end
 
-class Employee < Person
-  has_one :email
-  # Generate accessor methods for node property 'employed_year'
-  property :employed_year
+class NewsStory
+  include Neo4j::NodeMixin
+  property :title
+  property :text
+  has_n :readers
   
-  # Example of rule which is evaluated in the context of a node 
-  # which will have access to the genereated method 'employed_year'
-  rule(:senior) {employed__year + 10 > Time.now.year}
+  # a rule for which story has more then 1 senior reader
+  rule(:senior_readers) { readers.find_all{|person| person.senior?}.size > 1_}
   
-  # Example of a rule that will receive the node as a parameter
-  # instead of getting evaluated in a node context
-  rule(:male) {|node| node[:sex] == 'male'}
-end
+  # a rule for which story has more then 1 loner
+  rule(:loner_readers) { readers.find_all{|person| person.loner?}.size > 1_}
+end  
 
-andreas = Employee.new :name => 'andreas', :employed_year => 2001
-andreas.email = Node::Node.new(:work_email => 'a@b')
-andreas.friends << Person.new(:name => 'peter') 
+# Create two persons
+jimmy = Person.new(:name => 'jimmy', :born => 1940)
+james = Person.new(:name => 'james', :born => 1980) 
 
-# Find all senior employees
-Employee.senior #=> [andreas] (an enumerable)
+# James thinks he is a friend of Jimmy, but Jimmy does not consider James as his friend
+james.friends << jimmy
 
-# Find all male senior employees 
-Employee.senior.male #=> [andreas] (an enumerable)
+# Create a news story
+neo_news = NewsStory.new :title=>"Neo4j News"
 
-# Example of rule accessors on node instances
-andreas.senior? # => true
-andreas.male?   # => true
+# Add readers for the Neo News story
+neo_news.readers << jimmy << james
 
-# Find All employees with name 'andreas'
-node = Employee.find('name: andreas', :type => :fulltext)
+# Create another news story
+ruby_news = NewsStory.new :title=>"Ruby News"
+
+ruby_news.readers << james
+
+# Find all people being senior
+Person.senior #=> [jimmy] (an enumerable)
+
+# Find all News Stories which have loners as readers (jimmy is a loner)
+jimmy.loner? # => true
+james.loner? # => false
+NewsStory.loner_readers # => [ruby_news] since only jimmy is reader of that news
+
+
+# Find person named 'andreas'
+jimmy = Person.find('name: andreas', :type => :fulltext)
 
 # Traverse andreas friends friends
 andreas.friends.depth(2) # => an enumerable of friends friends.
 
 </code></pre>
 
-h2. Basic - Nodes, Properties and Relationships
 
 Neo node space consists of three basic elements: nodes, relationships that connect nodes and properties attached
 to both nodes and relationships. All relationships have a type, for example if the node space represents
