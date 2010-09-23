@@ -13,7 +13,7 @@ Here are some examples of what you can do:
 
 h2. Content
 
-* [[Why a Graph Database|Why-a-Graph-Database-%3F]]
+* [[Why a Graph Database|Why-a-Graph-Database]]
 * [[Installation|Installation]]
 * [[Basic - Nodes, Properties & Relationships| Basic]]
 * [[Ruby Class to Node & Relationship Mapping]Mapping]
