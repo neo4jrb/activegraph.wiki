@@ -16,6 +16,6 @@ h2. Content
 * [[Why a Graph Database|Why-a-Graph-Database]]
 * [[Installation|Installation]]
 * [[Basic - Nodes, Properties & Relationships| Basic]]
-* [[Ruby Class to Node & Relationship Mapping]Mapping]
+* [[Ruby Class to Node & Relationship Mapping|Mapping]]
 * [[Rails|Rails-3]]
 * [[Lucene Queries|Lucene]]
