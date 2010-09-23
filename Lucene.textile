@@ -1,7 +1,7 @@
 h1. Lucene Integration
 
 
-h2. Indexing
+h2. Basic Indexing
 
 <pre><code class="ruby">
   Neo4j::Node.index :name, :type => :fulltext  # => adds a fulltext lucene index on the property name, (default is exact)
@@ -15,4 +15,46 @@ h2. Indexing
 
 </code></pre>    
 
-   
+h2. Indexing and Neo4j::NodeMixin
+
+Indexes can also be declared on your models.
+
+Example:
+
+<pre><code class="ruby">
+  class Person
+    include Neo4j::NodeMixin
+    
+    index :name
+  end
+</code></pre>    
+
+After each transaction finishes the Person will be indexed.
+<pre><code class="ruby">
+  andreas = Person.new :name => 'andreas'
+</code></pre>    
+
+
+The full lucene query syntax is available:
+<pre><code class="ruby">
+  Person.find('name: andreas').first #=> andreas
+</code></pre>    
+
+
+h3. Fulltext
+By default indexes are of type :exact.
+To use a fulltext index provide the :type => :fulltext parameter for both the index and find method.
+Example
+
+<pre><code class="ruby">
+  class Person
+    include Neo4j::NodeMixin
+    
+    index :name, :type => :fulltext
+  end
+</code></pre>    
+
+
+<pre><code class="ruby">
+  Person.find('name: andreas', :type => :fulltext).first #=> andreas
+</code></pre>    
