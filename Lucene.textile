@@ -42,6 +42,7 @@ The full lucene query syntax is available:
 
 
 h3. Fulltext
+
 By default indexes are of type :exact.
 To use a fulltext index provide the :type => :fulltext parameter for both the index and find method.
 Example
