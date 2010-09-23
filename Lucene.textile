@@ -82,14 +82,15 @@ Person.find('email: *@gmail.com', :type => :exact, :sort_by => :email)
 Person.find('email: *@gmail.com', :sort_by => [Neo4j::Desc[:email,:name], Neo4j::Asc[:phone]])
 </code></pre>    
 
-By default fields are sorted as Strings. If you want to sort as integer you have to declare the type first.
+By default fields are sorted as Strings. If you want to sort as integer (Fixnum) you have to declare the type first.
 
 Example:
 
 <pre><code class="ruby">
 class Person
   include Neo4j::NodeMixin
-  index :age, :type => exact, :as => Fixnum
+  property :age, :type => Fixnum
+  index :age, :type => :exact
 </code></pre>    
 
 
