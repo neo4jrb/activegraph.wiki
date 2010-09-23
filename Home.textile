@@ -5,69 +5,17 @@ It uses the powerful and mature Java libraries
 * [[Neo4j|http://www.neo4j.org/]] for for persistence and traversal of the graph 
 * [[Lucene|http://lucene.apache.org/java/docs/index.html]] for querying and indexing.
 
-Here is an example of what you can do:
-
-<pre><code class="ruby">
-class Person
-  include Neo4j::NodeMixin
-  has_n :friends
-  property :name
-  property :born
-  index :name, :type => :fulltext
-  
-  rule(:senior, :trigger => :readers){ born < 1950}
-  rule(:loner){ friends.count == 0}
-  rule(:socialite){ friends.count > 1}  
-end
-
-class NewsStory
-  include Neo4j::NodeMixin
-  property :title
-  property :text
-  has_n :readers
-  
-  # a rule for which story has more then 1 senior reader
-  rule(:senior_readers) { readers.find_all{|person| person.senior?}.size > 1_}
-  
-  # a rule for which story has more then 1 loner
-  rule(:loner_readers) { readers.find_all{|person| person.loner?}.size > 1_}
-end  
-
-# Create two persons
-jimmy = Person.new(:name => 'jimmy', :born => 1940)
-james = Person.new(:name => 'james', :born => 1980) 
-
-# James thinks he is a friend of Jimmy, but Jimmy does not consider James as his friend
-james.friends << jimmy
-
-# Create a news story
-neo_news = NewsStory.new :title=>"Neo4j News"
-
-# Add readers for the Neo News story
-neo_news.readers << jimmy << james
-
-# Create another news story
-ruby_news = NewsStory.new :title=>"Ruby News"
-
-ruby_news.readers << james
-
-# Find all people being senior
-Person.senior #=> [jimmy] (an enumerable)
-
-# Find all News Stories which have loners as readers (jimmy is a loner)
-jimmy.loner? # => true
-james.loner? # => false
-NewsStory.loner_readers # => [ruby_news] since only jimmy is reader of that news
+h2. Examples
+Here are some examples of what you can do
+* [[Rules|http://github.com/andreasronge/neo4j/blob/1.0/example/rules/newsstory.rb]] (experimental)
 
 
-# Find person named 'andreas'
-jimmy = Person.find('name: andreas', :type => :fulltext)
+h2. Content
+* [[Rails|Rails-3]]
+* [[Lucene|Lucene.textile]]
 
-# Traverse andreas friends friends
-andreas.friends.depth(2) # => an enumerable of friends friends.
 
-</code></pre>
-
+h2. Basic - Nodes, Properties and Relationships
 
 Neo node space consists of three basic elements: nodes, relationships that connect nodes and properties attached
 to both nodes and relationships. All relationships have a type, for example if the node space represents
