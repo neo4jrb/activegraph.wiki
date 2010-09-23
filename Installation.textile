@@ -1,1 +1,9 @@
+h3. Installing JRuby
+
+I recommend using [[RVM|http://rvm.beginrescueend.com/]]
+
+h3. Installing Neo4j
+
+<pre><code>
 gem install neo4j --pre
+</code></pre>

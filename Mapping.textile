@@ -1,0 +1,94 @@
+h2. Mapping
+
+h3. Creating a Model
+
+The following example specifies how to map a Neo4j node to a Ruby Person instance.
+
+<pre><code class="ruby">
+  require "rubygems"
+  require "neo4j"
+
+  class Person
+    include Neo4j::NodeMixin
+
+    # define Neo4j properties
+    property :name, :salary, :age, :country
+
+    # define an one way relationship to any other node
+    has_n :friends
+
+    # adds a Lucene index on the following properties
+    index :name, :salary, :age, :country
+  end
+</code></pre>      
+
+Neo properties and relationships are declared using the 'property' and 'has_n'/'has_one' NodeMixin class method.
+Adding new types of properties and relationships can also be done without
+declaring those properties/relationships by using the operator '[]' on Neo4j::NodeMixin and the
+'<<' on the Neo4j::Relationships::RelationshipTraverser.
+
+By using the NodeMixin and by declaring properties and indices, all instances of the Person class can now be stored in 
+the Neo4j node space and be retrieved/queried by traversing the node space or performing Lucene queries.
+
+A Lucene index will be updated when the name or salary property changes.
+
+
+h3. Creating a node
+
+Creating a Person node instance
+
+<pre><code class="ruby">
+  person = Person.new
+</code></pre>      
+
+h3. Setting properties
+
+Setting a property:
+
+<pre><code class="ruby">
+  person.name = 'kalle'
+  person.salary  = 10000
+</code></pre>      
+
+You can also set this (or any property) when you create the node:
+
+<pre><code class="ruby">
+   person = Person.new :name => 'kalle', :salary => 10000, :foo => 'bar'
+</code></pre>      
+
+
+h3. Properties and the [] operator
+
+Notice that it is not required to specify which attributes should be available on a node. Any attributes can be
+set using the [] operator. Declared properties set an expectation, not an requirement. It can be used for documenting your model objects and
+catching typos.
+
+Example:
+<pre><code class="ruby">
+  person['an_undefined_property'] = 'hello'
+</code></pre>      
+
+So, why declare properties in the class at all?  By declaring a property in the class, you get the sexy dot notation.
+But also, if you declare a Lucene index on the declared property and update the value, then the Lucene index will 
+automatically be updated.  The property declaration is required before declaring an index on the property.
+
+h3. Relationships
+Like properties, relationships do not have to be defined using has_n or has_one for a class.
+A relationship can be added at any time on any node.
+
+Example:
+
+  person.outgoing(:best_friends) << other_node
+  person.rels(:best_friends).outgoing.first.end_node # => other_node (if there is only one relationship of type 'best_friends' on person)
+
+
+h3. Finding Nodes and Queries
+
+There are three ways of finding/querying nodes in Neo4j: 
+1. by traversing the graph
+2. by using Lucene queries
+3. using the unique neo4j id (Neo4j::NodeMixin#neo_id).
+
+When doing a traversal one starts from a node and traverses one or more relationships (one or more levels deep).
+This start node can be either the reference node which is always found (Neo4j#ref_node) or by finding a start
+node from a Lucene query.
