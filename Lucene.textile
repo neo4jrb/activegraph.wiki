@@ -70,6 +70,29 @@ Neo4j/Lucene support a wide range of queries
 
 For information of the syntax see [[here|http://lucene.apache.org/java/3_0_2/queryparsersyntax.html]]
 
+h3. Sort Order
+
+*Not implemented yet. Will be implemented in 1.0.0.beta.3*
+
+Sort order is specified with the parameter :sort_by
+
+Example:
+<pre><code class="ruby">
+Person.find('email: *@gmail.com', :type => :exact, :sort_by => :email)
+Person.find('email: *@gmail.com', :sort_by => [Neo4j::Desc[:email,:name], Neo4j::Asc[:phone]])
+</code></pre>    
+
+By default fields are sorted as Strings. If you want to sort as integer you have to declare the type first.
+
+Example:
+
+<pre><code class="ruby">
+class Person
+  include Neo4j::NodeMixin
+  index :age, :type => exact, :as => Fixnum
+</code></pre>    
+
+
 h3. Indexing and Query Before Commit
 
 When you declare an index it will make sure that the neo4j property and the lucene index will be synchronized.
@@ -92,7 +115,7 @@ Example (from RSpec):
 
 h3. Performance Optimization
 
-If you are looping thru a lot of nodes you might better performance by not loading the Ruby wrappers
+If you are looping thru a lot of nodes you might get better performance by not loading the Ruby wrappers
 around the Java nodes.
 
 
