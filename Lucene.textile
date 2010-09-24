@@ -82,7 +82,12 @@ Person.find('email: *@gmail.com').sort_by(:email)
 Person.find('email: *@gmail.com').sort_by(Desc[:email,:name], Asc[:phone]])
 </code></pre>    
 
-By default fields are sorted as Strings. If you want to sort as integer (Fixnum) you have to declare the type first.
+By default fields are sorted as Strings. If you want to sort as integer (Fixnum) you have to declare the type first, see below.
+
+h3. Numerical Fields
+
+In order to support sort order and range queries on Fixnum, Float and Date queries you need
+to specify that the field will be indexed as a numerical field.
 
 Example:
 
@@ -90,12 +95,12 @@ Example:
 class Person
   include Neo4j::NodeMixin
   property :age, :type => Fixnum
-  index :age, :type => :exact
+  index :age, :type => :exact, :as => :numerical
 </code></pre>    
 
 h3. Range Queries
 
-*Not sure if this will be implemented*
+*Not sure if or when this will be implemented*
 <pre><code class="ruby">
   Person.find(:age => 20..30)
   Person.find(:height).between(1.52, 1.87)
@@ -103,7 +108,7 @@ h3. Range Queries
 
 h3. Boolean Queries
 
-*Not sure if this will be implemented*
+*Not sure if or when this will be implemented*
 <pre><code class="ruby">
   query1 = Person.find(:salary => 2000..3000).or(:name => 'kalle')
   query2 = Person.find(:age => 30)
@@ -112,7 +117,7 @@ h3. Boolean Queries
 
 h3. Date Queries
 
-*Not sure if this will be implemented*
+*Not sure if or when this will be implemented*
 <pre><code class="ruby">
   class Person
     property :born, :type => Date
