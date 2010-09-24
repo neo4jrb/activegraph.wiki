@@ -121,7 +121,7 @@ h3. Date Queries
 <pre><code class="ruby">
   class Person
     property :born, :type => Date
-    index :born
+    index :born, :as => :numerical
   end
   Person.find("born:[20080427 TO 20100203]")
   Person.find(:born).between(Date.today, 5.years.ago)
