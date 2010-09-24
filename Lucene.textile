@@ -93,7 +93,41 @@ class Person
   index :age, :type => :exact
 </code></pre>    
 
+h3. Range Queries
 
+* Not sure if this will be implemented*
+<pre><code class="ruby">
+Person.find(:age => 20..30)
+# another possibility:
+Person.find(:height).between(1.52, 1.87)
+</code></pre>    
+
+h3. Boolean Queries
+
+* Not sure if this will be implemented*
+<pre><code class="ruby">
+query1 = Person.find(:salary => 2000..3000).or(:name => 'kalle')
+query2 = Person.find(:age => 30)
+
+# perform the query
+query1.and(query2).each {...}
+</code></pre>    
+
+h3. Date Queries
+
+*not implemented yet*
+<pre><code class="ruby">
+  class Person
+    property :born, :type => Date
+    index :born
+  end
+  
+  Person.find("born:[20080427 TO 20100203]")
+  
+  Person.find(:born).between(Date.today, 5.years.ago)
+</code></pre>    
+    
+    
 h3. Indexing and Query Before Commit
 
 When you declare an index it will make sure that the neo4j property and the lucene index will be synchronized.
