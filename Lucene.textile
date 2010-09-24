@@ -74,12 +74,12 @@ h3. Sort Order
 
 *Not implemented yet. Will be implemented in 1.0.0.beta.3*
 
-Sort order is specified with the parameter :sort_by
+Sort order is specified with the *sort_by* method.
 
 Example:
 <pre><code class="ruby">
-Person.find('email: *@gmail.com', :type => :exact, :sort_by => :email)
-Person.find('email: *@gmail.com', :sort_by => [Neo4j::Desc[:email,:name], Neo4j::Asc[:phone]])
+Person.find('email: *@gmail.com').sort_by(:email)
+Person.find('email: *@gmail.com').sort_by(Desc[:email,:name], Asc[:phone]])
 </code></pre>    
 
 By default fields are sorted as Strings. If you want to sort as integer (Fixnum) you have to declare the type first.
