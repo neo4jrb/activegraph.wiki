@@ -95,7 +95,7 @@ class Person
 
 h3. Range Queries
 
-* Not sure if this will be implemented*
+*Not sure if this will be implemented*
 <pre><code class="ruby">
 Person.find(:age => 20..30)
 # another possibility:
@@ -104,7 +104,7 @@ Person.find(:height).between(1.52, 1.87)
 
 h3. Boolean Queries
 
-* Not sure if this will be implemented*
+*Not sure if this will be implemented*
 <pre><code class="ruby">
   query1 = Person.find(:salary => 2000..3000).or(:name => 'kalle')
   query2 = Person.find(:age => 30)
@@ -114,7 +114,7 @@ h3. Boolean Queries
 
 h3. Date Queries
 
-*not implemented yet*
+*Not sure if this will be implemented*
 <pre><code class="ruby">
   class Person
     property :born, :type => Date
