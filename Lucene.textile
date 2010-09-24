@@ -97,9 +97,8 @@ h3. Range Queries
 
 *Not sure if this will be implemented*
 <pre><code class="ruby">
-Person.find(:age => 20..30)
-# another possibility:
-Person.find(:height).between(1.52, 1.87)
+  Person.find(:age => 20..30)
+  Person.find(:height).between(1.52, 1.87)
 </code></pre>    
 
 h3. Boolean Queries
@@ -108,7 +107,6 @@ h3. Boolean Queries
 <pre><code class="ruby">
   query1 = Person.find(:salary => 2000..3000).or(:name => 'kalle')
   query2 = Person.find(:age => 30)
-
   query1.and(query2).each {|node| puts "name #{node[:name]}"}
 </code></pre>    
 
@@ -120,7 +118,6 @@ h3. Date Queries
     property :born, :type => Date
     index :born
   end
-  
   Person.find("born:[20080427 TO 20100203]")
   Person.find(:born).between(Date.today, 5.years.ago)
 </code></pre>    
