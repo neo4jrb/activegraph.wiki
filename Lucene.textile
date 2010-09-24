@@ -109,8 +109,7 @@ h3. Boolean Queries
   query1 = Person.find(:salary => 2000..3000).or(:name => 'kalle')
   query2 = Person.find(:age => 30)
 
-  # perform the query
-  query1.and(query2).each {...}
+  query1.and(query2).each {|node| puts "name #{node[:name]}"}
 </code></pre>    
 
 h3. Date Queries
