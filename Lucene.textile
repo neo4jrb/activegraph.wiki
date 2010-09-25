@@ -85,6 +85,41 @@ Person.find('email: *@gmail.com').asc(:name, :age).desc(:email)
 </code></pre>    
 
 By default fields are sorted as Strings. If you want to sort as integer (Fixnum) you have to declare the type first, see below.
+h2. Performance and Configurations
+
+h3. Indexing and Query Before Commit
+
+When you declare an index it will make sure that the neo4j property and the lucene index will be synchronized.
+This happens when the transaction commits.
+If you want to index properties before the transaction commits you can do it yourself.
+
+Example (from RSpec):
+
+<pre><code class="ruby">
+    new_node = Neo4j::Node.new
+    new_node[:name] = 'Kalle Kula'
+    new_node.add_index(:name)
+    new_node.rm_index(:name)
+    new_node[:name] = 'lala'
+    new_node.add_index(:name)
+    Neo4j::Node.find('name: lala').first.should == new_node
+    Neo4j::Node.find('name: "Kalle Kula"').first.should_not == new_node
+</code></pre>    
+
+
+h2. Optimization
+
+If you are looping thru a lot of nodes you might get better performance by not loading the Ruby wrappers
+around the Java nodes.
+
+<pre><code class="ruby">
+  Person.find('name: andreas', :type => :fulltext, :wrapped => false)
+</code></pre>    
+
+When using the @:wrapped => false@ parameter the find method will return a Java @org.neo4j.graphdb.index.IndexHit@ instance
+(which works like an Ruby Enumerable so you can use the normal each, collect etc.. methods)
+
+h2. Unimplemented features
 
 h3. Numerical Fields
 
@@ -130,35 +165,3 @@ h3. Date Queries
 </code></pre>    
     
     
-h3. Indexing and Query Before Commit
-
-When you declare an index it will make sure that the neo4j property and the lucene index will be synchronized.
-This happens when the transaction commits.
-If you want to index properties before the transaction commits you can do it yourself.
-
-Example (from RSpec):
-
-<pre><code class="ruby">
-    new_node = Neo4j::Node.new
-    new_node[:name] = 'Kalle Kula'
-    new_node.add_index(:name)
-    new_node.rm_index(:name)
-    new_node[:name] = 'lala'
-    new_node.add_index(:name)
-    Neo4j::Node.find('name: lala').first.should == new_node
-    Neo4j::Node.find('name: "Kalle Kula"').first.should_not == new_node
-</code></pre>    
-
-
-h3. Performance Optimization
-
-If you are looping thru a lot of nodes you might get better performance by not loading the Ruby wrappers
-around the Java nodes.
-
-
-<pre><code class="ruby">
-  Person.find('name: andreas', :type => :fulltext, :wrapped => false)
-</code></pre>    
-
-When using the @:wrapped => false@ parameter the find method will return a Java @org.neo4j.graphdb.index.IndexHit@ instance
-(which works like an Ruby Enumerable so you can use the normal each, collect etc.. methods)
