@@ -55,7 +55,6 @@ Example:
   end
 </code></pre>    
 
-
 <pre><code class="ruby">
   Person.find('name: andreas', :type => :fulltext).first #=> andreas
 </code></pre>    
@@ -85,7 +84,24 @@ Person.find('email: *@gmail.com').asc(:name, :age).desc(:email)
 </code></pre>    
 
 By default fields are sorted as Strings. If you want to sort as integer (Fixnum) you have to declare the type first, see below.
+
 h2. Performance and Configurations
+
+h3. Lucene Configuration 
+
+It is possible to create your own lucene configuration.
+Example, see the configuration for fulltext and exact indexing in the Neo4j::Config[:lucene]
+You can add your own lucene indexing configuration in the Neo4j::Config and use it with the index keyword.
+
+<pre><code class="ruby">
+
+  Neo4j::Config[:lucene][:my_index_type] = ...
+  
+  class Person
+     index :name, :type => :my_index_type
+  end
+</code></pre>    
+
 
 h3. Indexing and Query Before Commit
 
@@ -106,8 +122,7 @@ Example (from RSpec):
     Neo4j::Node.find('name: "Kalle Kula"').first.should_not == new_node
 </code></pre>    
 
-
-h2. Optimization
+h3. Optimization
 
 If you are looping thru a lot of nodes you might get better performance by not loading the Ruby wrappers
 around the Java nodes.
