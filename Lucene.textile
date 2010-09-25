@@ -72,9 +72,6 @@ For information of the syntax see [[here|http://lucene.apache.org/java/3_0_2/que
 h3. Sort Order
 
 It is only possible to sort on :exact indexes. Sorting on :fulltext index is not possible.
-
-*Implemented and will be released in 1.0.0.beta.3*
-
 Sort order is specified with the *asc* and *desc* method.
 
 Example:
