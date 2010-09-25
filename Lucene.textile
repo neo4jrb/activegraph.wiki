@@ -72,13 +72,15 @@ For information of the syntax see [[here|http://lucene.apache.org/java/3_0_2/que
 
 h3. Sort Order
 
+It is only possible to sort on :exact indexes. Sorting on :fulltext index is not possible.
+
 *Not implemented yet. Will be implemented in 1.0.0.beta.3*
 
 Sort order is specified with the *sort_by* method.
 
 Example:
 <pre><code class="ruby">
-Person.find('email: *@gmail.com').sort_by(:email)
+Person.find('email: *@gmail.com').sort_by(:email, :age)
 Person.find('email: *@gmail.com').sort_by(Desc[:email,:name], Asc[:phone]])
 </code></pre>    
 
