@@ -81,7 +81,7 @@ Sort order is specified with the *sort_by* method.
 Example:
 <pre><code class="ruby">
 Person.find('email: *@gmail.com').sort_by(:email, :age)
-Person.find('email: *@gmail.com').sort_by(Desc[:email,:name], Asc[:phone]])
+Person.find('email: *@gmail.com').sort_by(:email, :age).ascending(:email).descending(:age)
 </code></pre>    
 
 By default fields are sorted as Strings. If you want to sort as integer (Fixnum) you have to declare the type first, see below.
