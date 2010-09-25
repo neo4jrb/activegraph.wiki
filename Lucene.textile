@@ -81,7 +81,7 @@ Sort order is specified with the *asc* and *desc* method.
 Example:
 <pre><code class="ruby">
 Person.find('email: *@gmail.com').asc(:email, :age) # sort by ascending order email
-Person.find('email: *@gmail.com').asc(:email, :age).desc(:email)
+Person.find('email: *@gmail.com').asc(:name, :age).desc(:email)
 </code></pre>    
 
 By default fields are sorted as Strings. If you want to sort as integer (Fixnum) you have to declare the type first, see below.
