@@ -6,7 +6,9 @@ Example:
   Neo4j::Node.index :name
   ...
   Neo4j::Transaction.run do
-    new_node = Neo4j::Node.new :name => 'andreas'
+
+    Neo4j::Node.new :name => 'andreas'
+
   end  # the indexing now takes place
  
   # we can now query using the lucene query syntax
@@ -76,7 +78,7 @@ Sort order is specified with the *asc* and *desc* method.
 
 Example:
 <pre><code class="ruby">
-Person.find('email: *@gmail.com').asc(:email, :age) # sort by ascending order email
+Person.find('email: *@gmail.com').asc(:email, :age) # sort by ascending order email&age
 Person.find('email: *@gmail.com').asc(:name, :age).desc(:email)
 </code></pre>    
 
