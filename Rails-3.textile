@@ -1,7 +1,98 @@
-h3. install JRuby
+h1. Rails 3 / Active Model support
+
+Developed by Nick Sieger (http://github.com/nicksieger/neo4j-rails) and extended 
+and included in Neo4j.rb by Andreas Ronge.
+
+h2. Usage
+
+The @Neo4j::Model@ implements the Rails ActiveModel interface. That means that you can use
+the normal validation and other methods that you are used to in ActiveRecord.
+
+Example:
+
+<pre><code class="ruby">
+  class IceCream < Neo4j::Model
+    property :flavour
+    validates_presence_of :flavour
+  end
+
+  IceCream.new.valid?  # => false
+  IceCream.new(:flavour => "vanilla").valid?  # => true
+</code></pre>
+
+h3. Transactions
+
+All write operations requires a transaction. Read operations (like find,load or read properties) does not require transaction.
+The @Neo4j::Model@ class can automatically create transactions for you.
+
+h4. Model.new
+
+The @Neo4j::Model.new@ methods does not require a transaction (unlike the @Neo4j::Node.new@ method)
+since it creates a node in memory with no connection to the neo4j database.
+This makes it easier to create forms that don't touch the database if validation fails by using
+the ActiveRecord-style two-step @Model.new@ + @Model#save@ creation.
+
+h4. Model.save
+
+The saves the node if the validation was successful.
+It will create a new transaction if neccessarly.
+If the saved model that was *not* created by the @Model.new@ method (which means it exist in the database) and
+the validation fails then the transaction will be rolled back.
+
+h4. Model.update_attributes
+
+Updates the model with the given attributes and saves the model.
+Will create a new transaction if neccessarly which can be rollback by the @save@ method if the validation was
+not successful.
+
+h3. Neo4j::Rails::Transaction
+
+This class can be used as a filter in order to wrap methods in transactions.
+
+Example:
+<pre><code class="ruby">
+  class UsersController < ApplicationController
+    around_filter Neo4j::Rails::Transaction, :only => [:create]
+</code></pre>
+
+Notice that you can also use the @Model.transaction@ method to wrap a block of code in a transaction.
+
+h3. API
+
+Many of the familiar API methods from ActiveRecord are duplicated in Neo4j::Model. Neo4j::Model includes 
+* ActiveModel::Validations
+* ActiveModel::Conversions
+* ActiveModel::Callbacks
+* ActiveModel::Dirty
+* ActiveModel::MassAssignmentSecurity
+
+Methods:
+<pre><code class="ruby">
+class Neo4j::Model
+  def valid?; end
+  def save; end
+  def save!; end
+  def update_attributes(attributes); end
+  def update_attributes!(attributes); end
+  def destroy; end
+  def attributes=(attrs); end
+  
+  def self.all; end
+  def self.find(*); end
+  def self.create(attributes); end
+  def self.create!(attributes); end
+  def self.transaction(&lock); end
+end
+</code></pre>
+
+Method @reload@ is not implemented but can instead be replaced by not commiting a transaction.
+Method @all@ is not implemented but can instead be replaced the @rule :all@ class method.
+
+h2. Installation and Configuration
+
+h3. Install JRuby
 
 I recommend using [[RVM|http://rvm.beginrescueend.com/]]
-
 
 h3. Install Rails
 
@@ -34,4 +125,13 @@ h3. Create app
 rails new neo4j-rails-example -m http://jruby.org/rails3.rb
 cd neo4j-rails-example
 rails generate scaffold actor -o=neo4j
+</pre>
+
+h3. Configuration
+
+You can set the location of the database in the @config/application.rb@ file.
+Example:
+
+<pre>
+  config.neo4j.storage_path = "#{config.root}/db/neo4j-#{Rails.env}"
 </pre>

@@ -17,5 +17,5 @@ h2. Content
 * [[Installation|Installation]]
 * [[Basic - Nodes, Properties & Relationships| Basic]]
 * [[Ruby Class to Node & Relationship Mapping|Mapping]]
-* [[Rails|Rails-3]]
+* [[Rails 3|Rails-3]]
 * [[Lucene Queries|Lucene]]
