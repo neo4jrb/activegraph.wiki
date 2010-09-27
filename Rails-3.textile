@@ -22,7 +22,7 @@ Example:
 
 h3. Transactions
 
-All write operations requires a transaction. Read operations (like find,load or read properties) does not require transaction.
+All write operations requires a transaction. Read operations like find,load or read properties does not require transactions.
 The @Neo4j::Model@ class can automatically create transactions for you.
 
 h4. Model.new
@@ -34,8 +34,7 @@ the ActiveRecord-style two-step @Model.new@ + @Model#save@ creation.
 
 h4. Model.save
 
-The saves the node if the validation was successful.
-It will create a new transaction if neccessarly.
+Saves the node if the validation was successful. It will create a new transaction if neccessarly.
 If the saved model that was *not* created by the @Model.new@ method (which means it exist in the database) and
 the validation fails then the transaction will be rolled back.
 
@@ -54,6 +53,9 @@ Example:
   class UsersController < ApplicationController
     around_filter Neo4j::Rails::Transaction, :only => [:create]
 </code></pre>
+
+The @Neo4j::Rails::Transaction@ class can also be used to access the current running transaction in order
+to signal for a rollback.
 
 Notice that you can also use the @Model.transaction@ method to wrap a block of code in a transaction.
 
@@ -76,7 +78,6 @@ class Neo4j::Model
   def update_attributes!(attributes); end
   def destroy; end
   def attributes=(attrs); end
-  
   def self.all; end
   def self.find(*); end
   def self.create(attributes); end
