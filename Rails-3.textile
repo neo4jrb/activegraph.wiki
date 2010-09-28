@@ -20,6 +20,11 @@ Example:
   IceCream.new(:flavour => "vanilla").valid?  # => true
 </code></pre>
 
+h3. Callbacks
+
+The following callbacks are defined: *create* *save* *update* *destroy*
+See the [[rails documentation|http://api.rubyonrails.org/classes/ActiveRecord/Callbacks.html]] when they are called.
+
 h3. Transactions
 
 All write operations requires a transaction. Read operations like find,load or read properties does not require transactions.
