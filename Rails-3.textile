@@ -70,6 +70,20 @@ Save and destroy are automatically wrapped in a transaction
 Both save and destroy come wrapped in a transaction that ensures that whatever you do in validations or callbacks will happen under its protected cover. So you can use validations to check for values that the transaction depends
 on or you can raise exceptions in the callbacks to rollback, including after_* callbacks. As a consequence changes to the database are not seen outside your connection until the operation is complete.
 
+h3. Validation
+
+All the normal validations work.
+
+In upcomming 1.0.0.beta.7 (commited in git) *uniqueness* will also work
+Example
+<pre><code class="ruby">
+class Person < Neo4j::Model
+  index :email
+  validates :email, :uniqueness => true
+end
+In order to get uniquess validation to work you *must* have an exact index on the property, as shown above.
+</code></pre>
+
 h3. API
 
 Many of the familiar API methods from ActiveRecord are duplicated in Neo4j::Model. Neo4j::Model includes 
