@@ -130,7 +130,7 @@ gem install neo4j --pre
 h3. Replace ActiveRecord with Neo4j
 
 Edit the config/application.rb
-uncomment the line require 'rails/all' and add
+comment the line require 'rails/all' and add
 <pre>
 require "action_controller/railtie"
 require "action_mailer/railtie"
