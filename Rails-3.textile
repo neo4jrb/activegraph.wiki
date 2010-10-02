@@ -147,6 +147,7 @@ gem 'neo4j', '1.0.0.beta.6'
 </pre>
 
 Install the gems specified in your Gemfile @bundle install@
+
 h3. Create app
 
 <pre>
