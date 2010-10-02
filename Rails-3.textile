@@ -142,7 +142,7 @@ h3. Include dependency to neo4j
 
 Add the following line to your Gemfile
 <pre>
-gem 'neo4j', '1.0.0.beta.1'
+gem 'neo4j', '1.0.0.beta.6'
 </pre>
 
 h3. Create app
@@ -150,7 +150,7 @@ h3. Create app
 <pre>
 rails new neo4j-rails-example -m http://jruby.org/rails3.rb
 cd neo4j-rails-example
-rails generate scaffold actor -o=neo4j
+rails generate scaffold person -o=neo4j
 </pre>
 
 h3. Configuration
