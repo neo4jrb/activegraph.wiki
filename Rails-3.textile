@@ -73,16 +73,18 @@ on or you can raise exceptions in the callbacks to rollback, including after_* c
 h3. Validation
 
 All the normal validations work.
-
-In upcomming 1.0.0.beta.7 (commited in git) *uniqueness* will also work
-Example
+Example:
 <pre><code class="ruby">
 class Person < Neo4j::Model
   index :email
   validates :email, :uniqueness => true
+  validates :password, :presence     => true,
+                   :confirmation => true,
+                   :length       => { :within => 6..40 }
 end
-In order to get uniquess validation to work you *must* have an exact index on the property, as shown above.
 </code></pre>
+
+In order to get uniquess validation to work you *must* have an exact index on the property, as shown above (*index :email*)
 
 h3. API
 
