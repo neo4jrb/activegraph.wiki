@@ -41,6 +41,13 @@ The full lucene query syntax is available:
   Person.find('name: andreas').first #=> andreas
 </code></pre>    
 
+h3. Indexing on Neo4j::Relationship
+
+Works as indexing on Neo4j::Node
+
+h3. Indexing on Neo4j::RelationshipMixin
+
+Works as indexing on Neo4j::NodeMixin
 
 h3. Fulltext
 
