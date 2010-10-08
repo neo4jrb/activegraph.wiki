@@ -110,6 +110,7 @@ class Neo4j::Model
   def self.create(attributes); end
   def self.create!(attributes); end
   def self.transaction(&lock); end
+  def self.accepts_nested_attributes_for(*); end
 end
 </code></pre>
 
