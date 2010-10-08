@@ -49,6 +49,31 @@ Updates the model with the given attributes and saves the model.
 Will create a new transaction if neccessarly which can be rollback by the @save@ method if the validation was
 not successful.
 
+h3. accepts_nested_attributes_for
+
+Neo4j.rb supports [[Nested Attributes|http://api.rubyonrails.org/classes/ActiveRecord/NestedAttributes/ClassMethods.html]]
+
+The following configuration option are available
+
+*  @:allow_destroy@ If true, destroys any members from the attributes hash with a _destroy key and a value that evaluates to true (eg. 1, ‘1’, true, or ‘true’). This option is off by default.
+* :@reject_if@Allows you to specify a Proc or a Symbol pointing to a method that checks whether a record should be built for a certain attribute hash. The hash is passed to the supplied Proc or the method and it should return either true or false. When no :reject_if is specified, a record will be built for all attribute hashes that do not have a _destroy value that evaluates to true. Passing :all_blank instead of a Proc will create a proc that will reject a record where all the attributes are blank.
+
+When using the @accepts_nested_attributes_for@ class method you must specify which class the relationship correspond to
+by using the @to@ method in @has_one@ or @has_n@.
+
+Example
+
+<pre><code class="ruby">
+class Member < Neo4j::Model
+  has_n(:posts).to(Post)
+  has_one(:avatar).to(Avator)
+
+  accepts_nested_attributes_for :avatar, :allow_destroy => true
+  accepts_nested_attributes_for :posts, :reject_if => proc { |attributes| attributes[:title].blank? }
+end
+
+</code></pre>
+
 h3. Neo4j::Rails::Transaction
 
 This class can be used as a filter in order to wrap methods in transactions.
