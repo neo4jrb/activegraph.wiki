@@ -192,3 +192,7 @@ Example:
 <pre>
   config.neo4j.storage_path = "#{config.root}/db/neo4j-#{Rails.env}"
 </pre>
+
+h2. Deployment
+
+See [Glassfish App Server|http://www.scottlowe.eu/deploying-rails-3-with-jruby-15-daemonized-gl]
