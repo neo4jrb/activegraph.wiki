@@ -195,4 +195,4 @@ Example:
 
 h2. Deployment
 
-See [Glassfish App Server|http://www.scottlowe.eu/deploying-rails-3-with-jruby-15-daemonized-gl]
+See [[Glassfish App Server|http://www.scottlowe.eu/deploying-rails-3-with-jruby-15-daemonized-gl]]
