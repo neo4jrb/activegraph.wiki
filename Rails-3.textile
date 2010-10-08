@@ -56,12 +56,12 @@ Neo4j.rb supports [[Nested Attributes|http://api.rubyonrails.org/classes/ActiveR
 The following configuration option are available
 
 *  @:allow_destroy@ If true, destroys any members from the attributes hash with a _destroy key and a value that evaluates to true (eg. 1, ‘1’, true, or ‘true’). This option is off by default.
-* :@reject_if@Allows you to specify a Proc or a Symbol pointing to a method that checks whether a record should be built for a certain attribute hash. The hash is passed to the supplied Proc or the method and it should return either true or false. When no :reject_if is specified, a record will be built for all attribute hashes that do not have a _destroy value that evaluates to true. Passing :all_blank instead of a Proc will create a proc that will reject a record where all the attributes are blank.
+*  @:reject_if@ Allows you to specify a Proc or a Symbol pointing to a method that checks whether a record should be built for a certain attribute hash. The hash is passed to the supplied Proc or the method and it should return either true or false. When no :reject_if is specified, a record will be built for all attribute hashes that do not have a _destroy value that evaluates to true. Passing :all_blank instead of a Proc will create a proc that will reject a record where all the attributes are blank.
 
 When using the @accepts_nested_attributes_for@ class method you must specify which class the relationship correspond to
 by using the @to@ method in @has_one@ or @has_n@.
 
-Example
+*Example*
 
 <pre><code class="ruby">
 class Member < Neo4j::Model
