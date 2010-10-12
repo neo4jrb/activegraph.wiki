@@ -89,7 +89,8 @@ h3. Mapping -  one to many, many to many
 Use **to** and **from** with has_n to specify which direction the generated method should traverse.
 
 Example
-<pre><code class="ruby">
+
+<code class="ruby">
   class Role
     include Neo4j::RelationshipMixin
     # notice that neo4j relationships can also have properties
@@ -125,7 +126,7 @@ Example
     # defines a method for traversing incoming acted_in relationships from Actor
     has_n(:actors).from(Actor, :acted_in)
   end
-</code></pre>      
+</code>
 
 You can then do this:
 
