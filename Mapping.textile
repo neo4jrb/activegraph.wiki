@@ -104,7 +104,7 @@ class Actor
 
   # The following line defines the acted_in relationship
   # using the following classes:
-  # Actor[Node] --(Role[Relationship])--> Movie[Node]
+  # Actor[Node] --(Role[Relationship])--   Movie[Node]
   #
   has_n(:acted_in).to(Movie).relationship(Role)
 end
