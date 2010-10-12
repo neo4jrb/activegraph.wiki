@@ -90,42 +90,41 @@ Use **to** and **from** with has_n to specify which direction the generated meth
 
 Example
 <pre><code class="ruby">
-class Role
-  include Neo4j::RelationshipMixin
-  # notice that neo4j relationships can also have properties
-  property :name
-end
+  class Role
+    include Neo4j::RelationshipMixin
+    # notice that neo4j relationships can also have properties
+    property :name
+  end
 
-class Movie
-end
+  class Movie
+  end
 
-class Actor
-  include Neo4j::NodeMixin
+  class Actor
+    include Neo4j::NodeMixin
 
-  # The following line defines the acted_in relationship
-  # using the following classes:
-  # Actor[Node] --(Role[Relationship])--   Movie[Node]
-  #
-  has_n(:acted_in).to(Movie).relationship(Role)
-end
-
-
-class Director
-  include Neo4j::NodeMixin
-  property :name
-  has_n(:directed).to(Movie)
-end
-
-class Movie
-  include Neo4j::NodeMixin
-  property :title
-  property :year
-
-  has_one(:director).from(Director, :directed)
-
-  # defines a method for traversing incoming acted_in relationships from Actor
-  has_n(:actors).from(Actor, :acted_in)
-end
+    # The following line defines the acted_in relationship
+    # using the following classes:
+    # Actor[Node] --(Role[Relationship])--   Movie[Node]
+    #
+    has_n(:acted_in).to(Movie).relationship(Role)
+  end
+  
+  class Director
+    include Neo4j::NodeMixin
+    property :name
+    has_n(:directed).to(Movie)
+  end
+  
+  class Movie
+    include Neo4j::NodeMixin
+    property :title
+    property :year
+  
+    has_one(:director).from(Director, :directed)
+  
+    # defines a method for traversing incoming acted_in relationships from Actor
+    has_n(:actors).from(Actor, :acted_in)
+  end
 </code></pre>      
 
 You can then do this:
