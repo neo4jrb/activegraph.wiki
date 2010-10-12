@@ -84,6 +84,71 @@ Example:
   person.rels(:best_friends).outgoing.first.end_node # => other_node (if there is only one relationship of type 'best_friends' on person)
 </code></pre>      
 
+h3. Mapping -  one to many, many to many
+
+Use **to** and **from** with has_n to specify which direction the generated method should traverse.
+
+Example
+<pre><code class="ruby">
+class Role
+  include Neo4j::RelationshipMixin
+  # notice that neo4j relationships can also have properties
+  property :name
+end
+
+class Movie
+end
+
+class Actor
+  include Neo4j::NodeMixin
+
+  # The following line defines the acted_in relationship
+  # using the following classes:
+  # Actor[Node] --(Role[Relationship])--> Movie[Node]
+  #
+  has_n(:acted_in).to(Movie).relationship(Role)
+end
+
+
+class Director
+  include Neo4j::NodeMixin
+  property :name
+  has_n(:directed).to(Movie)
+end
+
+class Movie
+  include Neo4j::NodeMixin
+  property :title
+  property :year
+
+  has_one(:director).from(Director, :directed)
+
+  # defines a method for traversing incoming acted_in relationships from Actor
+  has_n(:actors).from(Actor, :acted_in)
+end
+</code></pre>      
+
+You can then do this:
+
+<pre><code class="ruby">
+    lucas = Director.new :name => 'George Lucas'
+    star_wars_4 = Movie.new :title => 'Star Wars Episode IV: A New Hope', :year => 1977
+    star_wars_3 = Movie.new :title => "Star Wars Episode III: Revenge of the Sith", :year => 2005
+    lucas.directed << star_wars_3 << star_wars_4
+
+    lucas.directed.should include(star_wars_3, star_wars_4)
+    star_wars_3.director.should == lucas
+    star_wars_4.director.should == lucas
+</code></pre>      
+
+Which is same as:
+
+<pre><code class="ruby">
+    lucas.outgoing("Movie#directed").should include(star_wars_3, star_wars_4)
+    star_wars_3.incoming("Movie#directed").should include(lucas)
+</code></pre>      
+
+
 h3. Finding Nodes and Queries
 
 There are three ways of finding/querying nodes in Neo4j: 
