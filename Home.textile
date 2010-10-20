@@ -18,4 +18,4 @@ h2. Content
 * [[Basic - Nodes, Properties & Relationships| Basic]]
 * [[Ruby Class to Node & Relationship Mapping|Mapping]]
 * [[Rails 3|Rails-3]]
-* [[Lucene Queries|Lucene]]
+* [[Indexing and Queries with Lucene|Lucene]]
