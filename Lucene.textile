@@ -80,7 +80,9 @@ Example:
      has_n :phones
      index :name
   end
+</code></pre>    
 
+<pre><code class="ruby">
   class Phone
      include Neo4j::NodeMixin
      index :number
@@ -95,13 +97,17 @@ Example
    class Phone  # forward declaration, needed below
       include Neo4j::NodeMixin
    end
+</code></pre>    
 
+<pre><code class="ruby">
    class Person
       include Neo4j::NodeMixin
       has_n(:phones).to(Phone)
       index :name
    end
+</code></pre>    
 
+<pre><code class="ruby">
    class Phone
       has_n(:people).from(Person, :phones)  # several people can have the same phone number
       index :number, :via => :people
