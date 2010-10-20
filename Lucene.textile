@@ -92,20 +92,20 @@ key word.
 
 Example
 <pre><code class="ruby">
-  class Phone  # forward declaration, needed below
-     include Neo4j::NodeMixin
-  end
+   class Phone  # forward declaration, needed below
+      include Neo4j::NodeMixin
+   end
 
-  class Person
-     include Neo4j::NodeMixin
-     has_n(:phones).to(Phone)
-     index :name
-  end
+   class Person
+      include Neo4j::NodeMixin
+      has_n(:phones).to(Phone)
+      index :name
+   end
 
-  class Phone
-     has_n(:people).from(Person, :phones)  # several people can have the same phone number
-     index :number, :via => :people
-  end   
+   class Phone
+      has_n(:people).from(Person, :phones)  # several people can have the same phone number
+      index :number, :via => :people
+   end   
 </code></pre>    
 
 We can now do a query on the Person class instead.
