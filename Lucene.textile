@@ -68,6 +68,58 @@ Example:
   Person.find('name: andreas', :type => :fulltext).first #=> andreas
 </code></pre>    
 
+h3. Indexing Related Nodes
+
+Two or more classes can share the same index. For example, let say we have two classes Person and Phone and
+each person can have several phone number nodes.
+
+Example:
+<pre><code class="ruby">
+  class Person
+     include Neo4j::NodeMixin
+     has_n :phones
+     index :name
+  end
+
+  class Phone
+     include Neo4j::NodeMixin
+     index :number
+  end   
+</code></pre>    
+
+With the example above we can only query and find Phone nodes. If we want to query both the Person and Phone nodes we should use the ''via''
+key word.
+
+Example
+<pre><code class="ruby">
+  class Phone  # forward declaration, needed below
+     include Neo4j::NodeMixin
+  end
+
+  class Person
+     include Neo4j::NodeMixin
+     has_n(:phones).to(Phone)
+     index :name
+  end
+
+  class Phone
+     has_n(:people).from(Person, :phones)  # several people can have the same phone number
+     index :number, :via => :people
+  end   
+</code></pre>    
+
+We can now do a query on the Person class instead.
+
+Example
+<pre><code class="ruby">
+  Person.find('name: *smith AND phone: "040*")
+</code></pre>    
+
+h4. Gotchas
+
+# You can only index incoming relationship
+# You must declare both direction with to and from in a has_n or has_one.
+
 h3. Query Syntax
 
 Neo4j/Lucene support a wide range of queries
