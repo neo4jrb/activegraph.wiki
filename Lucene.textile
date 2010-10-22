@@ -68,7 +68,7 @@ Example:
   Person.find('name: andreas', :type => :fulltext).first #=> andreas
 </code></pre>    
 
-h3. Indexing Related Nodes
+h3. Indexing Related Nodes (Shared Index)
 
 Two or more classes can share the same index. For example, let say we have two classes Person and Phone and
 each person can have several phone number nodes.
@@ -120,6 +120,22 @@ Example
 <pre><code class="ruby">
   Person.find('name: *smith AND phone: "040*")
 </code></pre>    
+
+h3. Reuse an Indexer (Shared Index)
+
+You can specify that a class should use the same lucene indexx as another class.
+
+Example
+<pre><code class="ruby">
+  class Employee < Person
+    property :employee_id
+    node_indexer Person
+    index :employee_id
+  end
+</code></pre>    
+
+The Employee and Person class now shares the same index. That means that you can search on indexes declared
+in both the Person and Employee classes. 
 
 h4. Gotchas
 
