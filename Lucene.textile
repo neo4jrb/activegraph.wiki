@@ -134,7 +134,7 @@ You can specify that a class should use the same lucene indexx as another class.
 
 Example
 <pre><code class="ruby">
-  class Employee < Person
+  class Employee
     property :employee_id
     node_indexer Person
     index :employee_id
@@ -142,7 +142,7 @@ Example
 </code></pre>    
 
 The Employee and Person class now shares the same index. That means that you can search on indexes declared
-in both the Person and Employee classes. 
+in both the Person and Employee classes.
 
 h3. Query Syntax
 
