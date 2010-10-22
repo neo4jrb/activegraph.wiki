@@ -121,6 +121,13 @@ Example
   Person.find('name: *smith AND phone: "040*")
 </code></pre>    
 
+h4. Gotchas
+
+# You can only index incoming relationship
+# You must declare both direction with to and from in a has_n or has_one.
+
+
+
 h3. Reuse an Indexer (Shared Index)
 
 You can specify that a class should use the same lucene indexx as another class.
@@ -136,11 +143,6 @@ Example
 
 The Employee and Person class now shares the same index. That means that you can search on indexes declared
 in both the Person and Employee classes. 
-
-h4. Gotchas
-
-# You can only index incoming relationship
-# You must declare both direction with to and from in a has_n or has_one.
 
 h3. Query Syntax
 
