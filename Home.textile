@@ -1,9 +1,11 @@
-h1. Overview of Neo4j.rb 1.0.0.beta.14
+h1. Overview of Neo4j.rb 1.0.0.beta.15
 
 Neo4j.rb is a graph database for JRuby
 It uses the powerful and mature Java libraries 
 * [[Neo4j|http://www.neo4j.org/]] for for persistence and traversal of the graph 
 * [[Lucene|http://lucene.apache.org/java/docs/index.html]] for querying and indexing.
+
+Notice this is a beta so you need to install it with: gem install neo4j --pre
 
 h2. Examples
 
