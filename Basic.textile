@@ -69,6 +69,29 @@ Example of getting relationships
   node1.rels(:friends).outgoing # => all outgoing relationship of type friends
 </code></pre>
 
+h3. Finding Relationships between two nodes
+
+You can find all relationships between two nodes like this:
+
+<pre><code class="ruby">
+  node_a.rels.to_other(node_b)  # => an enumerable of all relationship between those two nodes
+  node_a.rels(:friends).outgoing.to_other(node_b)  # => an enumerable of relationship of only outgoing relationships of type friend
+</code></pre>
+
+**This feature is available in 1.0.0.beta.16 or master from github**
+
+
+h3. Deleting Relationships between two nodes
+
+You can combine the **to_other** method with **del** to delete relationships between two nodes (see above)
+
+<pre><code class="ruby">
+  node_a.rels.to_other(node_b).del  # => an enumerable of all relationship between those two nodes
+  node_a.rels(:friends).outgoing.to_other(node_b).del  # => an enumerable of relationship of only outgoing relationships of type friend
+</code></pre>
+
+**This feature is available in 1.0.0.beta.16 or master from github**
+
 h4. Properties on Relationships
 
 Example of setting properties on relationships
