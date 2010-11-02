@@ -72,7 +72,7 @@ So, why declare properties in the class at all?  By declaring a property in the 
 But also, if you declare a Lucene index on the declared property and update the value, then the Lucene index will 
 automatically be updated.  The property declaration is required before declaring an index on the property.
 
-h4. Properties as a hash all properties
+h4. Properties as a hash
 
 You can get all properties as an hash.
 
@@ -81,11 +81,11 @@ Example:
     puts "person #{person.props.inspect}"
  </code></pre>      
 
-You can also update all properties with an hash
+You can also update any properties with an hash
 
 Example:
 <pre><code class="ruby">
-    person.update( :name => 'foo', :age => 42)
+    person.update( :name => 'foo', :age => 42, :colour => nil)
  </code></pre>      
 
 
