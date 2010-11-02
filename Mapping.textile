@@ -18,7 +18,10 @@ The following example specifies how to map a Neo4j node to a Ruby Person instanc
     has_n :friends
 
     # adds a Lucene index on the following properties
-    index :name, :salary, :age, :country
+    index :name
+    index :salary
+    index :age
+    index :country
   end
 </code></pre>      
 
