@@ -41,7 +41,7 @@ Creating a Person node instance
   person = Person.new
 </code></pre>      
 
-h3. Setting properties
+h3. Properties
 
 Setting a property:
 
@@ -57,7 +57,7 @@ You can also set this (or any property) when you create the node:
 </code></pre>      
 
 
-h3. Properties and the [] operator
+h4. Properties and the [] operator
 
 Notice that it is not required to specify which attributes should be available on a node. Any attributes can be
 set using the [] operator. Declared properties set an expectation, not an requirement. It can be used for documenting your model objects and
@@ -71,6 +71,23 @@ Example:
 So, why declare properties in the class at all?  By declaring a property in the class, you get the sexy dot notation.
 But also, if you declare a Lucene index on the declared property and update the value, then the Lucene index will 
 automatically be updated.  The property declaration is required before declaring an index on the property.
+
+h4. Properties as a hash all properties
+
+You can get all properties as an hash.
+
+Example:
+<pre><code class="ruby">
+    puts "person #{person.props.inspect}"
+ </code></pre>      
+
+You can also update all properties with an hash
+
+Example:
+<pre><code class="ruby">
+    person.update( :name => 'foo', :age => 42)
+ </code></pre>      
+
 
 h3. Relationships
 
