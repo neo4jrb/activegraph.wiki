@@ -1,5 +1,6 @@
 h2. Mapping
 
+There is a complete example [[here|http://github.com/andreasronge/neo4j/tree/master/example/simple/]] of some of the examples below 
 h3. Creating a Model
 
 The following example specifies how to map a Neo4j node to a Ruby Person instance.
