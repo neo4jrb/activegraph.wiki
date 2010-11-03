@@ -1,7 +1,7 @@
 h1. Rails 3 / Active Model support
 
 Developed by Nick Sieger (http://github.com/nicksieger/neo4j-rails) and extended 
-and included in Neo4j.rb by Andreas Ronge.
+and included in Neo4j.rb by Andreas Ronge and Ben Jackson.
 
 h2. Usage
 
@@ -141,6 +141,27 @@ end
 
 Method @reload@ is not implemented but can instead be replaced by not commiting a transaction.
 Method @all@ is not implemented but can instead be replaced the @rule :all@ class method.
+
+h3. Rails Generators
+
+You can use the standard Rails 3 generators to create your models, controllers, routes, tests and views, by passing 'neo4j' as the ORM for generators to use:
+
+<pre>> rails generate scaffold User name:string email:string --orm=neo4j</pre>
+
+You can also set up your application configuration to use neo4j as the default ORM for generating templates.  Simply add the following to your application's Rails configuration.  This example also favours RSpec and specifies that fixtures are not to be created:
+
+<pre>config.generators do |g|
+  g.orm             :neo4j
+  g.test_framework  :rspec, :fixture => false
+end</pre>
+
+Then you can simply call generators as normal without having to specify the ORM:
+
+<pre>> rails generate model Admin --parent User</pre>
+
+To undo what was just generated:
+
+<pre>> rails destroy model Admin</pre>
 
 h2. Installation and Configuration
 
