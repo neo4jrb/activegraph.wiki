@@ -227,7 +227,7 @@ Example:
 class Person
   include Neo4j::NodeMixin
   property :age, :type => Fixnum
-  index :age, :type => :exact, :as => :numerical
+  index :age, :type => :exact
 </code></pre>    
 
 h3. Range Queries
@@ -253,7 +253,7 @@ h3. Date Queries
 <pre><code class="ruby">
   class Person
     property :born, :type => Date
-    index :born, :as => :numerical
+    index :born
   end
   Person.find("born:[20080427 TO 20100203]")
   Person.find(:born).between(Date.today, 5.years.ago)
