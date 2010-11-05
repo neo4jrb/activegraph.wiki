@@ -3,6 +3,18 @@ h1. Rails 3 / Active Model support
 Developed by Nick Sieger (http://github.com/nicksieger/neo4j-rails) and extended 
 and included in Neo4j.rb by Andreas Ronge and Ben Jackson.
 
+h2. Create a Neo4j Rails Application from scratch:
+
+<pre>
+ gem install rails
+ rails new myapp -m http://andreasronge.github.com/rails3.rb
+ cd myapp
+ bundle
+ rails generate scaffold User name:string email:string
+ rails s
+ open a webbrowser: http://localhost:3000/users
+</pre>
+
 h2. Usage
 
 The @Neo4j::Model@ implements the Rails ActiveModel interface. That means that you can use
