@@ -4,6 +4,7 @@ Developed by Nick Sieger (http://github.com/nicksieger/neo4j-rails) and extended
 and included in Neo4j.rb by Andreas Ronge and Ben Jackson.
 
 h2. Create a Rails Application
+
 Make sure you have installed JRuby (e.g via RVM )
 Example of creating an Neo4j Application from scratch:
 
