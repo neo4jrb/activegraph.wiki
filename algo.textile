@@ -12,31 +12,27 @@ The @Neo4j::Algo.all_paths@ and @Neo4j::Algo.all_path@ methods returns an algori
 These returned paths can contain loops (i.e. a node can occur more than once in any returned path).
 
 Example: nodes in the first path with relationship friends found between node_a and node_b:
-<ruby>
+```ruby
 Neo4j::Algo.all_paths(node_a, node_b).outgoing(:friends).first.nodes
 # same as (notice paths and path !)
 Neo4j::Algo.all_path(node_a, node_b).outgoing(:friends).nodes
-
-</ruby>
+```
 
 Example: nodes in the first path with relationship friends and depth 1 found between node_a and node_b:
-<ruby>
+```ruby
 Neo4j::Algo.all_paths(node_a,node_b).outgoing(:friends).depth(1).first
-
-</ruby>
+```
 
 Example: return the length of the first path of relationship :friends found between node_a and node_b:
-<ruby>
+```ruby
   Neo4j::Algo.all_paths(node_a,node_b).outgoing(:friends).first.length
-
-</ruby>
+```
 
 Example: return the relationships of the first path of any relationship found between node_a and node_b:
-<ruby>
+```ruby
   # singular: all_path - return the first path found
   Neo4j::Algo.all_path(node_a,node_b).rels
-
-</ruby>
+```
 
 
 h3. All Simple Paths
@@ -51,17 +47,17 @@ h3. Shortest Paths
 The @Neo4j::Algo.shortest_paths@ and @Neo4j::Algo.shortest_path@ methods find all shortest paths (that is paths with as short Path.length() as possible) between two nodes. These returned paths cannot contain loops (i.e. a node cannot occur more than once in any returned path).
 
 Example, using the expand method just for fun
-<ruby>
+```ruby
 Neo4j::Algo.shortest_path(node_a,node_b).expand{|node| node._rels(:outgoing, :friends)}
 # same as
 Neo4j::Algo.shortest_path(node_a,node_b).outgoing(:friends)
-</ruby>
+```
 
 
 Example, shortest path with two relationships:
-<ruby>
+```ruby
  Neo4j::Algo.shortest_path(node_a,node_b).outgoing(:friends).outgoing(:knows)
-</ruby>
+```
 
 h3. Dijkstra Paths
 
@@ -70,9 +66,9 @@ These returned paths cannot contain loops (i.e. a node cannot occur more than on
 See "here":http://en.wikipedia.org/wiki/Dijkstra%27s_algorithm for more information.
     
 Example:
-<ruby>
+```ruby
 Neo4j::Algo.dijkstra_path(@x,@y).cost_evaluator{|rel,*| rel[:weight]}
-</ruby>
+```
 
 
 h3. With Length Paths
@@ -81,7 +77,7 @@ The @Neo4j::Algo.with_length_paths@ and @Neo4j::Algo.with_length_path@ methods r
 These returned paths cannot contain loops (i.e. a node cannot occur more than once in any returned path).
 Expects setting the depth parameter (the lenghto of the path) by the Algo#depth method.
 
-<ruby>
+```ruby
   Neo4j::Relationship.new(:friends, @x, @y)  # length 1
   Neo4j::Relationship.new(:friends, @x, @b)  # length 3 x->b->c->y
   Neo4j::Relationship.new(:friends, @b, @c)  # length 2 x->b-y
@@ -94,7 +90,7 @@ Expects setting the depth parameter (the lenghto of the path) by the Algo#depth 
   Neo4j::Algo.with_length_path(@x,@y).depth(1) # include(@y)
   Neo4j::Algo.with_length_path(@x,@y).depth(2) # include(@b,@y)
   Neo4j::Algo.with_length_path(@x,@y).depth(3) # include(@b,@c,@y)
-</ruby>
+```
 
 h3. A* Paths
 
@@ -105,8 +101,8 @@ See "here":http://en.wikipedia.org/wiki/A*_search_algorithm for more information
 The algorithm expacts an cost evaluator and estimate evaluator, see @Neo4j::Algo#cost_evaluator@ and @Neo4j::Algo#estimate_evaluator@
 
 Example:
-<ruby>
+```ruby
     Neo4j::Algo.a_star_path(@x,@y).cost_evaluator{|rel,*| rel[:weight]}.estimate_evaluator{|node,goal| returns a float value}
-</ruby>
+```
 
 The estimate_evaluator proc estimates the weight of the remaining path from one node to another.

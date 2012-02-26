@@ -14,7 +14,7 @@ The @Neo4j::Model@ implements the Rails ActiveModel interface and a subset of th
 
 Example:
 
-<ruby>
+```ruby
 class IceCream < Neo4j::Model
   property :flavour
   validates_presence_of :flavour
@@ -22,7 +22,7 @@ end
 
 IceCream.new.valid?  # => false
 IceCream.new(:flavour => "vanilla").valid?  # => true
-</ruby>
+```
 
 The @new@ method does not create a new node in the database (unlike  @Neo4j::NodeMixin#new@) but instead behaves like ActiveRecord the @new@ method. The node will be saved to the database when the @save@ method is called.
 
@@ -63,7 +63,7 @@ h4. Model.property
 The @Neo4j::Model#property@ method accept additional configuration parameters:, @:default@, @:length@ and @:null@ and @:type@
 
 Example:
-<ruby>
+```ruby
 class MyModel < Neo4j::Rails::Model
   # gives title "Mr" unless it is set specifically
   # ensures it is a maximum of 3 chars long
@@ -71,13 +71,13 @@ class MyModel < Neo4j::Rails::Model
   property :title, :default => "Mr", :limit => 3, :null => false
   property :superuser, :foo, :type => :boolean  # both superuser and foo will be converted to true/false values
 end
-</ruby>
+```
 
 h4. Validation
 
 All the normal validations work.
 Example:
-<ruby>
+```ruby
 class Person < Neo4j::Model
   index :email
   validates :email, :uniqueness => true
@@ -85,7 +85,7 @@ class Person < Neo4j::Model
                    :confirmation => true,
                    :length       => { :within => 6..40 }
 end
-</ruby>
+```
 
 In order to get uniquess validation to work you *must* have an exact index on the property, as shown above (*index :email*)
 
@@ -103,20 +103,20 @@ h4. Create with .outgoing(:reltype) <<
 
 You do not need to declare a relationship with a has_n Neo4::Rails::Model class method.
 Instead you can at anytime add any time of relationship between two nodes.
-<ruby>
+```ruby
 n1 = Neo4j::Rails::Model.new
 n2 = Neo4j::Rails::Model.new
 n1.outgoing(:friends) << n2
 n1.save
-</ruby>
+```
 
 Notice that you can also create the something on incoming relationship.
 The example above can also be written like this:
 
-<ruby>
+```ruby
 n2.incoming(:friends) << n1
 n2.save
-</ruby>
+```
 
 Notice you must call *save* in order to persist the relationship do disk.
 
@@ -125,7 +125,7 @@ h4. Create with Neo4j::Rails::Relationship
 The @outgoing@ method from the example above does not return a relationship object since it allows to chain several nodes with the << operator (creating several relationship in one line).
 If you want to set properties on the relationship it's more convinient to create it with the @Neo4j::Rails::Relationship@
 
-<ruby>
+```ruby
 # create a relationship with one property
 rel = Neo4j::Rails::Relationship.new(:type, n1, n2, :since => 1942)
 # add another property on the relationship
@@ -134,7 +134,7 @@ rel[:foo] = "bar"
 rel.save
 # or create and save it in one go
 rel = Neo4j::Rails::Relationship.create(:type, n1, n2, :since => 1942, :foo => 'bar')
-</ruby>
+```
 
 TIP: You can of course also subclass the @Neo4j::Rails::Relationship@ class just like for @Neo4j::Rails::Model@ class to specify domain specific behavour (e.g. validations, callbacks, business logic etc.)
 
@@ -144,7 +144,7 @@ h4. Create with a has_n/has_one accessor method
 The has_n and has_one class methods can generate some convenience method for creating and traversing relationships and nodes.
 Validation will only be performed on each nested node if the @validates_associated@ is specified, see below.
 
-<ruby>
+```ruby
 class Person << Neo4j::Rails::Model
   has_n(:friends)
 end
@@ -153,7 +153,7 @@ p1 = Person.new  # or Person.create
 p2 = Person.new
 p1.friends << p2
 p1.save # => true
-</ruby>
+```
 
 Relationship of same class is assumed by default.  For relationships between different classes, see "Mapping nodes/relationships to Ruby classes":mapping.html#has_list
 
@@ -162,14 +162,14 @@ Notice that you can combine using @friends@ and the @outgoing@ / @incoming@ meth
 These methods may all return both saved and unsaved nodes.
 
 Example:
-<ruby>
+```ruby
 a.friends << b
 a.outgoing(:friends).first # => nil
 a.save
 a.friends << c
 d.incoming(:friends) << a
 a.outgoing(:friends).to_a # =>[b,c,d]
-</ruby>
+```
 
 TIP: Use @ModelClass.relationship@ when specifying relationship name. Instead of the example above write @a.outgoing(Person.friends)@. The reason is that the relationship is prefixed if it is specified with a @to@ node. Example @Person.has_n(:friends).to(Person)@
 
@@ -177,10 +177,10 @@ h4. Create with friends.build and friends.create
 
 Just like Active Record you can create relationship like this:
 
-<ruby>
+```ruby
 a.friends.build(property_hash)
 a.friends.create(property_hash)
-</ruby>
+```
 
 h4. Create with Nested Attributes
 
@@ -196,7 +196,7 @@ by using the @to@ method in @has_one@ or @has_n@.
 
 *Example*
 
-<ruby>
+```ruby
 class Member < Neo4j::Model
   has_n(:posts).to(Post)
   has_one(:avatar).to(Avator)
@@ -206,7 +206,7 @@ class Member < Neo4j::Model
   # when creating, pass in: {:avatar_attributes => {:key => 'value'} }
 end
 
-</ruby>
+```
 
 
 h4. Traversing Nodes
@@ -215,12 +215,12 @@ You can access nodes with the same method that creates relationship: @outgoing@,
 All these methods returns an object thats includes the Ruby Enumerable mixin (which means you can use each, collect, find etc).
 
 Example
-<ruby>
+```ruby
 m = Member.find(42)
 m.outgoing(:posts).find_all{|post| post.keyword == 'ruby'}
 # or
 m.posts.find_all{|post| post.keyword == 'ruby'}
-</ruby>
+```
 
 h4. Traversing with depth > 1
 
@@ -233,11 +233,11 @@ h4. Accessing Relationships
 
 The has_one and has_n method also generate accessors for getting the relationship objects.
 
-<ruby>
+```ruby
 m = Member.find(42)
 m.posts_rels.to_a #=> an array of all type Neo4j::Rails::Relationship (or subclass of that).
 m.avatar_rel #=> an object of  type Neo4j::Rails::Relationship (or subclass of that).
-</ruby>
+```
 
 You can also access any relationship using the rels and rel method, see "here":http://neo4j.rubyforge.org/guides/basic.html#accessing-relationships
 
@@ -245,14 +245,14 @@ h4. Validation
 
 Validation of relationships and nodes for the friends relationship above will not be performed unless @validates_associated@ is specified.
 Example:
-<ruby>
+```ruby
 class Person
   property :name
   validates_presence_of :name
   has_n :friends
   validates_associated :friends
 end
-</ruby>
+```
 
 If an validation error occurs the errors will be aggregated on the 'root' object
 (in the example above that is p1.errors).
@@ -265,7 +265,7 @@ For has_n relationships the name of the accessor is @<name>_rels@ and for has_on
 Both accessors for nodes and relationships returns objects that includes the "Ruby Enumerable mixin":http://ruby-doc.org/core-1.9.3/Enumerable.html.
 
 Example:
-<ruby>
+```ruby
 p1 = Person.create(:name => 'p1')
 p2 = Person.create(:name => 'p2')
 p3 = Person.create(:name => 'p3')
@@ -276,63 +276,63 @@ p1.save
 # set the since property for all relationships between p1 and p2, and p1 and p3:
 p1.friends_rels.each{|r| r[:since] = 1998; r.save!}
 p1.friends_rels.first[:since] # => 1998
-</ruby>
+```
 
 You can also use the @rels@ method for accessing relationships:
 
-<ruby>
+```ruby
   rel = p1.rels(Person.friends).find{|rel| rel.end_node == p3}
-</ruby>
+```
 
 For more info about the rels method read "here":http://neo4j.rubyforge.org/guides/basic.html#accessing-relationships
 
 h4. Finding All Relationships Between Two Nodes
 
 The following example returns all relationships between a and b.
-<ruby>
+```ruby
 a.rels.to_other(b)
-</ruby>
+```
 
 The relationship accessor method also allows you to find the relationships between two nodes using the @to_other@ method (just like the @#rels@ method).
 To only find the friends relationships between those nodes:
-<ruby>
+```ruby
 # find all relationships object between p1 and p3, using the has_n accessor
 p1.friends_rels.to_other(p3)
 
 # not using the has_n accessor
 a.rels(Person.friends).to_other(b)
-</ruby>
+```
 
 h4. destroy and delete
 
 The destroy and delete method works like the Active Record methods.
 
-<ruby>
+```ruby
 rel = p1.rels(:friends).find{|rel| rel.end_node == p3}
 rel.destroy
 
 p1.friends.find(p2).delete
-</ruby>
+```
 
 You can also delete the relationship object like this.
 
-<ruby>
+```ruby
 p1.friends.delete(p2)
-</ruby>
+```
 
 h4. delete_all and destroy_all
 
 You can destroy and delete all relationship in one go (just like Active Record).
 
-<ruby>
+```ruby
 p1.friends.destroy_all
-</ruby>
+```
 
 To destroy all relationships:
-<ruby>
+```ruby
 p1.rels.destroy_all
 p1.rels(:friends).delete_all # no callbacks, and only the friends relationships
-</ruby>
+```
 
 h4. has_list
 
@@ -350,27 +350,27 @@ Let say you want to express the domain that an Actor has a Role to a Movie.
 Example create three files and put them in the @app/model@ folder.
 
 *app/models/role.rb*
-<ruby>
+```ruby
 class Role < Neo4j::Rails::Relationship
   property :title, :character
   index :title
 
   # Notice that you can add validation and callbacks in this class !
 end
-</ruby>
+```
 
 *app/models/actor.rb*
-<ruby>
+```ruby
 class Actor < Neo4j::Rails::Model
   property :name
   has_n(:acted_in).to(Movie).relationship(Role)
   index :name
 end
-</ruby>
+```
 
 
 *app/models/movie.rb*
-<ruby>
+```ruby
 class Movie < Neo4j::Rails::Model
   property :title
   property :year
@@ -381,11 +381,11 @@ class Movie < Neo4j::Rails::Model
   index :title
   index :year
 end
-</ruby>
+```
 
 Now, when you create a relationship between actor and role it will be of type Role.
 Example:
-<ruby>
+```ruby
 an_actor = Actor.find(42)
 an_actor.acted_in << a_film
 an_actor.acted_in_rels.first #=> a Role object
@@ -394,22 +394,22 @@ an_actor.acted_in_rels.first #=> a Role object
 role = an_actor.acted_in.create(:title => 'The Matrix')
 role.character => 'neo'
 role.save
-</ruby>
+```
 
 You can now also navigate the incoming direction since we declared @has_n(:actors).from(Actor, :acted_in)@
-<ruby>
+```ruby
   matrix.actors.to_a #=> all the actors in that film
-</ruby>
+```
 
 Neo4j.rb will prefix relationships when they are declared with to (@has_n(:frineds).to@). 
 Example:
-<ruby>
+```ruby
 actor = Actor.create
 actor.acted_in << movie1
 actor.outgoing(:acted_in) << movie2
 actor.outgoing(:acted_in) # only include movie2
 actor.outgoing(Actor.acted_in) # only include movie1
-</ruby>
+```
 
 TIP: By not specifying which class the relationship is associated to (using the @to@ method above) gives you more freedom. If you instead just declared @Actor.has_n(:acted_in)@ then an actor can have an acted_in relationship to different classes. Example @an_actor.acted_in << Neo4j::Rails::Model.new() << Thingy.create. 
 
@@ -419,7 +419,7 @@ h3. Querying
 The @find@ and @all@ methods use the model's Lucene index to search for either one or a set of nodes respectively. Make sure to index the properties that you'll query on.
 
 *Example Setup*
-<ruby>
+```ruby
 class IceCream < Neo4j::Model
   property :flavour
   property :cone
@@ -427,27 +427,27 @@ class IceCream < Neo4j::Model
   index :flavour
   index :cone
 end
-</ruby>
+```
 
-<ruby>
+```ruby
 vanilla_sugar = IceCream.create(:flavour => 'vanilla', :cone => 'sugar')
 vanilla_waffle = IceCream.create(:flavour => 'vanilla', :cone => 'waffle')
-</ruby>
+```
 
 h4. Find
 
 The @find@ method will find the first node that matches its query or @nil@ if one isn't found.
 
-<ruby>
+```ruby
 IceCream.find('cone: sugar') #=> vanilla_sugar
 IceCream.find('flavour: vanilla') #=> who knows?
 IceCream.find(:flavour => 'vanilla') #=> same as above
 IceCream.find('flavour: chocolate') #=> nil
-</ruby>
+```
 
 The @find@ method will also accept a Neo4j node id which is useful for finding a node in a rails controller.
 
-<ruby>
+```ruby
 class IceCreamController < ApplicationController
   
   def show
@@ -456,15 +456,15 @@ class IceCreamController < ApplicationController
   end
 
 end
-</ruby>
+```
 
 
 The Neo4j::Model also support Active Record like query syntax:
 
-<ruby>
+```ruby
 Model.find(:first, :conditions => { :name => "test" }) # works the same as find("name: \"test\"")
 Model.find(:first, :conditions => { :id => 10 }) # works the same as find(10) or find("10")
-</ruby>
+```
 
 For more information about indexing and quering, see "Indexing and Quering with Lucene":lucene.html
 
@@ -472,7 +472,7 @@ h4. All
 
 The @all@ method will find a set of nodes or relationship. If none is find it will return an empty array.
 
-<ruby>
+```ruby
 IceCream.all #=> [vanilla_sugar, vanilla_waffle]
 
 IceCream.all('flavour: vanilla') #=> [vanilla_sugar, vanilla_waffle]
@@ -482,27 +482,27 @@ IceCream.all('flavour: vanilla AND cone: sugar') #=> [vanilla_sugar]
 IceCream.all('flavour: chocolate') #=> []
 IceCream.all(:flavour => 'chocolate')
 IceCream.find(:all, :condition => {:flavour => 'chocolate'}, :sort => {:name => :asc})
-</ruby>
+```
 
 Tip: String parameter values with special characters, such as URI's, should be escaped first before setting or querying to not conflict with the Lucene Query Parser Syntax:  + - && || ! ( ) { } ^ " ~ * ? : \ . See "Apache Lucene - Query Parser Syntax":http://lucene.apache.org/java/2_4_0/queryparsersyntax.html
 
-<ruby>
+```ruby
 	escaped = URI.escape( "http://neo4j.rubyforge.org/guides", Regexp.new( "[^#{URI::PATTERN::UNRESERVED}]" ))
 	Website.find("uri: #{escaped}")
-</ruby>
+```
 	
 or using String#gsub
 
-<ruby>
+```ruby
 	escaped = "http://neo4j.rubyforge.org/guides".gsub( /([\+\-\&\|\!\(\)\{\}\[\]\^\"\~\*\?\:\\])/ , "\\\1" )
-</ruby>
+```
 
 TIP: The @all@ method also work for subclasses for Neo4j::Rails::Model (but as expected for subclasses of Neo4j::Rails::Relationship).
 
 h4. Fulltext Search
 
 An example of using the lucene full text search index:
-<ruby>
+```ruby
 class BlogEntry < Neo4j::Rails::Model
   property :text
   index :text, :type => :fulltext
@@ -512,7 +512,7 @@ e = BlogEntry.create(:text => 'some long text string')
 
 BlogEntry.find('text: long', :type => :fulltext) #=> e
 BlogEntry.all('text: long', :type => :fulltext).size #=> 1
-</ruby>
+```
 
 Notice that you need to specify the @:fulltext@ configuration property for both declaring the index and searching.
 
@@ -521,7 +521,7 @@ h4. Dynamic Finders
 If you declare an index you neo4j.rb will generate finder methods for you.
 
 Example:
-<ruby>
+```ruby
 class Person
   property :name
   index :name
@@ -529,17 +529,17 @@ end
 
 Person.find_by_name 'andreas'  # with underscore of course, not visible
 
-</ruby>
+```
 
 
 h4. Sorting
 
 Examples:
-<ruby>
+```ruby
 Person.all('name: Test*').asc(:name).desc(:age)
 Person.find(:all, 'name: Test*', :page => 2, :per_page => 2, :sort => {:name => :asc}
 Person.first(:conditions => 'name: Test*', :sort => {:name => :asc})
-</ruby>
+```
 
 You can add a paginate prefix and it will be paginated (need to specify :page and :per_page parameters).
 
@@ -552,12 +552,12 @@ h3. Timestamps
 If a @Neo4j::Rails::Model@ or a @Neo4j::Rails::Relationship@ class (or subclass) has the property @updated_at@ or @created_at@ then 
 it will be timestamped. This is all that is required.
 
-<ruby>
+```ruby
 class Role < Neo4j::Rails::Relationship
   property :updated_at
   property :created_at
 end
-</ruby>
+```
 
 That's all you need to do. If you want to disable this behaviour check the configuration below.
 
@@ -577,7 +577,7 @@ Many of the familiar API methods from ActiveRecord are duplicated in Neo4j::Mode
 * "Neo4j::Rails::Versioning":http://blog.vivekprahlad.com/versioning-rails-models-with-neojrb
 
 Methods:
-<ruby>
+```ruby
 class Neo4j::Model
   def valid?; end
   def save; end
@@ -606,7 +606,7 @@ class Neo4j::Model
 
   def ref_node(&block); end  # Multitenancy
 end
-</ruby>
+```
 
 For multitenancy support check "this":http://neo4j.rubyforge.org/guides/configuration.html#multitenancy
 
@@ -620,16 +620,16 @@ h4. Transaction and around_filter
 This class can be used as a filter in order to wrap methods in one transactions.
 
 Example:
-<ruby>
+```ruby
 class UsersController < ApplicationController
   around_filter Neo4j::Rails::Transaction, :only => [:create]
-</ruby>
+```
 
 The @Neo4j::Rails::Transaction@ class can also be used to access the current running transaction in order
 to signal for a rollback.
 
 Example:
-<ruby>
+```ruby
 class UsersController < ApplicationController
    around_filter Neo4j::Rails::Transaction, :only => [:create, :update]
 
@@ -638,14 +638,14 @@ class UsersController < ApplicationController
      #.. something when wrong, rollback everyting
      Neo4j::Rails::Transaction.current.fail
    end
-</ruby>
+```
 
 h4. Model#transaction
 
 Notice that you can also use the @Model.transaction@ method to wrap a block of code in a transaction.
 
 Example:
-<ruby>
+```ruby
 class UsersController < ApplicationController
   def update
     Users.transaction do |tx|
@@ -654,7 +654,7 @@ class UsersController < ApplicationController
       tx.fail
     end
   end
-</ruby>
+```
 
 
 h3. Rails Generators
@@ -704,14 +704,14 @@ h4. Replace ActiveRecord with Neo4j
 
 Edit the config/application.rb
 comment the line require 'rails/all' and add
-<ruby>
+```ruby
 require "action_controller/railtie"
 require "action_mailer/railtie"
 require "active_resource/railtie"
 require "rails/test_unit/railtie"
 require "sprockets/railtie" # Rails 3.1+ only
 require 'neo4j'
-</ruby>
+```
 
 h4. Include Dependency to Neo4j
 
@@ -726,10 +726,10 @@ h4. Configuration
 You can set the location of the database in the @config/application.rb@ file.
 Example:
 
-<ruby>
+```ruby
 config.neo4j.storage_path = "#{config.root}/db/neo4j-#{Rails.env}"
 config.neo4j.timestamps = false  # disable automatic timestamps on updated_at and created_at properties
-</ruby>
+```
 
 
 h4. Deployment
@@ -767,11 +767,11 @@ neo4j-jars -backup
 </pre>
 
 To perform the backup
-<ruby>
+```ruby
 require 'neo4j'
 Neo4j.load_online_backup
 Neo4j::OnlineBackup('localhost').incremental('/var/backup')
-</ruby>
+```
 
 h3. HA Cluster
 
@@ -815,14 +815,14 @@ Add in the config/application.rb file
 
 In your controller paginate the traversal or search result.
 Example
-<ruby>
+```ruby
  def index
    # Example 1, with lucene query does support sorting !
    @users = User.paginate(:all, 'name: P*', :total_entries => 100,:page => params[:page], :per_page => 3)
    # Example 2, with traversal, does not support sorting
    @users = User.all.paginate(:page => params[:page], :per_page => 3)
  end    
-</ruby>
+```
 
 In the view.
 <erb>
@@ -856,7 +856,7 @@ h4. Why can't I update nested models: node.nested << x; node.nested.save ?
 Because you have not enabled identity map, see above.
 Let say you have the following class:
 
-<ruby>
+```ruby
 class Person < Neo4j::Rails::Model
   has_one(:nested)
 end
@@ -864,36 +864,36 @@ end
 node = Person.create
 node.nested = Person.create
 node.save
-</ruby>
+```
 
 Then you can't update the @node.nested@ 
-<ruby>
+```ruby
 node.nested[:some_property] = 'some value'
 node.nested.nested << other_node
 node.nested.save
-</ruby>
+```
 
 Instead you must use a temporary variable, like this:
 
-<ruby>
+```ruby
 tmp = node.nested
 tmp[:some_property] = 'some value'
 tmp.nested << other_node
 tmp.save
-</ruby>
+```
 
 The reason is that the @node.nested@ creates a new instance of a
 wrapped node.
 
 However, the following will work:
-<ruby>
+```ruby
 n = Person.create
 n.nested = Person.create
 n.nested[:name] = 'foo'
 n.save
 
 n.nested[:name] # => 'foo'
-</ruby>
+```
 
 You do not need a temporary variable in this case since the relationship is not 
 persisted yet.

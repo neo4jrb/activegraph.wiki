@@ -14,24 +14,24 @@ h4. Find all nodes of a class
 
 Notice this rules is always included when using @Neo4j::Model@
 
-<ruby>
+```ruby
 class Person
   include Neo4j::NodeMixin
   rule :all
 end
-</ruby>
+```
 
 You can then find all node of the class Person.
-<ruby>
+```ruby
 Person.all.each {|p| puts p}
-</ruby>
+```
 
 This also works for subclasses.
 
-<ruby>
+```ruby
 class Employee < Person
 end
-</ruby>
+```
 
 Employee.all # only the employee subclass nodes
 
@@ -41,39 +41,39 @@ h4. Rule Groups
 
 You can add a proc to the rule which will decide if the node should be included or not in the given rule group.
 
-<ruby>
+```ruby
 class Reader
   include Neo4j::NodeMixin
   property :age
   rule(:old) { age > 10}
 end
-</ruby>
+```
 
 The rule group @old@ will contain all nodes that evaluates the given proc to @true@. The proc will be called 
 when a node or relationship is created, deleted, updated.
 
 To find all nodes of class @Reader@ with property @age > 10@ 
-<ruby>
+```ruby
 Reader.old  # returns an Enumerable object
-</ruby>
+```
 
 
 Each node will also have a method @old?@
 Example:
-<ruby>
+```ruby
 
 r = Neo4j::Transaction.run {Reader.new :age => 1}
 r.old? #=> false
 Neo4j::Transaction.run {r.age = 15}
 r.old? #=> true
-</ruby>
+```
 
 TIP: Notice that you must commit the transaction in order to trigger the Rules, as shown in the example above.
 
 h4. Chaining Rules
 
 You can combine rules, example
-<ruby>
+```ruby
 class NewsStory
   include Neo4j::NodeMixin
   has_n :readers
@@ -85,7 +85,7 @@ end
 
 NewsStory.featured.embargoed
 NewsStory.all.featured.embargoed
-</ruby>
+```
 
 h4. Rules Triggering other Rules
 
@@ -93,7 +93,7 @@ Let say we have two classes: Reader and NewsStory.
 We want to find out if a story has young or old readers.
 You can trigger other rules with the @:triggers@ parameter.
 
-<ruby>
+```ruby
 class Reader
   include Neo4j::NodeMixin
   property :age
@@ -107,11 +107,11 @@ class NewsStory
   # young readers for only young readers - find first person which is not young, if not found then the story has only young readers
   rule(:young_readers) { !readers.find { |user| !user.young? } }
 end
-</ruby>
+```
 
 When a node in the @young@ rule group changes it will trigger the incoming relationship @readers@ (defined by has_n :readers).
 <!-- What happens if :trigger is omitted? Why would it not still work? -->
-<ruby>
+```ruby
 user  = Reader.new :age => 200
 story = NewsStory.new 
 story.readers << user
@@ -123,7 +123,7 @@ user[:age] = 2
 # create a new transaction so that it can trigger rules
 
 NewsStory.young_readers # should include story
-</ruby>
+```
 
 h3. Functions
 
@@ -135,7 +135,7 @@ TIP: This is only available in upcoming 1.0.0.beta.24 release (or latest from gi
 h4. Counting
 
 To count all nodes 
-<ruby>
+```ruby
 class Person
   include Neo4j::NodeMixin
   include :all, :functions => [Count.new]
@@ -146,11 +146,11 @@ Person.new
 Person.all.count # => 1
 # same as
 Person.count(:all)
-</ruby>
+```
 
 To count only a subset.
 
-<ruby>
+```ruby
 class Person
   include Neo4j::NodeMixin
   # notice the :functions parameter can take an array of functions, or just one function
@@ -158,7 +158,7 @@ class Person
 end
 Person.count(:old)
 
-</ruby>
+```
 
 TIP: Neo4j/Rails Neo4j::Model already includes one rule: <pre>rule(:all, functions => Count.new)</pre>. The count method on the @Person.all.count@ will not traverse and count all nodes. Instead, it will read the count function value on the rule node, which is much faster.
 
@@ -166,7 +166,7 @@ h4. Sum
 
 The following function will sum the age of every people in the rule group @old@
 
-<ruby>
+```ruby
 class Person
   include Neo4j::NodeMixin
   rule(:old, :functions => Sum.new(:age)) {  age > 10 }
@@ -175,7 +175,7 @@ end
 Person.sum(:old, :age)
 # same as
 Person.old.sum(:age)
-</ruby>
+```
 
 
 h4. Creating your own Rule Function
@@ -183,7 +183,7 @@ h4. Creating your own Rule Function
 Inherit from the @Neo4j::Functions::Function@ class, and implement the @update@ and @function_name@ method.
 Here is the implementation of the @sum@ function
 
-<ruby>
+```ruby
     class Sum < Function
       # Updates the function's value.
       # Called after the transactions commits and a property has been changed on a node.
@@ -204,7 +204,7 @@ Here is the implementation of the @sum@ function
         :sum
       end
 
-</ruby>
+```
 
 h3. Performance 
 
@@ -212,11 +212,11 @@ You may get some better performance using a parameter in your proc.
 
 Example:
 
-<ruby>
+```ruby
 class Person
   rule(:old) {|node| node[:age] > 10}
 end
-</ruby>
+```
 
 Then a ruby object (of type Person in the example above) will not be created that wraps the Java Node 
 Instead it will use the java node object as an parameter as shown above.

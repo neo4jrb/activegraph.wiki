@@ -16,12 +16,12 @@ The "Neo4j::Batch::Inserter":http://neo4j.rubyforge.org/classes/Neo4j/Batch/Inse
 API for creating nodes,properties,relationships and lucene indexes.
 
 Example
-<ruby>
+```ruby
 inserter = Neo4j::Batch::Inserter.new(storage, config)
 node_a = inserter.create_node('name' => 'andreas')
 node_c = inserter.create_node('name' => 'craig')'
 inserter.create_rel(:friends, node_a, node_c, :since => '2009')
-</ruby>
+```
 
 node_a and node_b are simply Fixnum objects - the node id.
 The property hash keys should be strings.
@@ -33,7 +33,7 @@ The @Inserter#create_node@ takes an extra parameter, the class you want to index
 
 Example:
 
-<ruby>
+```ruby
 class Person
   include Neo4j::NodeMixin
 end
@@ -41,19 +41,19 @@ end
 inserter = Neo4j::Batch::Inserter.new # use the default Neo4j::Config and storage location
 node_a = inserter.create_node({'name' => 'andreas'}, Person)
 node_c = inserter.create_node({'name' => 'craig', Person)
-</ruby>
+```
 
 This will add the Neo4j.rb internal property @_classname@ which is needed to map nodes to Ruby classes.
 
 Creating relationships using the RelationshipMixin works in a similar way.
 
-<ruby>
+```ruby
 my_relationship = inserter.create_rel(rel_type, from_node, to_node, props_hash, MyRelationshipClass)
-</ruby>
+```
 
 h4. Relationships, has_n
 
-<ruby>
+```ruby
 class Person
   include Neo4j::NodeMixin
   has_n(:friends).to(Person)
@@ -64,7 +64,7 @@ node_a = inserter.create_node({'name' => 'andreas'}, Person)
 node_c = inserter.create_node({'name' => 'craig'}, Person)'
 
 inserter.create_rel(Person.friends, node_a, node_b, :since => '2009')
-</ruby>
+```
 
 This create a relationship of type 'Person#friend' from node_a to node_b.
 Notice the @Person.friends@ class method was generated because of the @has_n(:friends).to(Person)@ above.
@@ -77,7 +77,7 @@ create lucene index if you have declared them.
 
 Example:
 
-<ruby>
+```ruby
 # declare an (exact by default) index on property name on Neo4j::Node (the java Neo4j node objects)
 Neo4j::Node.index :name
 
@@ -85,7 +85,7 @@ Neo4j::Node.index :name
 inserter = Neo4j::Batch::Inserter.new(storage, config)
 # create_node will now index property name
 node_a = inserter.create_node('name' => 'andreas')
-</ruby>
+```
 
 
 h3. Index on NodeMixin or Model
@@ -95,7 +95,7 @@ in a similar manner to indexing a @Neo4j::Node@
 
 
 Example:
-<ruby>
+```ruby
 class Person
   include Neo4j::NodeMixin
   index :desc => :fulltext
@@ -105,7 +105,7 @@ inserter = Neo4j::Batch::Inserter.new(storage, config)
  # the next line will add a lucene index on field desc
 node_a = inserter.create_node(:desc => 'bla bla', Person)
 
-</ruby>
+```
 
 h3. Using Index
 
@@ -116,12 +116,12 @@ and @index_query@ uses the full lucene syntax.
 
 Example:
 
-<ruby>
+```ruby
 inserter = Neo4j::Batch::Inserter.new
 inserter.index_flush
 node_a = inserter.index_get('name', 'andreas').first
 node_b = inserter.index_query('name: craig').first
-</ruby>
+```
 
 h3. Shutdown
 
@@ -130,12 +130,12 @@ Failing to invoke the shutdown method may corrupt the store !
 
 Example
 
-<ruby>
+```ruby
 inserter = Neo4j::Batch::Inserter.new
 
 # lots of operation using the inserter
 inserter.shutdown
-</ruby>
+```
 
 The shutdown method will also shutdown all index inserters.
 

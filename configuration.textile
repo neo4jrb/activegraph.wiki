@@ -16,7 +16,7 @@ You can split the graph database (and the lucene database) into separated parts 
 
 Example:
 
-<ruby>
+```ruby
 a = User.all[0] # could be any Neo4j node object
 b = User.all[1]
 Neo4j.threadlocal_ref_node = a  # store this in the current thread
@@ -28,15 +28,15 @@ Product.find('name: p') #=> the product p
 Neo4j.threadlocal_ref_node = b
 Product.all.size #=> 0
 Product.find('name: p') #=> nil
-</ruby>
+```
 
 If you want to share data between different users, example:
-<ruby>
+```ruby
 class Shared < Neo4j::Rails::Model
   property :foo
   ref_node { Neo4j.default_ref_node }
 end
-</ruby>
+```
 
 When used from rails the thread context variable Neo4j.threadlocal_ref_node is automtically reset after each request (Rack Middleware). The same is true for lucene connections.
 
@@ -111,9 +111,9 @@ It uses "this":https://github.com/andreasronge/neo4j/blob/master/config/neo4j/co
 You can change or add any configuration property by using @Neo4j::Config[key]=value@.
 
 You can also load configuration from your own file, example:
-<ruby>
+```ruby
 Neo4j::Config.default_file='/var/neo4j/config.yaml'
-</ruby>
+```
 
 h4. Neo4j Java Configuration
 
@@ -127,7 +127,7 @@ When using Neo4j.rb from rails you can use the normal rails configuration to set
 
 Example @config/application.rb@ 
 
-<ruby>
+```ruby
 module Neo4jRailsExample
   class Application < Rails::Application
     ... 
@@ -138,7 +138,7 @@ module Neo4jRailsExample
     config.neo4j.storage_path = "#{config.root}/db/neo4j-#{Rails.env}"
   end
 end
-</ruby>
+```
 
 h3. JRuby Configuration
 
@@ -192,11 +192,11 @@ The flow for testing with this PR would be:
 
 If you want to concentrate on a single spec/example group, just add the <tt>:focus</tt> tag and only this spec will be executed by guard:
 
-<ruby>
+```ruby
 it "should do something", :focus do
   do_something
 end
-</ruby>
+```
 
 Additionally the following are included:
 

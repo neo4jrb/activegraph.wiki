@@ -89,17 +89,17 @@ By now you've seen that the +form_tag+ helper accepts 2 arguments: the path for 
 
 As with the +link_to+ helper, the path argument doesn't have to be given a string. It can be a hash of URL parameters that Rails' routing mechanism will turn into a valid URL. However, this is a bad way to pass multiple hashes as method arguments:
 
-<ruby>
+```ruby
 form_tag(:controller => "people", :action => "search", :method => "get", :class => "nifty_form")
 # => <form accept-charset="UTF-8" action="/people/search?method=get&class=nifty_form" method="post">
-</ruby>
+```
 
 Here you wanted to pass two hashes, but the Ruby interpreter sees only one hash, so Rails will construct a URL with extraneous parameters. The correct way of passing multiple hashes as arguments is to delimit the first hash (or both hashes) with curly brackets:
 
-<ruby>
+```ruby
 form_tag({:controller => "people", :action => "search"}, :method => "get", :class => "nifty_form")
 # => <form accept-charset="UTF-8" action="/people/search" method="get" class="nifty_form">
-</ruby>
+```
 
 This is a common pitfall when using form helpers, since many of them accept multiple hashes. So in future, if a helper produces unexpected output, make sure that you have delimited the hash parameters properly.
 
@@ -115,9 +115,9 @@ Rails provides a series of helpers for generating form elements such as checkbox
 
 then the controller code should use
 
-<ruby>
+```ruby
 params[:query]
-</ruby>
+```
 
 to retrieve the value entered by the user. When naming inputs, be aware that Rails uses certain conventions that control whether values are at the top level of the +params+ hash, inside an array or a nested hash and so on. You can read more about them in the parameter_names section. For details on the precise usage of these helpers, please refer to the "API documentation":http://api.rubyonrails.org/classes/ActionView/Helpers/FormTagHelper.html.
 
@@ -220,11 +220,11 @@ While this is an increase in comfort it is far from perfect. If Person has many 
 
 Assume we have a controller for dealing with articles +app/controllers/articles_controller.rb+:
 
-<ruby>
+```ruby
 def new
   @article = Article.new
 end
-</ruby>
+```
 
 The corresponding view +app/views/articles/new.html.erb+ using +form_for+ looks like this:
 
@@ -283,15 +283,15 @@ h4. Relying on Record Identification
 
 The Article model is directly available to users of the application, so -- following the best practices for developing with Rails -- you should declare it *a resource*:
 
-<ruby>
+```ruby
 map.resources :articles
-</ruby>
+```
 
 TIP: Declaring a resource has a number of side-affects. See "Rails Routing From the Outside In":routing.html#resource-routing-the-rails-default for more information on setting up and using resources.
 
 When dealing with RESTful resources, calls to +form_for+ can get significantly easier if you rely on *record identification*. In short, you can just pass the model instance and have Rails figure out model name and the rest:
 
-<ruby>
+```ruby
 ## Creating a new article
 # long-style:
 form_for(:article, @article, :url => articles_path)
@@ -303,7 +303,7 @@ form_for(@article)
 form_for(:article, @article, :url => article_path(@article), :html => { :method => "put" })
 # short-style:
 form_for(@article)
-</ruby>
+```
 
 Notice how the short-style +form_for+ invocation is conveniently the same, regardless of the record being new or existing. Record identification is smart enough to figure out if the record is new by asking +record.new_record?+. It also selects the correct path to submit to and the name based on the class of the object.
 
@@ -315,15 +315,15 @@ h5. Dealing with Namespaces
 
 If you have created namespaced routes, +form_for+ has a nifty shorthand for that too. If your application has an admin namespace then
 
-<ruby>
+```ruby
 form_for [:admin, @article]
-</ruby>
+```
 
 will create a form that submits to the articles controller inside the admin namespace (submitting to +admin_article_path(@article)+ in the case of an update). If you have several levels of namespacing then the syntax is similar:
 
-<ruby>
+```ruby
 form_for [:admin, :management, @article]
-</ruby>
+```
 
 For more information on Rails' routing system and the associated conventions, please see the "routing guide":routing.html.
 
@@ -334,9 +334,9 @@ The Rails framework encourages RESTful design of your applications, which means 
 
 Rails works around this issue by emulating other methods over POST with a hidden input named +"_method"+, which is set to reflect the desired method:
 
-<ruby>
+```ruby
 form_tag(search_path, :method => "put")
-</ruby>
+```
 
 output:
 
@@ -418,10 +418,10 @@ h4. Select Boxes for Dealing with Models
 
 In most cases form controls will be tied to a specific database model and as you might expect Rails provides helpers tailored for that purpose. Consistent with other form helpers, when dealing with models you drop the +_tag+ suffix from +select_tag+:
 
-<ruby>
+```ruby
 # controller:
 @person = Person.new(:city_id => 2)
-</ruby>
+```
 
 <erb>
 # view:
@@ -503,9 +503,9 @@ outputs (with actual option values omitted for brevity)
 
 The above inputs would result in +params[:start_date]+ being a hash with keys +:year+, +:month+, +:day+. To get an actual Time or Date object you would have to extract these values and pass them to the appropriate constructor, for example
 
-<ruby>
+```ruby
 Date.civil(params[:start_date][:year].to_i, params[:start_date][:month].to_i, params[:start_date][:day].to_i)
-</ruby>
+```
 
 The +:prefix+ option is the key used to retrieve the hash of date components from the +params+ hash. Here it was set to +start_date+, if omitted it will default to +date+.
 
@@ -528,9 +528,9 @@ outputs (with actual option values omitted for brevity)
 
 which results in a +params+ hash like
 
-<ruby>
+```ruby
 {:person => {'birth_date(1i)' => '2008', 'birth_date(2i)' => '11', 'birth_date(3i)' => '22'}}
-</ruby>
+```
 
 When this is passed to +Person.new+ (or +update_attributes+), Active Record spots that these parameters should all be used to construct the +birth_date+ attribute and uses the suffixed information to determine in which order it should pass these parameters to functions such as +Date.civil+.
 
@@ -579,14 +579,14 @@ h4. What Gets Uploaded
 
 The object in the +params+ hash is an instance of a subclass of IO. Depending on the size of the uploaded file it may in fact be a StringIO or an instance of File backed by a temporary file. In both cases the object will have an +original_filename+ attribute containing the name the file had on the user's computer and a +content_type+ attribute containing the MIME type of the uploaded file. The following snippet saves the uploaded content in +#{Rails.root}/public/uploads+ under the same name as the original file (assuming the form was the one in the previous example).
 
-<ruby>
+```ruby
 def upload
   uploaded_io = params[:person][:picture]
   File.open(Rails.root.join('public', 'uploads', uploaded_io.original_filename), 'w') do |file|
     file.write(uploaded_io.read)
   end
 end
-</ruby>
+```
 
 Once a file has been uploaded, there are a multitude of potential tasks, ranging from where to store the files (on disk, Amazon S3, etc) and associating them with models to resizing image files and generating thumbnails. The intricacies of this are beyond the scope of this guide, but there are several plugins designed to assist with these. Two of the better known ones are "Attachment-Fu":http://github.com/technoweenie/attachment_fu and "Paperclip":http://www.thoughtbot.com/projects/paperclip.
 
@@ -616,13 +616,13 @@ can be replaced with
 
 by defining a LabellingFormBuilder class similar to the following:
 
-<ruby>
+```ruby
 class LabellingFormBuilder < ActionView::Helpers::FormBuilder
   def text_field(attribute, options={})
     label(attribute) + super
   end
 end
-</ruby>
+```
 
 If you reuse this frequently you could define a +labeled_form_for+ helper that automatically applies the +:builder => LabellingFormBuilder+ option.
 
@@ -643,10 +643,10 @@ Fundamentally HTML forms don't know about any sort of structured data, all they 
 
 TIP: You may find you can try out examples in this section faster by using the console to directly invoke Rails' parameter parser. For example,
 
-<ruby>
+```ruby
 ActionController::UrlEncodedPairParser.parse_query_parameters "name=fred&phone=0123456789" 
 # => {"name"=>"fred", "phone"=>"0123456789"}
-</ruby>
+```
 
 h4. Basic Structures
 
@@ -672,9 +672,9 @@ Hashes can be nested as many levels as required, for example
 
 will result in the +params+ hash being
 
-<ruby>
+```ruby
 {'person' => {'address' => {'city' => 'New York'}}}
-</ruby>
+```
 
 Normally Rails ignores duplicate parameter names. If the parameter name contains an empty set of square brackets [] then they will be accumulated in an array. If you wanted people to be able to input multiple phone numbers, you could place this in the form:
 
@@ -731,9 +731,9 @@ Assuming the person had two addresses, with ids 23 and 45 this would create outp
 
 This will result in a +params+ hash that looks like
 
-<ruby>
+```ruby
 {'person' => {'name' => 'Bob', 'address' => {'23' => {'city' => 'Paris'}, '45' => {'city' => 'London'}}}}
-</ruby>
+```
 
 Rails knows that all these inputs should be part of the person hash because you called +fields_for+ on the first form builder. By specifying an +:index+ option you're telling Rails that instead of naming the inputs +person[address][city]+ it should insert that index surrounded by [] between the address and the city. If you pass an Active Record object as we did then Rails will call +to_param+ on it, which by default returns the database id. This is often useful as it is then easy to locate which Address record should be modified. You can pass numbers with some other significance, strings or even +nil+ (which will result in an array parameter being created).
 
