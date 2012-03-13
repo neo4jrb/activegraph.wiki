@@ -31,6 +31,8 @@ The full lucene query syntax is available, see "here":http://lucene.apache.org/j
   Person.find('name: andreas').first #=> andreas
 ```
 
+Note that only properties that have been set are added to the index.  Thus a property with no set value and no default value will NOT be matched by a wildcard query (*)!
+
 TIP: You can only query the index after the transaction commits, unless you manage the indexing yourself, see below.
 
 h4. Neo4j::RelationshipMixin
