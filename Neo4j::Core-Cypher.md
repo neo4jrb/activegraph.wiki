@@ -34,14 +34,17 @@ Neo4j.query(joe_node) do |joe|
   joe > r > friends_of_friends
   r.exist?
   ret(friends_of_friends[:name], count).desc(count).asc(friends_of_friends[:name])
+end
 ```
 
 Or like this using the `outgoing` instead of the `>` operator
 
 ```ruby
+Neo4j.query(joe_node) do |joe|
  friends_of_friends = joe.outgoing(:knows).outgoing(:knows)
  r = rel('r?:knows').as(:r)
  joe > r > friends_of_friends
  r.exist?
  ret(friends_of_friends[:name], count).desc(count).asc(friends_of_friends[:name])
+end
 ```
