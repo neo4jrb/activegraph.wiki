@@ -36,7 +36,35 @@ result.first[:n0] #=> returns the node 3
 Notice that the query result is a once forward Enumerable object.
 To read the result more then once use `#to_a` to create an array of the Enumerable.
 
+The query method allows parameters for start nodes and relationships.
+Example:
 
+#### Change variable binding
+
+There is a `#as` method which will change the name of the columns.
+Example:
+
+```ruby
+result = Neo4j.query{ node(3).as(:x }
+result.columns # => [:x]
+result.first[:x] #=> returns the node 3
+```
+
+#### Using existing nodes and relationship
+
+```ruby
+Neo4j.query(node){|n| n }
+# same as START n0=node(n.neo_id) RETURN n0
+```
+
+#### Multiple nodes by id
+
+Selected by an array in the argument:
+
+```ruby
+Neo4j.query([node1, node2]){|n| n }
+# same as START n0=node(node1.neo_id, node2.neo_id) RETURN n0
+```
 ### Example 5.2. Basic Friend finding based on social neighborhood
 See [[http://docs.neo4j.org/chunked/snapshot/cypher-cookbook-friend-finding.html]]
 Let say we want to express the following Cypher Query:
