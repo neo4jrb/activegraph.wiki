@@ -25,6 +25,7 @@ ORDER BY COUNT(*) DESC, friend_of_friend.name
 ```
 
 This can be done like this:
+
 ```ruby
 Neo4j.query(joe_node) do |joe|
   friends_of_friends = node(:friends_of_friends)
