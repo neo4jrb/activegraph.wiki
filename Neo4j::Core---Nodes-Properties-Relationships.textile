@@ -1,5 +1,3 @@
-h2. Nodes, Properties and Relationships
-
 The Neo4j node space consists of three basic elements: nodes, relationships that connect nodes and properties attached
 to both nodes and relationships. All relationships have a type, for example if the node space represents
 a social network, a relationship type could be *knows*. If a relationship of the type *knows* connects two nodes,
