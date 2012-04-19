@@ -1,6 +1,10 @@
-h2. Core (neo4j-core)
+h2. [[Neo4j::Core|http://github.com/andreasronge/neo4j-core]]
+
 * [[Nodes, Properties & Relationships|Neo4j::Core-Nodes-Properties-Relationships]] 
+
 h2. Wrapper (neo4j-wrapper)
+
 * [[Indexing|Neo4j::Wrapper-Index]]
+
 h2. Neo4j (neo4j)
 
