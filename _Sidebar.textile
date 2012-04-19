@@ -1,2 +1,6 @@
-[[Neo4j::Core-Nodes-Properties-Relationships]]
-[[Neo4j::Core-Index]]
+h2. Core (neo4j-core)
+[[Neo4j::Core-Nodes-Properties-Relationships]] 
+h2. Wrapper (neo4j-wrapper)
+[[Neo4j::Wrapper-Index]]
+h2. Neo4j (neo4j)
+
