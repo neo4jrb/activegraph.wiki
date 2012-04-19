@@ -1,2 +1,2 @@
-[[Neo4j::Core#-Nodes-Properties-Relationships.textile]]
-[[Lucene|lucene]]
+[[Neo4j::Core-Nodes-Properties-Relationships]]
+[[Neo4j::Core-Index]]
