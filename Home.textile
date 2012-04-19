@@ -1,0 +1,4 @@
+Neo4j.rb is a graph database for JRuby.
+
+
+It consists of three gems
