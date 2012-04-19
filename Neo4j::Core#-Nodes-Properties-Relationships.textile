@@ -6,8 +6,6 @@ a social network, a relationship type could be *knows*. If a relationship of the
 that probably represents two people that know each other. A lot of the semantics, the meaning, of a node space
 is encoded in the relationship types of the application. 
 
-endprologue.
-
 h3. Creating Nodes
 
 Example of creating a "Neo4j::Node":http://neo4j.rubyforge.org/classes/Neo4j/Node.html
