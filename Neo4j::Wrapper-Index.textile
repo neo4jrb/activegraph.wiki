@@ -2,13 +2,15 @@ h3. Index
 
 In order to perform a query you must declare an index on the fields.
 A Lucene index can be declared on nodes and relationships and Neo4j::Model classes.
+Notice the @Neo4j::Rails::Model#find@ method has a different syntax - similar to ActiveRecord.
+Also when using the @Neo4j::Rails::Model#property@ method and indexing properties it will generate finder methods, just like ActiveRecord.
 
 Example:
 
 ```ruby
 class Person
   include Neo4j::NodeMixin
-  index :name
+  property :name, :index => :exact
 end
 ```
 
@@ -44,90 +46,13 @@ Example:
 ```ruby
   class Person
     include Neo4j::NodeMixin
-    index :name, :type => :fulltext
+    property :name, :index => :fulltext
   end
 ```
 
 ```ruby
   Person.find('name: andreas', :type => :fulltext).first #=> andreas
 ```
-
-h3. Indexing Related Nodes (Shared Index)
-
-This feature is experimental, use it with care !
-
-Two or more classes can share the same index. For example, let say we have two classes Person and Phone and
-each person can have several phone number nodes.
-
-Example:
-```ruby
-class Person
-  include Neo4j::NodeMixin
-  has_n :phones
-  index :name
-end
-```
-
-```ruby
-class Phone
-  include Neo4j::NodeMixin
-  index :number
-end   
-```
-
-With the example above we can only query and find Phone nodes. If we want to query both the Person and Phone nodes we should use the ''via''
-key word.
-
-Example
-```ruby
-class Phone  # forward declaration, needed below
-   include Neo4j::NodeMixin
-end
-```
-
-```ruby
-   class Person
-      include Neo4j::NodeMixin
-      has_n(:phones).to(Phone)
-      index :name
-   end
-```
-
-```ruby
-class Phone
-   has_n(:people).from(Person, :phones)  # several people can have the same phone number
-   index :number, :via => :people
-end   
-```
-
-We can now do a query on the Person class instead.
-
-Example
-```ruby
-Person.find('name: *smith AND phone: "040*")
-```
-
-*Gotchas*
-
-# You can only index incoming relationship
-# You must declare both direction with to and from in a has_n or has_one.
-# This is experimental, use it with care !
-
-h3. Reuse an Indexer (Shared Index)
-
-You can specify that a class should use the same lucene index as another class.
-
-Example
-```ruby
-class Employee
-  property :employee_id
-  node_indexer Person
-  index :employee_id
-end
-```
-
-The Employee and Person class now shares the same index. That means that you can search on indexes declared
-in both the Person and Employee classes.
 
 h3. Query Syntax
 
@@ -162,8 +87,7 @@ Example:
 ```ruby
 class Person
   include Neo4j::NodeMixin
-  property :age, :type => Fixnum
-  index :age
+  property :age, :type => Fixnum, :index => :exact
 ```
 
 h3. Range Queries
@@ -186,8 +110,7 @@ If you specify a :type of Date or DateTime it will be translated into an Fixnum.
 ```ruby
 class Person
   include Neo4j::NodeMixin
-  property :born, :type => Date
-  index :born
+  property :born, :type => Date, :index => :exact
 end
 
 Person.find(:born => Date.today - 5 .. Date.today)
@@ -217,8 +140,7 @@ h3. Date Queries
 
 ```ruby
 class Person
-  property :born, :type => DateTime
-  index :born
+  property :born, :type => DateTime, :index => :exact
 end
 Person.find(:born).between(Date.today, 5.years.ago)
 ```
@@ -280,4 +202,8 @@ Person.find('name: andreas', :type => :fulltext, :wrapped => false)
 
 When using the @:wrapped => false@ parameter the find method will return a Java @org.neo4j.graphdb.index.IndexHit@ instance
 (which works like an Ruby Enumerable so you can use the normal each, collect etc.. methods)
+
+h3. Gotchas
+
+Nil values will never be indexed !
 
