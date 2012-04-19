@@ -126,7 +126,7 @@ h3. Cypher and Rules
 
 The traversals can be converted to cypher queries by using the @query@ method.
 In this example we are going to use the @Neo4j::Rails::Model@ instead of including the @Neo4j::NodeMixin@
-(they both include the same mixin).
+(they both include the same mixin). See [[Cypher DSL query|Neo4j::Core-Cypher]] how to use the Neo4j.rb Cypher DSL.
 
 ```ruby
 class Person < Neo4j::Rails::Model
@@ -135,6 +135,8 @@ end
 Person.all.query.to_s # => "START n0=node(2) MATCH (n0)-[:`_all`]->(default_ret) RETURN default_ret" 
 Person.all.query.to_a # => returns a once only forward read Enumerable of all person instances.
 ```
+
+Notice that the all rule is by default included when using the @Neo4j::Rails::Model@
 
 h4. Cypher Where Clause
 
@@ -146,6 +148,55 @@ Person.all.query(:age => 42).to_a #=> only return person objects with age proper
 ```
 
 h4. Cypher DSL blocks
+
+The query a set of nodes scoped by a rule with a [[Cypher DSL block|Neo4j::Core-Cypher]].
+
+```ruby
+Person.all.query{|p| ret(m).asc(m[:strength])}
+```
+
+h4. Declared Relationships
+
+You can also use Rules and Cypher on node instances.
+Let say you have defined the following classes:
+
+```ruby
+  class Monster < Neo4j::Rails::Model
+    rule(:dangerous) { |m| m[:strength] > 15 }
+  end
+
+  class Dungeon < Neo4j::Rails::Model
+    property :name, :index => :exact # lucene index
+    has_n(:monsters).to(Monster)
+  end
+
+  class Room < Neo4j::Rails::Model
+    has_n(:monsters).to(Monster)
+  end
+```
+
+When you declare a @has_n@ relationship using a @to@ specifier the relationship accessor method will get access to the rule methods (above @Monster#dangerous@). That means that you can from a @Dungeon@ or @Room@ instance use the @monsters.dangerous@ method. Since that method is a rule method you can also combine that with Cypher !
+
+Example: return all monsters of @strengh > 16@
+
+```ruby
+  dungeon = Dungeon.find_by_name("Dragonwald")
+  dungeon.monsters { |m| m[:strength] > 16 }
+```
+
+Example: Using rules with cypher: find all dangerous monsters with swords
+
+```ruby
+dungeon = Dungeon.find_by_name("Dragonwald")
+dungeon.monsters.dangerous { |m| m[:weapon?] == 'sword' }
+```
+
+Example: returns the rooms we should avoid
+
+```ruby
+dungeon = Dungeon.find_by_name("Dragonwald")
+dungeon.monsters.dangerous { |m| m.incoming(Room.monsters) }
+```
 
 h3. Functions
 
