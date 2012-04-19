@@ -56,8 +56,8 @@ Reader.old  # returns an Enumerable object
 
 Each node will also have a method @old?@
 Example:
-```ruby
 
+```ruby
 r = Neo4j::Transaction.run {Reader.new :age => 1}
 r.old? #=> false
 Neo4j::Transaction.run {r.age = 15}
@@ -120,6 +120,32 @@ user[:age] = 2
 
 NewsStory.young_readers # should include story
 ```
+
+
+h3. Cypher and Rules
+
+The traversals can be converted to cypher queries by using the @query@ method.
+In this example we are going to use the @Neo4j::Rails::Model@ instead of including the @Neo4j::NodeMixin@
+(they both include the same mixin).
+
+```ruby
+class Person < Neo4j::Rails::Model
+end
+
+Person.all.query.to_s # => "START n0=node(2) MATCH (n0)-[:`_all`]->(default_ret) RETURN default_ret" 
+Person.all.query.to_a # => returns a once only forward read Enumerable of all person instances.
+```
+
+h4. Cypher Where Clause
+
+To filter using a cypher where clause you can use a hash.
+
+```
+# "START n0=node(2) MATCH (n0)-[:`_all`]->(default_ret) WHERE default_ret.age = 42 RETURN default_ret"
+Person.all.query(:age => 42).to_a #=> only return person objects with age property == 42
+```
+
+h4. Cypher DSL blocks
 
 h3. Functions
 
@@ -212,32 +238,6 @@ end
 
 Then a ruby object (of type Person in the example above) will not be created that wraps the Java Node 
 Instead it will use the java node object as an parameter as shown above.
-
-h3. Cypher and Rules
-
-The traversals can be converted to cypher queries by using the @query@ method.
-In this example we are going to use the @Neo4j::Rails::Model@ instead of including the @Neo4j::NodeMixin@
-(they both include the same mixin).
-
-```ruby
-class Person < Neo4j::Rails::Model
-end
-
-Person.all.query.to_s # => "START n0=node(2) MATCH (n0)-[:`_all`]->(default_ret) RETURN default_ret" 
-Person.all.query.to_a # => returns a once only forward read Enumerable of all person instances.
-```
-
-h4. Cypher Where Clause
-
-To filter using a cypher where clause you can use a hash.
-
-```
-# "START n0=node(2) MATCH (n0)-[:`_all`]->(default_ret) WHERE default_ret.age = 42 RETURN default_ret"
-Person.all.query(:age => 42).to_a #=> only return person objects with age property == 42
-```
-
-h4. Cypher DSL blocks
-
 
 h3. Migrations
 
