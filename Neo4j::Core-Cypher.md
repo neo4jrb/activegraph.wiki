@@ -12,6 +12,30 @@ q.columns.first => :n
 
 See [[Neo4j#query|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j#query-class_method]] method.
 
+
+### Using start,match,where,ret
+
+You can use `start`, `match`, `where` and `ret` method if you want think it improves the readability.
+
+The following:
+
+```ruby
+Neo4j.query do
+ start node(3)
+ where n[:name] == 'kalle'
+ ret n 
+end
+```
+
+Is the same as
+
+```ruby
+Neo4j.query{ node(3); n[:name] == 'kalle'; n }
+# same as START n=node(1) RETURN n
+```
+
+Notice the last value in the block is the return value.
+
 ### Start Nodes
 
 Every query describes a pattern, and in that pattern one can have multiple start points. A start point is a relationship or a node that form the starting points for a pattern match. You can either introduce start points by id, or by index lookups. Note that trying to use an index that doesn’t exist will throw an exception.
