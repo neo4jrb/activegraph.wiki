@@ -12,6 +12,31 @@ q.columns.first => :n
 
 See [[Neo4j#query|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j#query-class_method]] method.
 
+### Start Nodes
+
+Every query describes a pattern, and in that pattern one can have multiple start points. A start point is a relationship or a node that form the starting points for a pattern match. You can either introduce start points by id, or by index lookups. Note that trying to use an index that doesn’t exist will throw an exception.
+
+#### Node By Id
+
+Binding a node as a start point is done with the node(*) function.
+
+```ruby
+Neo4j.query{ node(3) }
+# same as START n=node(1) RETURN n
+```
+The node above will be assigned a variable automatically.
+To get the variable name: use the `columns` method, example:
+
+```ruby
+result = Neo4j.query{ node(3) }
+result.columns # => [:n0]
+result.first[:n0] #=> returns the node 3
+```
+
+Notice that the query result is a once forward Enumerable object.
+To read the result more then once use `#to_a` to create an array of the Enumerable.
+
+
 ### Example 5.2. Basic Friend finding based on social neighborhood
 See [[http://docs.neo4j.org/chunked/snapshot/cypher-cookbook-friend-finding.html]]
 Let say we want to express the following Cypher Query:
