@@ -11,3 +11,13 @@ q.columns.first => :n
 ## Cypher DSL
 
 See [[Neo4j#query|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j#query-class_method]] method.
+
+```ruby
+Neo4j.query(joe_node) do |joe|
+  friends_of_friends = node(:friends_of_friends)
+  joe > ':knows' > node(:friend) > ':knows' > friends_of_friends
+  r = rel('r?:knows').as(:r)
+  joe > r > friends_of_friends
+  r.exist?
+  ret(friends_of_friends[:name], count).desc(count).asc(friends_of_friends[:name])
+```
