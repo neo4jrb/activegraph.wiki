@@ -1,8 +1,8 @@
-h2. [[Neo4j::Core|http://github.com/andreasronge/neo4j-core]]
+h1. [[Neo4j::Core|http://github.com/andreasronge/neo4j-core]]
 
 * [[Nodes, Properties & Relationships|Neo4j::Core-Nodes-Properties-Relationships]] 
 
-h2. [[Neo4j::Wrapper|http://github.com/andreasronge/neo4j-wrapper]]
+h1. [[Neo4j::Wrapper|http://github.com/andreasronge/neo4j-wrapper]]
 
 * [[Indexing|Neo4j::Wrapper-Index]]
 
