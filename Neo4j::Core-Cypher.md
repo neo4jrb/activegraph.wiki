@@ -12,6 +12,19 @@ q.columns.first => :n
 
 See [[Neo4j#query|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j#query-class_method]] method.
 
+### Example 5.2. Basic Friend finding based on social neighborhood
+See [[http://docs.neo4j.org/chunked/snapshot/cypher-cookbook-friend-finding.html]]
+Let say we want to express the following Cypher Query:
+
+```
+START joe=node(some node id)
+MATCH joe-[:knows]->friend-[:knows]->friend_of_friend, joe-[r?:knows]->friend_of_friend
+WHERE r IS NULL
+RETURN friend_of_friend.name, COUNT(*)
+ORDER BY COUNT(*) DESC, friend_of_friend.name
+```
+
+This can be done like this:
 ```ruby
 Neo4j.query(joe_node) do |joe|
   friends_of_friends = node(:friends_of_friends)
@@ -20,4 +33,14 @@ Neo4j.query(joe_node) do |joe|
   joe > r > friends_of_friends
   r.exist?
   ret(friends_of_friends[:name], count).desc(count).asc(friends_of_friends[:name])
+```
+
+Or like this using the `outgoing` instead of the `>` operator
+
+```ruby
+ friends_of_friends = joe.outgoing(:knows).outgoing(:knows)
+ r = rel('r?:knows').as(:r)
+ joe > r > friends_of_friends
+ r.exist?
+ ret(friends_of_friends[:name], count).desc(count).asc(friends_of_friends[:name])
 ```
