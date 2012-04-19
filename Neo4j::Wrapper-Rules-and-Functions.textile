@@ -1,7 +1,3 @@
-h2. Rules and Functions
-
-endprologue.
-
 h3. Rules
 
 Rules can be used to group a set of nodes. Rules and functions are very fast for read operations.
