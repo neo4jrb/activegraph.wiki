@@ -99,7 +99,8 @@ Example:
 
 ```ruby
 Neo4j.query{x = node; n = node(3); match n <=> x; ret x}
-``` 
+```
+
 which is same as: `START n0=node(3) MATCH (n0)--(v0) RETURN v`
 
 Notice that the x variable will be assigned a cypher variable automatically (`v0` above)
