@@ -95,11 +95,20 @@ Alternative: `Neo4j.query{node(node_id1, node_id2) }`
 
 Nodes and Relationships can also be used in WHERE and MATCH clauses.
 To express that you want any node use the node or rel without any argument.
-Example `x = node; n = node(3); match n <=> x; ret x` which is same as
-`START n0=node(3) MATCH (n0)--(v0) RETURN v`
+Example:
+
+```ruby
+Neo4j.query{x = node; n = node(3); match n <=> x; ret x}
+``` 
+which is same as: `START n0=node(3) MATCH (n0)--(v0) RETURN v`
 
 Notice that the x variable will be assigned a cypher variable automatically (`v0` above)
 
+A shorter way of doing this is using ruby symbols:
+
+```ruby
+Neo4j.query{ node(3) <=> :x; :x}
+``` 
 
 ### Example 5.2. Basic Friend finding based on social neighborhood
 See [[http://docs.neo4j.org/chunked/snapshot/cypher-cookbook-friend-finding.html]]
