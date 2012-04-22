@@ -89,6 +89,18 @@ Neo4j.query([node1, node2]){|n| n }
 # same as START n0=node(node1.neo_id, node2.neo_id) RETURN n0
 ```
 
+Alternative: `Neo4j.query{node(node_id1, node_id2) }`
+
+### Variables
+
+Nodes and Relationships can also be used in WHERE and MATCH clauses.
+To express that you want any node use the node or rel without any argument.
+Example `x = node; n = node(3); match n <=> x; ret x` which is same as
+`START n0=node(3) MATCH (n0)--(v0) RETURN v`
+
+Notice that the x variable will be assigned a cypher variable automatically (`v0` above)
+
+
 ### Example 5.2. Basic Friend finding based on social neighborhood
 See [[http://docs.neo4j.org/chunked/snapshot/cypher-cookbook-friend-finding.html]]
 Let say we want to express the following Cypher Query:
