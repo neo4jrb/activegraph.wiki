@@ -109,7 +109,7 @@ A shorter way of doing this is using ruby symbols:
 
 ```ruby
 Neo4j.query{ node(3) <=> :x; :x}
-``` 
+```
 
 ### Example 5.2. Basic Friend finding based on social neighborhood
 See [[http://docs.neo4j.org/chunked/snapshot/cypher-cookbook-friend-finding.html]]
