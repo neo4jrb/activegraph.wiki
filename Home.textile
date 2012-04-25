@@ -1,4 +1,4 @@
-Neo4j.rb is a JRuby wrapper for the [Neo4j[http://neo4j.org]] graph database.
+Neo4j.rb is a JRuby wrapper for the [[Neo4j[http://neo4j.org]] graph database.
 
 Why ?
 
