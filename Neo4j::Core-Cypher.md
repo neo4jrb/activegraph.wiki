@@ -130,13 +130,23 @@ Neo4j.query{node(3) > :r > 'bla'; :x}
 If a relationship is a String it will be used in the match clause as is.
 
 ```ruby
-Neo4j.query{node(3) > ':r|knows' > 'bla'; :x}
-# same as "START n0=node(3) MATCH (n0)-[:r|knows]->(bla) RETURN x"
+Neo4j.query{node(3) > ':friend|knows' > 'bla'; :x}
+# same as "START n0=node(3) MATCH (n0)-[:friend|knows]->(bla) RETURN x"
 ```
+
+You can also use relationship as variables. 
+Let say you want to return all the relationships instead from the query above.
+This can be done like this:
+
+```ruby
+Neo4j.query{node(3) > (r=rel(':friend|knows')) > 'bla'; r}
+# same as "START n0=node(3) MATCH (n0)-[r:friend|knows]->(bla) RETURN r"
+```
+
 
 ### Index Lookup
 
-Since you can inject your own nodes and relationship to the Cypher DSL there is less needed to use the `lookup` and `query` methods.
+Since you can inject your own nodes and relationship as argument to the Cypher DSL there is less needed to use the `lookup` and `query` methods.
 
 Example of `lookup`
 
@@ -153,6 +163,7 @@ Neo4j.query { query(Person, "name:A", :fulltext) }
 ```
 
 Example of using query argument:
+
 ```ruby
 # Notice that the neo4j-core and neo4j find method behaves differently.
 # For Neo4j::Rails::Model.find the first method is not needed since it returns one node
@@ -173,12 +184,7 @@ Example: `node > ':knows|friend' > other_node`
 
 The  `<<`, `<=>` and `outgoing` and `incoming` or used when you don't care what type of relationship the has.
 
-Example: `node > ':knows|friend' > other_node`
-
-
-#### Relationships
-
-Many of the patterns 
+Example: `node >> other_node`
 
 
 #### Related nodes
@@ -202,9 +208,64 @@ Neo4j.query{node(3) - ':knows|friends' - :foo; :foo}
 # Same as "START n0=node(3) MATCH (n0)-[:knows|friends]-(foo) RETURN foo"
 ```
 
-#### Outgoing relationships
+#### Outgoing/Incoming Relationships
 
-When the direction of a relationship is interesting ...
+You can specify the direction of relationship to match.
+
+Example: match all outgoing relationship of any type
+
+```ruby
+Neo4j.query{node(3, 4) >> :x;  :x}
+# Same as "START n0=node(3,4) MATCH (n0)-->(x) RETURN x"
+```
+
+By using the outgoing and incoming method you can use the declared has_n/has_one relationship types.
+Example, return friends of friends
+```ruby
+Neo4j.query(Person.find(...)){|person| person.outgoing(Person.friends).outgoing(Person.friends)}
+# Same as "START n0=node(some_id) MATCH (n0)-[:`knows`]->(v0),(v0)-[:`knows`]->(v1) RETURN v1"
+```
+
+#### Paths
+
+A path specified with for example `<<` has a number of useful methods. 
+For example, we can return the length of the path like this:
+
+```ruby
+Neo4j.query { p = node(3) >> :b; p.length }
+```
+
+Available methods for paths, see [[MatchRelRight|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher/MatchRelRight]]
+
+
+
+### Where
+
+You specify where clauses by using the ==, !=, not < > comparable methods, see [[Comparable|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher/Comparable]].
+
+Example:
+
+```ruby
+Neo4j.query {  n=node(3, 4); n[:desc] == "hej"; n }
+# same as START n0=node(3,4) WHERE n0.desc = "hej" RETURN n0
+```
+
+Example for optinal properties
+
+```ruby
+Neo4j.query {  n=node(3, 4); n[:desc?] == "hej"; n }
+# same as START n0=node(3,4) WHERE n0.desc? = "hej" RETURN n0
+```
+
+Checking if an property exists:
+
+```ruby
+Neo4j.query {  n=node(3, 1); n.property?(:belt); n }
+# same as START n0=node(3,1) WHERE has(n0.belt) RETURN n0
+```
+
+Available methods for variables see [[Property|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher/Property]]
+
 
 
 ## Examples
