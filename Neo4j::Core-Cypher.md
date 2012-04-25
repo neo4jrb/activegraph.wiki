@@ -147,3 +147,70 @@ Neo4j.query(joe_node) do |joe|
  ret(friends_of_friends[:name], count).desc(count).asc(friends_of_friends[:name])
 end
 ```
+
+### Relationships
+
+You can start from a relationship just like you do with nodes.
+
+```ruby
+Neo4j.query{ rel(3) }
+# same as "START r0=relationship(3) RETURN r0"
+```
+
+Just like nodes you can use symbols to represent a relationship variable.
+
+```ruby
+Neo4j.query{node(3) > :r > 'bla'; :x}
+# same as "START n0=node(3) MATCH (n0)-[:r]->(bla) RETURN x"
+```
+
+If a relationship is a String it will be used in the match clause as is.
+
+```ruby
+Neo4j.query{node(3) > ':r|knows' > 'bla'; :x}
+# same as "START n0=node(3) MATCH (n0)-[:r|knows]->(bla) RETURN x"
+```
+
+### Index Lookup
+
+Since you can inject your own nodes and relationship to the Cypher DSL there is less needed to use the `lookup` and `query` methods.
+
+Example of `lookup`
+
+```ruby
+Neo4j.query { lookup(Person, "desc", "A")
+# same as "START n0=node:person_fulltext(desc="A") RETURN n0"
+```
+
+Example of `query`
+
+```ruby
+Neo4j.query { query(Person, "name:A", :fulltext) }
+# same as "START n0=node:person_fulltext(name:A) RETURN n0])"
+```
+
+Example of using query argument:
+```ruby
+# Notice that the neo4j-core and neo4j find method behaves differently.
+# For Neo4j::Rails::Model.find the first method is not needed since it returns one node
+Neo4j.query(Person.find("name: A").first) { |n| n}
+```
+
+The `lookup` and `query` methods knows where the lucene index is stored.
+
+### Match
+
+Pattern matching is one of the pillars of Cypher. The pattern is used to describe the shape of the data that we are looking for. Cypher will then try to find patterns in the graph — these are called matching sub graphs.
+
+In Neo4j.rb there are several methods to specify a match pattern by using the `<`, `>`, `>>`, `<<`, `<=>` and `outgoing` and `incoming` methods.
+
+#### Related nodes
+
+The method `<=>` will generate a pattern match without regard to type or direction.
+
+Example:
+
+```ruby
+Neo4j.query{node(3, 4) <=> :x; node(:x)[:desc] =~ /hej/; :x}
+# Same as "START n0=node(3,4) MATCH (n0)--(x) WHERE x.desc =~ /hej/ RETURN x"
+```
