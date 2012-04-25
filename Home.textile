@@ -1,4 +1,3 @@
 Neo4j.rb is a graph database for JRuby.
 
 
-It consists of three gems, <code>neo4j-core</code>, <code>neo4j-wrapper</code> and <code>neo4j</code>
