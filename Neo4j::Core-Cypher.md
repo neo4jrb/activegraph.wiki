@@ -167,6 +167,20 @@ Pattern matching is one of the pillars of Cypher. The pattern is used to describ
 
 In Neo4j.rb there are several methods to specify a match pattern by using the `<`, `>`, `>>`, `<<`, `<=>` and `outgoing` and `incoming` methods.
 
+The `<`, `>` and `-` operators is used when you want to specify relationship type(s) between two nodes.
+
+Example: `node > ':knows|friend' > other_node`
+
+The  `<<`, `<=>` and `outgoing` and `incoming` or used when you don't care what type of relationship the has.
+
+Example: `node > ':knows|friend' > other_node`
+
+
+#### Relationships
+
+Many of the patterns 
+
+
 #### Related nodes
 
 The method `<=>` will generate a pattern match without regard to type or direction.
@@ -176,6 +190,16 @@ Example:
 ```ruby
 Neo4j.query{node(3, 4) <=> :x; node(:x)[:desc] =~ /hej/; :x}
 # Same as "START n0=node(3,4) MATCH (n0)--(x) WHERE x.desc =~ /hej/ RETURN x"
+```
+
+#### Outgoing or Incoming of a Type
+
+If you don't want to specify the direction of the relationship but only the type of relationship
+you can use the `-` operator:
+
+```ruby
+Neo4j.query{node(3) - ':knows|friends' - :foo; :foo}
+# Same as "START n0=node(3) MATCH (n0)-[:knows|friends]-(foo) RETURN foo"
 ```
 
 #### Outgoing relationships
