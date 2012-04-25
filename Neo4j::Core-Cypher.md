@@ -111,43 +111,6 @@ A shorter way of doing this is using ruby symbols:
 Neo4j.query{ node(3) <=> :x; :x}
 ```
 
-### Example 5.2. Basic Friend finding based on social neighborhood
-See [[http://docs.neo4j.org/chunked/snapshot/cypher-cookbook-friend-finding.html]]
-Let say we want to express the following Cypher Query:
-
-```
-START joe=node(some node id)
-MATCH joe-[:knows]->friend-[:knows]->friend_of_friend, joe-[r?:knows]->friend_of_friend
-WHERE r IS NULL
-RETURN friend_of_friend.name, COUNT(*)
-ORDER BY COUNT(*) DESC, friend_of_friend.name
-```
-
-This can be done like this:
-
-```ruby
-Neo4j.query(joe_node) do |joe|
-  friends_of_friends = node(:friends_of_friends)
-  joe > ':knows' > node(:friend) > ':knows' > friends_of_friends
-  r = rel('r?:knows')
-  joe > r > friends_of_friends
-  r.exist?
-  ret(friends_of_friends[:name], count).desc(count).asc(friends_of_friends[:name])
-end
-```
-
-Or like this using the `outgoing` instead of the `>` operator
-
-```ruby
-Neo4j.query(joe_node) do |joe|
- friends_of_friends = joe.outgoing(:knows).outgoing(:knows)
- r = rel('r?:knows').as(:r)
- joe > r > friends_of_friends
- r.exist?
- ret(friends_of_friends[:name], count).desc(count).asc(friends_of_friends[:name])
-end
-```
-
 ### Relationships
 
 You can start from a relationship just like you do with nodes.
@@ -214,3 +177,49 @@ Example:
 Neo4j.query{node(3, 4) <=> :x; node(:x)[:desc] =~ /hej/; :x}
 # Same as "START n0=node(3,4) MATCH (n0)--(x) WHERE x.desc =~ /hej/ RETURN x"
 ```
+
+#### Outgoing relationships
+
+When the direction of a relationship is interesting ...
+
+
+## Examples
+
+### Example 5.2. Basic Friend finding based on social neighborhood
+See [[http://docs.neo4j.org/chunked/snapshot/cypher-cookbook-friend-finding.html]]
+Let say we want to express the following Cypher Query:
+
+```
+START joe=node(some node id)
+MATCH joe-[:knows]->friend-[:knows]->friend_of_friend, joe-[r?:knows]->friend_of_friend
+WHERE r IS NULL
+RETURN friend_of_friend.name, COUNT(*)
+ORDER BY COUNT(*) DESC, friend_of_friend.name
+```
+
+This can be done like this:
+
+```ruby
+Neo4j.query(joe_node) do |joe|
+  friends_of_friends = node(:friends_of_friends)
+  joe > ':knows' > node(:friend) > ':knows' > friends_of_friends
+  r = rel('r?:knows')
+  joe > r > friends_of_friends
+  r.exist?
+  ret(friends_of_friends[:name], count).desc(count).asc(friends_of_friends[:name])
+end
+```
+
+Or like this using the `outgoing` instead of the `>` operator
+
+```ruby
+Neo4j.query(joe_node) do |joe|
+ friends_of_friends = joe.outgoing(:knows).outgoing(:knows)
+ r = rel('r?:knows').as(:r)
+ joe > r > friends_of_friends
+ r.exist?
+ ret(friends_of_friends[:name], count).desc(count).asc(friends_of_friends[:name])
+end
+```
+
+
