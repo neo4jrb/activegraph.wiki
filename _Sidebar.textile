@@ -1,12 +1,13 @@
 h1. Neo4j::Core
 
 * [[Nodes, Properties & Relationships|Neo4j::Core-Nodes-Properties-Relationships]] 
-* [[Finding Nodes : Traverse|Neo4j::Core-Traverse]] 
-* [[Cypher DSL query|Neo4j::Core-Cypher]] 
+* [[Finding Nodes: Traverse|Neo4j::Core-Traverse]] 
+* [[Finding Nodes: Cypher|Neo4j::Core-Cypher]] 
+* [[Finding Nodes: Lucene|Neo4j::Core-Lucene]] 
 
 h1. Neo4j::Wrapper
 
-* [[Indexing|Neo4j::Wrapper-Index]]
+* [[Indexing|Neo4j::Wrapper-Lucene]]
 * [[Rules Functions Cypher|Neo4j::Wrapper-Rules-and-Functions]]
 
 h1. Neo4j::Rails
