@@ -1,6 +1,7 @@
 h1. Neo4j::Core
 
 * [[Nodes, Properties & Relationships|Neo4j::Core-Nodes-Properties-Relationships]] 
+* [[Finding Nodes : Traverse|Neo4j::Core-Traverse]] 
 * [[Cypher DSL query|Neo4j::Core-Cypher]] 
 
 h1. Neo4j::Wrapper
@@ -9,4 +10,8 @@ h1. Neo4j::Wrapper
 * [[Rules Functions Cypher|Neo4j::Wrapper-Rules-and-Functions]]
 
 h1. Neo4j::Rails
+
+h1. Other
+* [[Neo4j::IdentityMap]]
+
 
