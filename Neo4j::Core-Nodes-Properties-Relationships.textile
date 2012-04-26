@@ -20,7 +20,7 @@ h3. Transactions
 All Neo4j write operation must be wrapped in a transaction as shown above.
 Here is one way of creating transaction:
 
-``ruby
+```ruby
 Neo4j::Transaction.run do
   # neo4j operations goes here
 end
