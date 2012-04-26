@@ -88,9 +88,9 @@ Tip: String parameter values with special characters, such as URI's, should be e
 	
 or using String#gsub
 
-```ruby
-	escaped = "http://neo4j.rubyforge.org/guides".gsub( /([\+\-\&\|\!\(\)\{\}\[\]\^\"\~\*\?\:\\])/ , "\\\1" )
-```
+<pre><code>
+escaped = "http://neo4j.rubyforge.org/guides".gsub( /([\+\-\&\|\!\(\)\{\}\[\]\^\"\~\*\?\:\\])/ , "\\\1" )
+</code></pre> 
 
 TIP: The @all@ method also work for subclasses for Neo4j::Rails::Model (but as expected for subclasses of Neo4j::Rails::Relationship).
 
@@ -125,4 +125,3 @@ Person.find_by_name 'andreas'  # with underscore of course, not visible
 
 ```
 For a complete list of available methods see "Neo4j::Rails::Finders":http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Finders 
-
