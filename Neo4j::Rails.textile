@@ -1,16 +1,4 @@
-h2. Rails 3 / Active Model support
-
-endprologue.
-
-
-Main contributors of the Neo4j.rb Rails3 integration: Nick Sieger, Andreas Ronge, Ben Jackson and Vivek Prahlad.
-
-
-TIP: Notice that you can use the  @Neo4j::Model@ in a standalone application or Sinatra application. It is also possible to use the @Neo4j::NodeMixin@ or @Neo4j::Node@ in a Rails application instead of the @Neo4j::Model@, see the other guides: "Neo4j Mapping Guide":mapping.html and "Node, Relationships and Properties":basic.html
-
-h3. Usage
-
-The @Neo4j::Model@ implements the Rails ActiveModel interface and a subset of the ActiveRecord API. 
+The @Neo4j::Rails::Model@ and @Neo4j::Rails::Relationship@ implements the Rails ActiveModel interface and a subset of the ActiveRecord API. 
 
 Example:
 
@@ -29,16 +17,13 @@ The @new@ method does not create a new node in the database (unlike  @Neo4j::Nod
 
 h3. Neo4j::Rails::Model
 
-A @Neo4j::Rails::Model@ object represent a "node":http://neo4j.rubyforge.org/guides/basic.html. It includes the "Neo4j::NodeMixin":http://neo4j.rubyforge.org/classes/Neo4j/Mapping/NodeMixin.html .For more information see the "Neo4j Mapping Guide":mapping.html.
-The @Neo4j::Rails::Model@ is Active Model compliant and does implement some Active Record method.
+A "Neo4j::Rails::Model":http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Model wrapps a [[node|Neo4j::Core-Nodes-Properties-Relationships]]. The @Neo4j::Rails::Model@ and @Neo4j::Rails::Relationship@ are Active Model compliant and does implement some Active Record method.
 
 h4. Callbacks
 
-The following callbacks are defined: *create* *save* *update* *destroy* *validate*
+The following callbacks are defined: *initialize*, *valid?*, *create_or_update*, *create*, *update*, *destroy*
 See the "rails documentation":http://api.rubyonrails.org/classes/ActiveRecord/Callbacks.html when they are called.
-See also "Neo4j Observers":http://neo4j.rubyforge.org/classes/Neo4j/Rails/Observer.html
-
-
+See also "Neo4j Observers":http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Observer
 
 h4. Model.new
 
@@ -50,7 +35,7 @@ the ActiveRecord-style two-step @Model.new@ + @Model#save@ creation.
 h4. Model.save
 
 Saves the node if the validation was successful. It will create a new transaction if neccessarly.
-Notice, also nested nodes will be saved (created by has_n, has_one, or outgoing).
+Notice, also nested nodes will be saved (created by @has_n@, @has_one@, or @outgoing@ @incoming@ or @Neo4j::Rails::Relationship@).
 Validation can be skipped by @model.save( :validate => false )@
 
 h4. Model.update_attributes
@@ -60,7 +45,7 @@ Will create a new transaction if neccessarly.
 
 h4. Model.property
 
-The @Neo4j::Model#property@ method accept additional configuration parameters:, @:default@, @:length@ and @:null@ and @:type@
+The @Neo4j::Model#property@ method accept additional configuration parameters:, @:default@, @:length@ and @:null@ and @:type@ and @converter@, see "Neo4j Observers":http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Observer
 
 Example:
 ```ruby

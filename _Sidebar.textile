@@ -12,4 +12,6 @@ h1. Neo4j::Wrapper
 
 h1. Neo4j::Rails
 
+* [[Rails Integration|Neo4j::Rails]]
+
 
