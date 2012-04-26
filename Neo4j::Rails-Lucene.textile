@@ -119,4 +119,4 @@ end
 Person.find_by_name 'andreas'  # with underscore of course, not visible
 
 ```
-For a complete list of available methods see "Neo4j::Rails::Finders":http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Finders 
+For a complete list of available methods see "Neo4j::Rails::Finders":http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Finders/ClassMethods
