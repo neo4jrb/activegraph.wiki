@@ -27,7 +27,7 @@ class IceCream < Neo4j::Model
 end
 ```
 
-See [[Neo4j:Wrapper-Lucene]] and [[Neo4j::Core-Lucene]] for more documentation how to declare and use a lucene index.
+See [[Neo4j::Wrapper-Lucene]] and [[Neo4j::Core-Lucene]] for more documentation how to declare and use a lucene index.
 
 h4. Find
 
