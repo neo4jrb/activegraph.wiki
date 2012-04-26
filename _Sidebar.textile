@@ -11,7 +11,4 @@ h1. Neo4j::Wrapper
 
 h1. Neo4j::Rails
 
-h1. Other
-* [[Neo4j::IdentityMap]]
-
 
