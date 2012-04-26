@@ -1,0 +1,22 @@
+h4. devise
+
+See the "devise-neo4j gem":http://github.com/benjackson/devise-neo4j and (old)
+"devise_example":http://github.com/andreasronge/devise_example
+
+h4. carrierwave-neo4j
+
+See "http://github.com/reu/carrierwave-neo4j":https://github.com/reu/carrierwave-neo4j
+
+h4. paperclip
+
+See "http://github.com/l4u/neo4jrb-paperclip":http://github.com/l4u/neo4jrb-paperclip
+
+h4. will_paginate
+
+See "neo4j-will_paginate":https://github.com/dnagir/neo4j-will_paginate  
+
+h4. CanCan alternative
+
+see "allowy":https://github.com/dnagir/allowy
+
+

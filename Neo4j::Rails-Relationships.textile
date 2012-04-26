@@ -1,0 +1,129 @@
+The @Neo4j::Rails::Model@ and @Neo4j::Rails::Relationship@ implements the Rails ActiveModel interface and a subset of the ActiveRecord API. 
+
+The example above can also be written like this:
+
+```ruby
+n2.incoming(:friends) << n1
+n2.save
+```
+
+*Notice* you must call *save* in order to persist the relationship do disk.
+
+h4. Traversing Nodes
+
+You can access nodes with the same method that creates relationship: @outgoing@, @incoming@ and the has_n and has_one accessor methods.
+All these methods returns an object thats includes the Ruby Enumerable mixin (which means you can use each, collect, find etc).
+
+Example
+```ruby
+m = Member.find(42)
+m.outgoing(:posts).find_all{|post| post.keyword == 'ruby'}
+# or
+m.posts.find_all{|post| post.keyword == 'ruby'}
+```
+
+For more advanced traversals see [[Neo4j::Core-Traverse]]
+*Notice* Traversing depth one may contains unpersisted relationship. 
+
+h4. Accessing Relationships
+
+The @has_one@ and @has_n@ method also generate accessors for getting the relationship objects.
+
+```ruby
+m = Member.find(42)
+m.posts_rels.to_a #=> an array of all type Neo4j::Rails::Relationship (or subclass of that).
+m.avatar_rel #=> an object of  type Neo4j::Rails::Relationship (or subclass of that).
+```
+
+You can also access any relationship using the rels and rel method, see [[Neo4j::Core-Nodes-Properties-Relationships]]
+
+h4. Validation
+
+Validation of relationships and nodes for the friends relationship above will always be performed.
+If a related nodes or relationship is not valid then an exception will be raised.
+
+h4. Finding All Relationships Between Two Nodes
+
+The following example returns all relationships between a and b.
+```ruby
+a.rels.to_other(b)
+```
+
+The relationship accessor method also allows you to find the relationships between two nodes using the @to_other@ method (just like the @#rels@ method).
+To only find the friends relationships between those nodes:
+
+```ruby
+# find all relationships object between p1 and p3, using the has_n accessor
+p1.friends_rels.to_other(p3)
+
+# not using the has_n accessor
+a.rels(Person.friends).to_other(b)
+```
+
+h3. Mapping Nodes and Relationships
+
+You can subclass both the Neo4j::Rails::Model and Neo4j::Rails::Relationship classes and specify the relationship between those.
+Remember that you can also do this without any declaration at any time (just like for declaring properties or just setting them 
+with the [] operator).
+
+Let say you want to express the domain that an Actor has a Role to a Movie. 
+Example create three files and put them in the @app/model@ folder.
+
+*app/models/role.rb*
+```ruby
+class Role < Neo4j::Rails::Relationship
+  property :title, :character, :index => :exact # index both properties
+end
+```
+
+*app/models/actor.rb*
+```ruby
+class Actor < Neo4j::Rails::Model
+  property :name, :index => :exact
+  has_n(:acted_in).to(Movie).relationship(Role)
+  index :name
+end
+```
+
+
+*app/models/movie.rb*
+```ruby
+class Movie < Neo4j::Rails::Model
+  property :title, :year, :index => :exact
+
+  # defines a method for traversing incoming acted_in relationships from Actor
+  has_n(:actors).from(Actor, :acted_in)
+end
+```
+
+Now, when you create a relationship between actor and role it will be of type Role.
+Example:
+```ruby
+an_actor = Actor.find(42)
+an_actor.acted_in << a_film
+an_actor.acted_in_rels.first #=> a Role object
+
+# or
+role = an_actor.acted_in.create(:title => 'The Matrix')
+role.character => 'neo'
+role.save
+```
+
+You can now also navigate the incoming direction since we declared @has_n(:actors).from(Actor, :acted_in)@
+```ruby
+  matrix.actors.to_a #=> all the actors in that film
+```
+
+Neo4j.rb will prefix relationships when they are declared with to (@has_n(:friends).to@). 
+Example:
+```ruby
+actor = Actor.create
+actor.acted_in << movie1
+actor.outgoing(:acted_in) << movie2
+actor.outgoing(:acted_in) # only include movie2
+actor.outgoing(Actor.acted_in) # only include movie1
+```
+
+TIP: By not specifying which class the relationship is associated to (using the @to@ method above) gives you more freedom. If you instead just declared @Actor.has_n(:acted_in)@ then an actor can have an acted_in relationship to different classes. Example @an_actor.acted_in << Neo4j::Rails::Model.new() << Thingy.create. 
+
+

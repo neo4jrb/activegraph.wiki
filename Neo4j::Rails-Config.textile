@@ -1,0 +1,196 @@
+h3. Rails Generators
+
+You can use the standard Rails 3 generators to create your models, controllers, routes, tests and views, by passing 'neo4j' as the ORM for generators to use:
+
+<pre>> rails generate scaffold User name:string born:date --orm=neo4j</pre>
+
+You can also set up your application configuration to use neo4j as the default ORM for generating templates.  Simply add the following to your application's Rails configuration.  This example also favours RSpec and specifies that fixtures are not to be created:
+
+<pre>config.generators do |g|
+  g.orm             :neo4j
+  g.test_framework  :rspec, :fixture => false
+end</pre>
+
+Then you can simply call generators as normal without having to specify the ORM:
+
+<pre> rails generate model Admin --parent User</pre>
+
+To undo what was just generated:
+
+<pre> rails destroy model Admin</pre>
+
+To create a model with timestamps:
+
+<pre>rails generate scaffold Post title:string --timestamps</pre>
+
+h4. Rails Neo4j Project Template
+
+Example of creating an Neo4j Application from scratch, type
+
+<pre>
+gem install rails
+rails new myapp -m http://andreasronge.github.com/rails3.rb
+cd myapp
+bundle
+rails generate scaffold User name:string email:string
+rails s
+</pre>
+open a webbrowser: http://localhost:3000/users
+
+h3. Installation and Configuration
+
+If you don't want to use the Neo4j Project template above you can do it yourself.
+
+h4. Replace ActiveRecord with Neo4j
+
+Edit the config/application.rb
+comment the line require 'rails/all' and add
+```ruby
+require "action_controller/railtie"
+require "action_mailer/railtie"
+require "active_resource/railtie"
+require "rails/test_unit/railtie"
+require "sprockets/railtie" # Rails 3.1+ only
+require 'neo4j'
+```
+
+h4. Include Dependency to Neo4j
+
+Add the following line to your Gemfile
+<code>
+gem 'neo4j', '1.0.0'
+</code>
+and remove all sql gems. Install the gems specified in your Gemfile @bundle install@
+
+h4. Configuration
+
+You can set the location of the database in the @config/application.rb@ file.
+Example:
+
+```ruby
+config.neo4j.storage_path = "#{config.root}/db/neo4j-#{Rails.env}"
+config.neo4j.timestamps = false  # disable automatic timestamps on updated_at and created_at properties
+```
+
+
+h4. Deployment
+
+* Installing JRuby - see "RVM":http://rvm.beginrescueend.com/
+* "Tomcat/Trinidad":https://github.com/calavera/trinidad
+* "Glassfish App Server":http://www.scottlowe.eu/deploying-rails-3-with-jruby-15-daemonized-gl
+
+Trinidad needs the Java jar files in the lib folder.
+There is a script for doing this:
+<pre>
+neo4j-jars -local
+</pre>
+Just type @neo4j-jars@ for help
+
+If you forget to add those jar files to your rails project you may get the following error message:
+<pre>
+No index provider 'lucene' found
+</pre>
+
+h3. Backup
+
+See "Configuration & Backup":configuration.html
+
+Add the following line in your config/application.rb file:
+
+<pre>
+config.neo4j.online_backup_enabled = true
+</pre>
+
+Then add the correct jar files to the lib folder:
+
+<pre>
+neo4j-jars -backup
+</pre>
+
+To perform the backup
+```ruby
+require 'neo4j'
+Neo4j.load_online_backup
+Neo4j::OnlineBackup('localhost').incremental('/var/backup')
+```
+
+h3. HA Cluster
+
+
+Add the following line in your config/application.rb file:
+
+<pre>
+config.neo4j['ha.db']=true
+</pre>
+
+Then add the correct jar files to the lib folder:
+
+<pre>
+cd YOUR_RAILS_ROOT
+neo4j-jars -ha
+</pre>
+
+h3. FAQ
+
+h4. I get "No index provider 'lucene' found"
+
+See deployment above.
+
+h4. org.neo4j.kernel.impl.core.ReadOnlyDbException
+
+You get this exception if there is already an neo4j db instance running.
+Only one write instance of the database is possible. If there is already a write instance running then a read only db will be created.
+Did you run the rails console before you did the first request to rails ?
+
+h4. Does neo4j have an Identity Map ?
+
+Yes but it is disabled by default. Read more about it here: "the identity map":http://guides.rubyonrails.org/3_1_release_notes.html#identity-map
+and "Neo4j::IdentityMap":http://neo4j.rubyforge.org/Neo4j/IdentityMap.html
+
+
+h4. Why can't I update nested models: node.nested << x; node.nested.save ?
+
+Because you have not enabled identity map, see above.
+Let say you have the following class:
+
+```ruby
+class Person < Neo4j::Rails::Model
+  has_one(:nested)
+end
+
+node = Person.create
+node.nested = Person.create
+node.save
+```
+
+Then you can't update the @node.nested@ 
+```ruby
+node.nested[:some_property] = 'some value'
+node.nested.nested << other_node
+node.nested.save
+```
+
+Instead you must use a temporary variable, like this:
+
+```ruby
+tmp = node.nested
+tmp[:some_property] = 'some value'
+tmp.nested << other_node
+tmp.save
+```
+
+The reason is that the @node.nested@ creates a new instance of a
+wrapped node.
+
+However, the following will work:
+```ruby
+n = Person.create
+n.nested = Person.create
+n.nested[:name] = 'foo'
+n.save
+
+n.nested[:name] # => 'foo'
+```
+
+You do not need a temporary variable in this case since the relationship is not 
+persisted yet.
