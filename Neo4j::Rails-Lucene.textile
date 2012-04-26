@@ -89,7 +89,9 @@ Tip: String parameter values with special characters, such as URI's, should be e
 or using String#gsub
 
 <pre><code>
+==
 escaped = "http://neo4j.rubyforge.org/guides".gsub( /([\+\-\&\|\!\(\)\{\}\[\]\^\"\~\*\?\:\\])/ , "\\\1" )
+==
 </code></pre> 
 
 TIP: The @all@ method also work for subclasses for Neo4j::Rails::Model (but as expected for subclasses of Neo4j::Rails::Relationship).
