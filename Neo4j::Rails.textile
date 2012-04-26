@@ -12,36 +12,28 @@ IceCream.new.valid?  # => false
 IceCream.new(:flavour => "vanilla").valid?  # => true
 ```
 
-The @new@ method does not create a new node in the database (unlike  @Neo4j::NodeMixin#new@) but instead behaves like ActiveRecord the @new@ method. The node will be saved to the database when the @save@ method is called.
-
-
 h3. Neo4j::Rails::Model
 
-A "Neo4j::Rails::Model":http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Model wraps a [[node|Neo4j::Core-Nodes-Properties-Relationships]]. The @Neo4j::Rails::Model@ and @Neo4j::Rails::Relationship@ are Active Model compliant and does implement some Active Record method.
+A "Neo4j::Rails::Model":http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Model wraps a [[Neo4j::Node|Neo4j::Core-Nodes-Properties-Relationships]]. The @Neo4j::Rails::Model@ and @Neo4j::Rails::Relationship@ are Active Model compliant and does implement some Active Record method.
 
-h4. Callbacks
+h4. Callbacks & Observers
 
-The following callbacks are defined: *initialize*, *valid?*, *create_or_update*, *create*, *update*, *destroy*
-See the "rails documentation":http://api.rubyonrails.org/classes/ActiveRecord/Callbacks.html when they are called.
-See also "Neo4j Observers":http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Observer
+The following callbacks are defined: *initialize*, *valid?*, *create_or_update*, *create*, *update*, *destroy*. See the "rails documentation":http://api.rubyonrails.org/classes/ActiveRecord/Callbacks.html when they are called. 
+There is also support for Active Model observers, see "Neo4j::Rails::Observer":http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Observer and "neo4j-observers-example":https://github.com/endeepak/neo4j-observers-example
 
 h4. Model.new
 
 The @Neo4j::Model.new@ methods does not require a transaction (unlike the @Neo4j::Node.new@ method)
-since it creates a node in memory with no connection to the neo4j database.
-This makes it easier to create forms that don't touch the database if validation fails by using
-the ActiveRecord-style two-step @Model.new@ + @Model#save@ creation.
+since it creates a node in memory with no connection to the neo4j database. This makes it easier to create forms that don't touch the database if validation fails by using the ActiveRecord-style two-step @Model.new@ + @Model#save@ creation. The node will be saved to the database when the @save@ method is called.
 
 h4. Model.save
 
 Saves the node if the validation was successful. It will create a new transaction if neccessarly.
-Notice, also nested nodes will be saved (created by @has_n@, @has_one@, or @outgoing@ @incoming@ or @Neo4j::Rails::Relationship@).
-Validation can be skipped by @model.save( :validate => false )@
+*Notice*, nested nodes will also be saved and validated (see below - does raise exception !). Validation can be skipped by @model.save( :validate => false )@
 
 h4. Model.update_attributes
 
-Updates the model with the given attributes and saves the model if the validation is successful.
-Will create a new transaction if neccessarly.
+Updates the model with the given attributes and saves the model if the validation is successful. Will create a new transaction if neccessarly.
 
 h4. Declaring Properties
 
@@ -88,9 +80,8 @@ end
 
 In order to get uniquess validation to work you *must* have an exact index on the property, as shown above (*index :email*). 
 
+*Notice* If you are saving a node which has changed relationships/nodes an exception will be thrown if they are not valid !
 *Notice* It is not enought to have a unique validation to make sure nodes and relationships are unique, see below.
-
-Check the following example of how the Rails Observer works in neo4j.rb "Example":http://github.com/endeepak/neo4j-observers-example
 
 h4. Unique Entities
 
@@ -105,10 +96,6 @@ end
 # Either create a new person if there is no person with this email or return a person with this email.
 node = Person.get_or_create(:name => 'foo', :email => 'email')
 ```
-
-h4. ActiveModel::Observing
-
-Check the following example of how the Rails Observer works in neo4j.rb "Example":http://github.com/endeepak/neo4j-observers-example
 
 h4. Create with .outgoing(:reltype) <<
 
@@ -130,7 +117,7 @@ n2.incoming(:friends) << n1
 n2.save
 ```
 
-Notice you must call *save* in order to persist the relationship do disk.
+*Notice* you must call *save* in order to persist the relationship do disk.
 
 h4. Create with Neo4j::Rails::Relationship
 
@@ -359,7 +346,7 @@ You can now also navigate the incoming direction since we declared @has_n(:actor
   matrix.actors.to_a #=> all the actors in that film
 ```
 
-Neo4j.rb will prefix relationships when they are declared with to (@has_n(:frineds).to@). 
+Neo4j.rb will prefix relationships when they are declared with to (@has_n(:friends).to@). 
 Example:
 ```ruby
 actor = Actor.create
@@ -372,18 +359,15 @@ actor.outgoing(Actor.acted_in) # only include movie1
 TIP: By not specifying which class the relationship is associated to (using the @to@ method above) gives you more freedom. If you instead just declared @Actor.has_n(:acted_in)@ then an actor can have an acted_in relationship to different classes. Example @an_actor.acted_in << Neo4j::Rails::Model.new() << Thingy.create. 
 
 
-h3. Querying
+h3. Lucene Index & Querying
 
 The @find@ and @all@ methods use the model's Lucene index to search for either one or a set of nodes respectively. Make sure to index the properties that you'll query on.
 
 *Example Setup*
 ```ruby
 class IceCream < Neo4j::Model
-  property :flavour
-  property :cone
-
-  index :flavour
-  index :cone
+  property :flavour, :index => :exact
+  property :cone, :index => :exact
 end
 ```
 
@@ -392,10 +376,14 @@ vanilla_sugar = IceCream.create(:flavour => 'vanilla', :cone => 'sugar')
 vanilla_waffle = IceCream.create(:flavour => 'vanilla', :cone => 'waffle')
 ```
 
+See [[Neo4j:Wrapper-Lucene]] and [[Neo4j::Core-lucene]] for more documentation how to declare and use a lucene index.
+
 h4. Find
 
+The @Neo4j::Rails::Model.find@ and @Neo4j::Rails::Relationship.find@ method behaves differnt compared to @Neo4j::Node.find@ and @Neo4j::NodeMixin.find@.
 The @find@ method will find the first node that matches its query or @nil@ if one isn't found.
 
+Example:
 ```ruby
 IceCream.find('cone: sugar') #=> vanilla_sugar
 IceCream.find('flavour: vanilla') #=> who knows?
@@ -416,7 +404,6 @@ class IceCreamController < ApplicationController
 end
 ```
 
-
 The Neo4j::Model also support Active Record like query syntax:
 
 ```ruby
@@ -424,7 +411,7 @@ Model.find(:first, :conditions => { :name => "test" }) # works the same as find(
 Model.find(:first, :conditions => { :id => 10 }) # works the same as find(10) or find("10")
 ```
 
-For more information about indexing and quering, see "Indexing and Quering with Lucene":lucene.html
+It does also generate finder methods like @IceCream.find_by_flavour@ or @find_or_create_by_flavour@, see below.
 
 h4. All
 
@@ -462,8 +449,7 @@ h4. Fulltext Search
 An example of using the lucene full text search index:
 ```ruby
 class BlogEntry < Neo4j::Rails::Model
-  property :text
-  index :text, :type => :fulltext
+  property :text, :index => :fulltext
 end
 
 e = BlogEntry.create(:text => 'some long text string')
@@ -488,22 +474,7 @@ end
 Person.find_by_name 'andreas'  # with underscore of course, not visible
 
 ```
-
-
-h4. Sorting
-
-Examples:
-```ruby
-Person.all('name: Test*').asc(:name).desc(:age)
-Person.find(:all, 'name: Test*', :page => 2, :per_page => 2, :sort => {:name => :asc}
-Person.first(:conditions => 'name: Test*', :sort => {:name => :asc})
-```
-
-You can add a paginate prefix and it will be paginated (need to specify :page and :per_page parameters).
-
-h4. Range Queries
-
-Does work on String, Fixnum, Float, Date and DateTime, see the "Lucene Queries":lucene.html
+For a complete list of available methods see "Neo4j::Rails::Finders":http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Finders 
 
 h3. Timestamps
 
@@ -719,34 +690,14 @@ See "http://github.com/l4u/neo4jrb-paperclip":http://github.com/l4u/neo4jrb-pape
 
 h4. will_paginate
 
-The neo4j gem includes the will_paginate gem
+See "neo4j-will_paginate":https://github.com/dnagir/neo4j-will_paginate  
 
-Add in the config/application.rb file
-<pre>
-  require 'will_paginate/railtie'
-</pre>
+h4. CanCan alternative
 
-In your controller paginate the traversal or search result.
-Example
-```ruby
- def index
-   # Example 1, with lucene query does support sorting !
-   @users = User.paginate(:all, 'name: P*', :total_entries => 100,:page => params[:page], :per_page => 3)
-   # Example 2, with traversal, does not support sorting
-   @users = User.all.paginate(:page => params[:page], :per_page => 3)
- end    
-```
+see "allowy":https://github.com/dnagir/allowy
 
-In the view.
-<erb>
-<%= will_paginate(@users) %>
-</erb>
 
 h3. FAQ
-
-h4. Why do I get @ERROR IOError: Connection reset by peer@ ?
-
-It's a JRuby bug which is solved in JRuby version >= 1.6
 
 h4. I get "No index provider 'lucene' found"
 
