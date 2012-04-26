@@ -1,7 +1,7 @@
 Traversing nodes and relationships are one of the key benefits of using Neo4j.
 In neo4j.rb there are two different ways of finding nodes.
 
-* Use Lucene, see [[Neo4j::Wrapper-Index]] or [[Neo4j::Core-Index]]
+* Use Lucene, see [[Neo4j::Wrapper-Index]] or [[Neo4j::Core-Lucene]]
 * Use [[Neo4j cypher query language|Neo4j::Core-Cypher]].
 * Use Traversals
 
