@@ -1,6 +1,8 @@
 h3. Saving Relationships
 
-Creating relationship work similar to the @Neo4j::NodeMixin@ and @Neo4j::Node@, except that it is kept in memory before the save method is called. Let say you have two nodes, @n1@ and @n2@. You can create a relationship between those two nodes of type friends of direction outgoing from @n2@ and incoming from @n1@. The relationship will have the type @Neo4j::Rails::Relationship@.
+Creating relationship work similar to the @Neo4j::NodeMixin@ and @Neo4j::Node@, except that it is kept in memory before the save method is called. 
+
+Example: Let say you have two nodes, @n1@ and @n2@. You can create a relationship between those two nodes of type friends of direction outgoing from @n2@ and incoming from @n1@. The relationship will have the type @Neo4j::Rails::Relationship@. This done with the following code (could also be done with @Neo4j::Rails::Relationship.create@):
 
 ```ruby
 n2.incoming(:friends) << n1
