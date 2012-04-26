@@ -17,7 +17,7 @@ Neo4j::Node.index :age, :field_type => Fixnum
 
 h4. :trigger_on
 
-The declaration above will tell neo4j.rb that only nodes which have the property @typex@ value @MyTypeX@ will be indexed. When the before commit hook finds a node with that property it will index each property declared with the @Neo4j::Node.index@ method. 
+The declaration above will tell neo4j.rb that only nodes which have the property @typex@ value @MyTypeX@ will be indexed. When the before commit hook finds a node with that property it will index each property declared with the @Neo4j::Node.index@ method. You can declare several properties and each property can take several values. This is used for example when the same property (@_classname@) can be triggered by different values (the name of each subclass) - see for example the use of @trigger_on@ in the @Neo4j::NodeMixin@ implemementation.
 
 h4. :type
 
