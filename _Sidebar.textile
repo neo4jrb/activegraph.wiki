@@ -16,6 +16,4 @@ h1. Neo4j::Rails
 * [[Find : Lucene|Neo4j::Rails-Lucene]]
 * [[Relationships|Neo4j::Rails-Relationships]]
 * [[Third Party Gems|Neo4j::Rails-Third-Party]]
-* [[Config and Generators|Neo4j::Rails-Config]]
-
-
+* [[Config, etc ...|Neo4j::Rails-Config]]
