@@ -13,7 +13,7 @@ q.columns.first => :n
 See [[Neo4j#query|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j#query-class_method]] method.
 
 This wiki page only contains an overview of what is possible to express with the neo4j.rb cypher DSL.
-For a complete description see the [[RSpecs| https://github.com/andreasronge/neo4j-core/blob/master/spec/neo4j/cypher_spec.rb]] or the [[YARD docs|]http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher]]
+For a complete description see the [[RSpecs| https://github.com/andreasronge/neo4j-core/blob/master/spec/neo4j/cypher_spec.rb]] or the [[YARD docs|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher]]
 
 ### Using start,match,where,ret
 
