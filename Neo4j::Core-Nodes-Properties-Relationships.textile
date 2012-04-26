@@ -61,7 +61,7 @@ Neo4j::Relationship.new(:friends, node1, node2)
 node1.outgoing(:friends) << node2
 ```
 
-h3. Accessing Relationships
+h3. Finding Relationships & Nodes
 
 Example of getting relationships.
 
@@ -73,6 +73,18 @@ node1.rels(:outgoing, :friends) # => all outgoing relationship of type friends
 node1.rel(:both, :best_friend)  # => returns one relationship, nil or throws an exception if there are more the two relationship from this node
 node1.rel(:incoming, :best_friend)
 ```
+
+Example of accessing nodes connected to a node via a relationship(s).
+
+```ruby
+node1.node(:outgoing, :best_friend) # the node connected with outgoing relationship of type best friend (or an exception)
+node1.nodes(:outgoing, :best_friend) # all nodes connected with outgoing relationship of type best friend
+node1._node(:outgoing, :best_friend) # same as node but does not try to wrap the node using Neo4j::NodeMixin or Model
+node1._nodes # same as nodes but does not try to wrap nodes
+```
+
+This methods are also available in the @Neo4j::Rails::Model@ and @Neo4j::NodeMixin@.
+See the "YARD docs":http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Rels
 
 *Notice* the first argument is always the direction, default to :both if not specified. 
 *Notice* the @_rels@ methods takes the same arguments as @rels@ and can sometimes be faster since it does not wrap nodes and relationships.
