@@ -36,7 +36,7 @@ end
 
 See [[Neo4j::Core-Lucene]] how the find method works.
 
-@Notice@ that only properties that have been set are added to the index.  Thus a property with no set value and no default value will NOT be matched by a wildcard query (*)!
+*Notice* that only properties that have been set are added to the index.  Thus a property with no set value and no default value will NOT be matched by a wildcard query (*)!
 
 
 h4. Neo4j::RelationshipMixin
@@ -106,7 +106,6 @@ h3. Type Conversion
 Neo4j has support for converting DateTime and Date to Java long values.
 You can create your own type conversion, read:
 See [[TypeConverters|http://rdoc.info/github/andreasronge/neo4j-wrapper/Neo4j/TypeConverters]] method.
-"TypeConverters":http://neo4j.rubyforge.org/classes/Neo4j/TypeConverters.html
 
 The type converters are also used in hash queries where the query parameters can be converted.
 

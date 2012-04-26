@@ -24,15 +24,13 @@ h3. Transactions
 All Neo4j write operation must be wrapped in a transaction as shown above.
 Here is one way of creating transaction:
 
-```ruby
+``ruby
 Neo4j::Transaction.run do
   # neo4j operations goes here
 end
 ```
 
-Neo4j::Rails::Model#transaction is a convenient wrapper for this.
-
-TIP: The Neo4j::Transaction returns a Java "org.neo4j.graph.Transaction":http://api.neo4j.org/current/org/neo4j/graphdb/Transaction.html for more info see "Neo4j Transactions":http://wiki.neo4j.org/content/Transactions
+See "Yard":http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Transaction or the "Neo4j docs":http://docs.neo4j.org/chunked/1.7/transactions.html
 
 h3. Properties
 
@@ -50,25 +48,10 @@ node[:age] #  => 123
 ```
 
 Properties can be of a primitive value (@Fixnum@, @Float@, @TrueClass@, @FalseClass@, @String) and arrays of those primitive values.
-Also, @Date@ and @DateTime@ is also possible to save if you declared it, see Type Conversion below.
 
-WARNING: *Array Gotchas 1* all items in an array must be of the same type. *Array Gotchas 2* you can not change one item in the array (they are mutable), you have to create a new array each time you add, remove, change one item.
-
-h4. Type Conversion
-
-If you declare a type of a property it can be converted into a primitive.
-Example
-```ruby
-class Person
-  include Neo4j::NodeMixin
-  property :born, :type => DateTime
-end
-```
-
-The born property will be marshalled into a Java long value automatically since there is (by default) a
-registered type conversion for DateTime in the @Neo4j::Config@ object under the key @conversions@.
-
-You can add your own conversion if you want to save a Ruby object with a property.
+*Notice* the @neo4j@ and @neo4j-wrapper@ gems has type conversion support (e.g allows to save DateTime objects).
+*Array Gotchas 1* all items in an array must be of the same type.
+*Array Gotchas 2* you can not change one item in the array (they are mutable), you have to create a new array each time you add, remove, change one item.
 
 h3. Creating Relationships
 
@@ -84,22 +67,19 @@ node1.outgoing(:friends) << node2
 
 h3. Accessing Relationships
 
-Example of getting relationships
+Example of getting relationships.
 
 ```ruby
 node1.rels # => an Enumerable of all incoming and outgoing relationship of any type
 node1.rel?  # => true if there are any relationship of any type
-node1.rels(:friends) # => all relationship of type friends, both incoming and outgoing
-node1.rels(:friends).outgoing # => all outgoing relationship of type friends
+node1.rels(:both, :friends) # => all relationship of type friends, both incoming and outgoing
+node1.rels(:outgoing, :friends) # => all outgoing relationship of type friends
 node1.rel(:both, :best_friend)  # => returns one relationship, nil or throws an exception if there are more the two relationship from this node
 node1.rel(:incoming, :best_friend)
 ```
 
-Note that _rels takes different arguments from rels!
-
-```ruby
-	node1.rels(:both, :friends)
-```
+*Notice* the first argument is always the direction, default to :both if not specified. 
+*Notice* the @_rels@ methods takes the same arguments as @rels@ and can sometimes be faster since it does not wrap nodes and relationships.
 
 h3. Finding Relationships between two nodes
 
@@ -107,7 +87,7 @@ You can find all relationships between two nodes like this:
 
 ```ruby
 node_a.rels.to_other(node_b)  # => an enumerable of all relationship between those two nodes
-node_a.rels(:friends).outgoing.to_other(node_b)  # => an enumerable of relationship of only outgoing relationships of type friend
+node_a.rels(:outgoing, :friends).to_other(node_b)  # => an enumerable of relationship of only outgoing relationships of type friend
 ```
 
 h3. Deleting Relationships between two nodes
@@ -116,7 +96,7 @@ You can combine the **to_other** method with **del** to delete relationships bet
 
 ```ruby
 node_a.rels.to_other(node_b).del  # => an enumerable of all relationship between those two nodes
-node_a.rels(:friends).outgoing.to_other(node_b).del  # => an enumerable of relationship of only outgoing relationships of type friend
+node_a.rels(:outgoing, :friends).to_other(node_b).del  # => an enumerable of relationship of only outgoing relationships of type friend
 ```
 
 h3. Properties on Relationships
@@ -124,7 +104,7 @@ h3. Properties on Relationships
 Example of setting properties on relationships
 
 ```ruby
-rel = node1.rels(:friends).outgoing.first  # get the first relationship object 
+rel = node1.rels(:outgoing, :friends).first  # get the first relationship object 
 rel[:since] = 1982
 ```
 
