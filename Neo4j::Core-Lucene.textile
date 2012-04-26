@@ -15,6 +15,8 @@ Neo4j::Node.index :description, :type => :fulltext
 Neo4j::Node.index :age, :field_type => Fixnum
 ```
 
+@Notice:@  only properties that have been set are added to the index.  Thus a property with no set value and no default value will NOT be matched by a wildcard query (*)!
+
 h4. :trigger_on
 
 The declaration above will tell neo4j.rb that only nodes which have the property @typex@ value @MyTypeX@ will be indexed. When the before commit hook finds a node with that property it will index each property declared with the @Neo4j::Node.index@ method. You can declare several properties and each property can take several values. This is used for example when the same property (@_classname@) can be triggered by different values (the name of each subclass) - see for example the use of @trigger_on@ in the @Neo4j::NodeMixin@ implemementation.
@@ -78,10 +80,10 @@ a = Neo4j::Node.new(:name => 'andreas', :typex => 'MyTypeX')
 Then you can find it using the lucene query syntax like this:
 
 ```ruby
- Neo4j::Node.find(:name => 'andreas') {|result| puts result.first[:name] }
+ Neo4j::Node.find('name: andreas') {|result| puts result.first[:name] }
 
  # or same if this if you want to close the lucene connection yourself
- result = Neo4j::Node.find(:name => 'andreas')
+ result = Neo4j::Node.find('name: andreas')
  puts result.first[:name]
  result.close
 ```
@@ -113,6 +115,20 @@ Neo4j::Node.find(:things => ["bbb", "ccc"]){|r| puts r.first}
 ```
 
 The search will result in an OR lucene search for that property.
+
+h3. Fulltext and Exact
+
+By default indexes are of type @:exact@ which is great for indexing keywords etc.
+To index each word in a text you should use a fulltext index. Fulltext uses white-space tokenizer in its analyzer. Add the type @:fulltext@ (@:exact@ is default) when you declare the index *and* in the find method.
+
+Example:
+
+```ruby
+  MyIndex.index :name, :type => :fulltext
+  MyIndex.find('name: andreas', :type => :fulltext).first #=> andreas
+```
+
+*Notice* You must specify the @:type@ in the find method unless you are using a @:exact@ index.
 
 h3. Hash Queries
 
@@ -163,3 +179,55 @@ MyIndex.find('name: *@gmail.com').asc(:name).desc(:age)
 ```
 
 *Notice* you must have an index on the sorted fields.
+
+
+h3. Manually Indexing
+
+You can instead of waiting for the transaction to finish manually index a node or relationship.
+
+Example (from RSpec):
+
+```ruby
+new_node = Neo4j::Node.new
+new_node[:name] = 'Kalle Kula'
+new_node.add_index(:name)
+new_node.rm_index(:name)
+new_node[:name] = 'lala'
+new_node.add_index(:name)
+Neo4j::Node.find('name: lala').first.should == new_node
+Neo4j::Node.find('name: "Kalle Kula"').first.should_not == new_node
+```
+
+h3. Optimization
+
+If you are looping thru a lot of nodes you might get better performance by not loading the Ruby wrappers
+around the Java nodes.
+
+```ruby
+MyIndex.find('name: andreas', :type => :fulltext, :wrapped => false)
+```
+
+When using the @:wrapped => false@ parameter the find method will return a Java @org.neo4j.graphdb.index.IndexHit@ instance
+(which works like an Ruby Enumerable so you can use the normal each, collect etc.. methods)
+
+h3. Lucene Configuration 
+
+It is possible to create your own lucene configuration.
+Example, see the configuration for fulltext and exact indexing in the Neo4j::Config[:lucene]
+You can add your own lucene indexing configuration in the Neo4j::Config and use it with the index keyword.
+
+```ruby
+
+Neo4j::Config[:lucene][:my_index_type] = ...
+  
+class Person
+   index :name, :type => :my_index_type
+end
+```
+
+I have not tested this :-)
+
+
+h3. Gotchas
+
+Nil values will never be indexed !
