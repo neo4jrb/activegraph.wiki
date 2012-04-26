@@ -1,20 +1,20 @@
-The @Neo4j::Rails::Model@ and @Neo4j::Rails::Relationship@ implements the Rails ActiveModel interface and a subset of the ActiveRecord API. 
+h3. Saving Relationships
 
-The example above can also be written like this:
+Creating relationship work similar to the @Neo4j::NodeMixin@ and @Neo4j::Node@, except that it is kept in memory before the save method is called. Let say you have two nodes, @n1@ and @n2@. You can create a relationship between those two nodes of type friends of direction outgoing from @n2@ and incoming from @n1@. The relationship will have the type @Neo4j::Rails::Relationship@.
 
 ```ruby
 n2.incoming(:friends) << n1
 n2.save
 ```
 
-*Notice* you must call *save* in order to persist the relationship do disk.
+*Notice* that the save method will save both the new @Neo4j::Rails::Relationship@ object and any node that are related to the @n2@ node (and the same for those nodes !)
 
 h4. Traversing Nodes
 
-You can access nodes with the same method that creates relationship: @outgoing@, @incoming@ and the has_n and has_one accessor methods.
-All these methods returns an object thats includes the Ruby Enumerable mixin (which means you can use each, collect, find etc).
+The @Neo4j::Rails::Model@ has the same traversal method as the @Neo4j::Node@, see [[Neo4j::Core-Traverse]].
+That means that you access nodes with the same method that creates relationship: @outgoing@, @incoming@ and the has_n and has_one accessor methods. All these methods returns an object thats includes the Ruby Enumerable mixin (which means you can use each, collect, find etc).
 
-Example
+Example:
 ```ruby
 m = Member.find(42)
 m.outgoing(:posts).find_all{|post| post.keyword == 'ruby'}
