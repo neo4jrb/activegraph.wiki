@@ -1,5 +1,6 @@
-The @Neo4j::Rails::Model@ and @Neo4j::Rails::Relationship@ implements the Rails ActiveModel interface and a subset of the ActiveRecord API. 
+You can use Lucene to find nodes. A common use case is to find one or more nodes/relationship and then traverse from them (using the Traversal methods or a Cypher Query).
 
+See also [[Neo4j::Core-Cypher]], [[Neo4j::Wrapper-Rules-and-Functions]] and [[Neo4j::Core-Traverse]] for alternative of finding nodes and relationships.
 
 h4. Declaring Lucene Index
 
@@ -26,7 +27,7 @@ class IceCream < Neo4j::Model
 end
 ```
 
-See [[Neo4j:Wrapper-Lucene]] and [[Neo4j::Core-lucene]] for more documentation how to declare and use a lucene index.
+See [[Neo4j:Wrapper-Lucene]] and [[Neo4j::Core-Lucene]] for more documentation how to declare and use a lucene index.
 
 h4. Find
 

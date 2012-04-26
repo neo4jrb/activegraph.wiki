@@ -13,7 +13,7 @@ Notice this rules is always included when using @Neo4j::Model@
 ```ruby
 class Person
   include Neo4j::NodeMixin
-  rule :all
+  rule :all # Do not use the :all rule for Neo4j::Rails::Model since it is already included !
 end
 ```
 
@@ -32,6 +32,8 @@ end
 Employee.all # only the employee subclass nodes
 
 TIP: When a node is created or deleted it will add or remove a relationship (@all@ in the example above) to the rule node. Every node class has it's own rule node which in turn has a relationship to the @Neo4j.ref_node@. When finding all the nodes of a rule group Neo4j.rb simply traverse the relationships from the rule node with the same name as the rule group.
+
+*Notice* The Neo4j::Rails::Model already defines the @rule :all@ with a count function (see below).
 
 h4. Rule Groups
 
