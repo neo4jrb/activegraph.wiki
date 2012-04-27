@@ -1,23 +1,21 @@
 h4. Rails Neo4j Project Template
 
-Example of creating an Neo4j Application from scratch, type
+Creating an Neo4j Application from scratch:
 
 <pre>
 gem install rails
-rails new myapp -m http://andreasronge.github.com/rails3.rb
+rails new myapp -m http://github.com/andreasronge/neo4j/blob/master/templates/neo4j.rb
 cd myapp
-bundle
 rails generate scaffold User name:string email:string
 rails s
 </pre>
 open a webbrowser: http://localhost:3000/users
 
-
 h3. Neo4j.rb Scaffolds
 
 You can use the standard Rails 3 generators to create your models, controllers, routes, tests and views, by passing 'neo4j' as the ORM for generators to use:
 
-<pre>> rails generate scaffold User name:string born:date --orm=neo4j</pre>
+<pre>> rails generate scaffold User name:string born:date</pre>
 
 You can also set up your application configuration to use neo4j as the default ORM for generating templates.  Simply add the following to your application's Rails configuration.  This example also favours RSpec and specifies that fixtures are not to be created:
 
@@ -51,8 +49,7 @@ comment the line require 'rails/all' and add
 require "action_controller/railtie"
 require "action_mailer/railtie"
 require "active_resource/railtie"
-require "rails/test_unit/railtie"
-require "sprockets/railtie" # Rails 3.1+ only
+require "rails/test_unit/railtie" 
 require 'neo4j'
 ```
 
@@ -60,6 +57,6 @@ h4. Include Dependency to Neo4j
 
 Add the following line to your Gemfile
 <code>
-gem 'neo4j', '1.0.0'
+gem 'neo4j', '2.0.0'
 </code>
 and remove all sql gems. Install the gems specified in your Gemfile @bundle install@
