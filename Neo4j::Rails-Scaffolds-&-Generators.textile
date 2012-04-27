@@ -14,6 +14,10 @@ open a webbrowser: "http://localhost:3000/users":http://localhost:3000/users
 The database will be stored in the @db/neo4j-development@ folder.
 To start with a fresh new database, simply delete that folder.
 
+h3. Neo4j.rb and Rails Example
+
+See "kvitter":https://github.com/andreasronge/kvitter
+
 h3. Neo4j.rb Scaffolds
 
 For available commands for neo4j models:
