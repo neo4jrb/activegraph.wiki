@@ -1,4 +1,19 @@
-h3. Rails Generators
+h4. Rails Neo4j Project Template
+
+Example of creating an Neo4j Application from scratch, type
+
+<pre>
+gem install rails
+rails new myapp -m http://andreasronge.github.com/rails3.rb
+cd myapp
+bundle
+rails generate scaffold User name:string email:string
+rails s
+</pre>
+open a webbrowser: http://localhost:3000/users
+
+
+h3. Neo4j.rb Scaffolds
 
 You can use the standard Rails 3 generators to create your models, controllers, routes, tests and views, by passing 'neo4j' as the ORM for generators to use:
 
@@ -23,19 +38,6 @@ To create a model with timestamps:
 
 <pre>rails generate scaffold Post title:string --timestamps</pre>
 
-h4. Rails Neo4j Project Template
-
-Example of creating an Neo4j Application from scratch, type
-
-<pre>
-gem install rails
-rails new myapp -m http://andreasronge.github.com/rails3.rb
-cd myapp
-bundle
-rails generate scaffold User name:string email:string
-rails s
-</pre>
-open a webbrowser: http://localhost:3000/users
 
 h3. Installation and Configuration
 
