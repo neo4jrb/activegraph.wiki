@@ -19,4 +19,7 @@ h4. CanCan alternative
 
 see "allowy":https://github.com/dnagir/allowy
 
+h4. Neo4j Helper
+
+see https://github.com/pehrlich/neo4j_helper
 
