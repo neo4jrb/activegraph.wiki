@@ -4,7 +4,7 @@ Why ?
 
 * Whiteboard friendly -  you use the language of graph (node, properties and relationship) to describe your domain as you already do on the whiteboard.
 * Seamless integration with Ruby on Rails:
-  * rails new myapp -m http://andreasronge.github.com/neo4j/rails.rb
+  ** rails new myapp -m http://andreasronge.github.com/neo4j/rails.rb
 * Schema Less and Efficient storage of Semi Structured Information
 * No "O/R mismatch":http://en.wikipedia.org/wiki/Object-relational_impedance_mismatch - very natural to map a graph to an Object Oriented language like Ruby.
 * "Performance":http://www.oscon.com/oscon2009/public/schedule/detail/8364
