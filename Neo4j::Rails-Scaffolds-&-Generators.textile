@@ -21,13 +21,14 @@ See "kvitter":https://github.com/andreasronge/kvitter
 h3. Neo4j.rb Scaffolds
 
 For available commands for neo4j models:
-<pre>
+
+```
 rails generate model --help
-</pre>
+```
 
-Example:
-<pre>rails generate scaffold Post title:string --timestamps</pre>
+Example: @rails generate scaffold Post title:string --timestamps@
 
+*Notice* There are no configuration needed to create new model objects. The neo4j generate scaffold command only creates source code in the @app/model@ folder.
 
 h3. Installation and Configuration
 
@@ -35,8 +36,8 @@ If you don't want to use the Neo4j Project template above you can do it yourself
 
 h4. Replace ActiveRecord with Neo4j
 
-Edit the config/application.rb
-comment the line require 'rails/all' and add
+Edit the config/application.rb 
+Replace the line require 'rails/all' with:
 ```ruby
 require "action_controller/railtie"
 require "action_mailer/railtie"
@@ -51,6 +52,6 @@ h4. Include Dependency to Neo4j
 
 Add the following line to your Gemfile
 <code>
-gem 'neo4j', '2.0.0'
+gem 'neo4j', '2.0.0 or latest version'
 </code>
 and remove all sql gems. Install the gems specified in your Gemfile @bundle install@
