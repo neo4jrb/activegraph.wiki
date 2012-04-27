@@ -1,6 +1,7 @@
 h4. Rails Neo4j Project Template
 
-Creating an Neo4j Application from scratch:
+Make sure you are running JRuby (rvm install jruby).
+Creating an Neo4j application from scratch:
 
 <pre>
 gem install rails
