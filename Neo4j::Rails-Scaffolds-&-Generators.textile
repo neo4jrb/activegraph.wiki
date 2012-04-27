@@ -4,8 +4,7 @@ Creating an Neo4j Application from scratch:
 
 <pre>
 gem install rails
-rails new myapp -m http://github.com/andreasronge/neo4j/blob/master/templates/neo4j.rb
-cd myapp
+rails new myapp -m http://andreasronge.github.com/neo4j/rails.rb
 rails generate scaffold User name:string email:string
 rails s
 </pre>
@@ -13,27 +12,12 @@ open a webbrowser: http://localhost:3000/users
 
 h3. Neo4j.rb Scaffolds
 
-You can use the standard Rails 3 generators to create your models, controllers, routes, tests and views, by passing 'neo4j' as the ORM for generators to use:
+For available commands for neo4j models:
+<pre>
+rails generate model --help
+</pre>
 
-<pre>> rails generate scaffold User name:string born:date</pre>
-
-You can also set up your application configuration to use neo4j as the default ORM for generating templates.  Simply add the following to your application's Rails configuration.  This example also favours RSpec and specifies that fixtures are not to be created:
-
-<pre>config.generators do |g|
-  g.orm             :neo4j
-  g.test_framework  :rspec, :fixture => false
-end</pre>
-
-Then you can simply call generators as normal without having to specify the ORM:
-
-<pre> rails generate model Admin --parent User</pre>
-
-To undo what was just generated:
-
-<pre> rails destroy model Admin</pre>
-
-To create a model with timestamps:
-
+Example:
 <pre>rails generate scaffold Post title:string --timestamps</pre>
 
 
@@ -52,6 +36,8 @@ require "active_resource/railtie"
 require "rails/test_unit/railtie" 
 require 'neo4j'
 ```
+
+Remove all references to active record in config/application.rb and config/environment/*
 
 h4. Include Dependency to Neo4j
 
