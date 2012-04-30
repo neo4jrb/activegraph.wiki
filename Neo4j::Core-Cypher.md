@@ -308,6 +308,20 @@ It uses normal Ruby syntax.
 
 Example: `node(:x)[:desc] =~ /hej/`
 
+### Mixing Match and Where
+
+The DSL will take care of what is a match and what is a where clause.
+That means you can write queries like this:
+
+```ruby
+node(1) > (rel(:knows)[:since] > 1994) > (node(:other)[:name] == 'foo'); :other
+```
+
+Which is same as :
+```
+START n0=node(1) MATCH (n0)-[v1:`knows`]->(other) WHERE v1.since > 1994 and other.name = "foo" RETURN other
+```
+
 ### Return
 
 The last statement will be used as the cypher return clause.
@@ -370,5 +384,4 @@ Neo4j.query(joe_node) do |joe|
  ret(friends_of_friends[:name], count).desc(count).asc(friends_of_friends[:name])
 end
 ```
-
 
