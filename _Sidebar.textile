@@ -9,6 +9,7 @@ h1. Neo4j::Wrapper
 
 * [[Find : Lucene|Neo4j::Wrapper-Lucene]]
 * [[Find : Rules&Cypher|Neo4j::Wrapper-Rules-and-Functions]]
+* [[Multitenancy]]
 
 h1. Neo4j::Rails
 
