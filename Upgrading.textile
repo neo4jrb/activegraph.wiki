@@ -28,6 +28,7 @@ h4. API changes
 
 * The @rels@ and @rel@ method always takes an direction as first argument (default to `both`)
 * You declare index by using the *property* class method, example *property :name, :index => :exact*
+* alias @Neo4j::Model@ is not available (use @Neo4j::Rails::Model@)
 
 h3. Upgrade to 2.0
 
