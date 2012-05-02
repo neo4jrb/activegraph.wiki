@@ -49,7 +49,7 @@ $ export NEO4J_CLASSES="Person, Order, Post"
 If you are using multitenancy, you need to upgrade each multitenancy node. You do that by setting the @NEO4J_MULTI_TENANCY_CLASSES@ environment variable:
 
 ```
-$ NEO4J_MULTI_TENANCY_CLASSES="Domain"
+$ export NEO4J_MULTI_TENANCY_CLASSES="Domain"
 ```
 
 Run the rake script:
