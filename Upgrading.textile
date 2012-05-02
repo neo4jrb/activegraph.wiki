@@ -1,0 +1,49 @@
+
+h3. Change dependency in your Gemfile
+
+You can also specify which neo4j java version it should use.
+Example:
+```
+gen 'neo4j', '2.0.0'
+gem 'neo4j-community', '1.7.0'
+```
+
+h3. Upgrade to new database version
+
+You can use the neo4j-upgrade command to upgrade the database.
+
+Example:
+```
+bundle exec neo4j-upgrade db/neo4j-development
+```
+
+See "Neo4j Upgrade Instructions":http://docs.neo4j.org/chunked/snapshot/deployment-upgrading.html
+
+h3. Changes in 2.0
+
+h4. Database layout
+* Renamed size property on rule nodes to count (`_count__all__classname` => `_size__all__classname`)
+* Rename of `has_n(...).to(other_class)` generated relationships.
+
+h4. API changes
+
+The `rels` and `rel` method always takes an direction as first argument (default to `both`)
+
+
+h3. Upgrade to 2.0
+
+The 2.0 release contains a number of changes which means that just running the neo4j-upgrade command is not enough.
+There is a rake task which can help doing this for you.
+
+For a rails project, add the following line to your Rakefile
+```
+require 'neo4j/tasks/neo4j'
+```
+
+Make sure that you don't have any Rails initializers using the database before running the neo4j rake task.
+
+Run the rake script:
+```
+bundle exec rake neo4j:upgrade_v2
+```
+
