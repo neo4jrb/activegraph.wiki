@@ -1,3 +1,8 @@
+h4. neo4j-admin
+
+Graph Visualization Development Tool, see "neo4j-admin":https://github.com/andreasronge/neo4j-admin
+(same as the neo4j server admin web UI).
+
 h4. devise
 
 See the "devise-neo4j gem":http://github.com/benjackson/devise-neo4j and (old)
