@@ -41,8 +41,18 @@ require 'neo4j/tasks/neo4j'
 
 Make sure that you don't have any Rails initializers using the database before running the neo4j rake task.
 
+Set which model classes should be upgraded, using the @NEO4J_CLASSES@ environment variable
+```
+$ export NEO4J_CLASSES="Person, Order, Post"
+```
+
+If you are using multitenancy, you need to upgrade each multitenancy node. You do that by setting the @NEO4J_MULTI_TENANCY_CLASSES@ environment variable:
+
+```
+$ NEO4J_MULTI_TENANCY_CLASSES="Domain"
+```
+
 Run the rake script:
 ```
 bundle exec rake neo4j:upgrade_v2
 ```
-
