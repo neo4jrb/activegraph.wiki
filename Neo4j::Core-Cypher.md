@@ -322,6 +322,18 @@ Which is same as :
 START n0=node(1) MATCH (n0)-[v1:`knows`]->(other) WHERE v1.since > 1994 and other.name = "foo" RETURN other
 ```
 
+### Match with WHERE and WHERE_NOT
+
+Cypher allows you to have a match in a where clause, example:
+```
+START n0=node(1),interest=node(7) MATCH (n0)<--(person) WHERE (person)-->(interest) RETURN person
+```
+
+Use *where* and *where_not* on nodes to achieve the same thing, example
+```ruby
+node(1) << node(:person).where{|p| p >> node(7).as(:interest)}; :person
+```
+
 ### Return
 
 The last statement will be used as the cypher return clause.
@@ -398,4 +410,3 @@ Is generates the following cypher string:
 ```
 START n0=node(42) MATCH (n0)-[:favorite]->(stuff)<-[:favorite]-(person) WHERE not((n0)-[:friend]-(person)) RETURN person.name,count(stuff) ORDER BY count(stuff) DESC
 ```
-
