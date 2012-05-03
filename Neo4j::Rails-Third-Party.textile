@@ -5,8 +5,9 @@ Graph Visualization Development Tool, see "neo4j-admin":https://github.com/andre
 
 h4. devise
 
-See the "devise-neo4j gem":http://github.com/benjackson/devise-neo4j and (old)
-"devise_example":http://github.com/andreasronge/devise_example
+See https://github.com/andreasronge/devise-neo4j 
+("devise-neo4j gem":http://github.com/benjackson/devise-neo4j not updated yet to 2.0)
+Old example: "devise_example":http://github.com/andreasronge/devise_example
 
 h4. carrierwave-neo4j
 
