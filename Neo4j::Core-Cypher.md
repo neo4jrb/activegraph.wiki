@@ -385,3 +385,17 @@ Neo4j.query(joe_node) do |joe|
 end
 ```
 
+### Example 5.4. Find people based on similar favorites
+
+```ruby
+Neo4j.query(me_node) do |me|
+  me.where_not { |m| m - ':friend' - :person } > ':favorite' > :stuff < ':favorite' < :person
+  ret(node(:person)[:name], count(:stuff).desc(count(:stuff)))
+end
+```
+
+Is generates the following cypher string:
+```
+START n0=node(42) MATCH (n0)-[:favorite]->(stuff)<-[:favorite]-(person) WHERE not((n0)-[:friend]-(person)) RETURN person.name,count(stuff) ORDER BY count(stuff) DESC
+```
+
