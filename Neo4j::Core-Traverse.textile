@@ -208,7 +208,7 @@ The following values are possible:
 * :rel_recent :: Same as for :node_recent, but for relationships.
 
 See http://docs.neo4j.org/chunked/snapshot/examples-uniqueness-of-paths-in-traversals.html or the example below.
-See also the example of generating a HTML view of a node space below.
+See also the example of generating a HTML view of a node space below or "this gist":https://gist.github.com/2592759
 
 h4. #eval_paths
 
@@ -380,4 +380,3 @@ g.v('email'=>'arikan@gmail.com')  # using lucene
 friends.out_e(:friend).in_v(:type => 'person').except(friends).except(person).most_frequent(0...10)
 
 ```
-
