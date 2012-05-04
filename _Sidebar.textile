@@ -20,5 +20,5 @@ h1. Neo4j::Rails
 * [[Scaffolding & Generators|Neo4j::Rails-Scaffolds-&-Generators]]
 
 h1. Other
-* [[Config, etc ...|Neo4j::Rails-Config]]
+* [[FAQ, Config, etc ...|Neo4j::Rails-Config]]
 * [[Upgrading]]

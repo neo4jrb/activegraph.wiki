@@ -68,6 +68,11 @@ neo4j-jars -ha
 
 h3. FAQ
 
+h4. java.lang.IllegalArgumentException: No cache type 'soft'
+
+You probably for forgot to run neo4j-jars command to copy the jar files to the lib folder.
+This is normally needed for trinidad and warbler deployments.
+
 h4. I get "No index provider 'lucene' found"
 
 See deployment above.
