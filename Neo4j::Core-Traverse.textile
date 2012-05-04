@@ -13,19 +13,16 @@ Ruby is slower then Java, so you will always get better performance implementing
 traverser filters in Java. However, compared to traversing relationships in SQL Neo4j.rb 
 is still several maginutes faster (e.g. >1000 ggr times faster for large data set, see "here":http://markorodriguez.com/2011/02/18/mysql-vs-neo4j-on-a-large-scale-graph-traversal/ ).
 
-For example, on my laptop I can traverse 500.000 nodes in 0.5 secondes with Java but in JRuby it takes about 4 seconds (with neo4j.rb version < 2.0 and JRuby 1.5 !).
-However if you traverse fewer nodes then there is less difference between Java and Ruby.
-For more information check the "neo4j-perf github project":http://github.com/andreasronge/neo4j-perf
+For example, on my laptop I can traverse 500.000 nodes in 0.5 secondes with Java but in JRuby it takes about 4 seconds (with neo4j.rb version < 2.0 and JRuby 1.5 !). For more information check the "neo4j-perf github project":http://github.com/andreasronge/neo4j-perf
 
 h4. Tweaking Performance
 
 It could be very expensive to create Ruby wrappers around every native Neo4j java node.
 You can avoid this by
 
-# Use Neo4j::Node instead of Neo4j::NodeMixin or the Neo4j::Rails::Model 
-# Loading the raw java objects (e.g. use the _rels and _node, _load methods) instead of Ruby instances.
+# Use Neo4j::Node instead of Neo4j::NodeMixin or the Neo4j::Rails::Model (e.g. use the _rels and _node methods) .
 # Use Neo4j::IdentityMap 
-# Traversing without loading wrapper objects (using the raw method, see below) 
+# Avoid loading Neo4j::NodeMixin/Neo4j::Rails::Model wrapper objects
 # Use the pacer gem, see below.
 # Use the Cypher Query language
 
@@ -41,7 +38,12 @@ An neo4j traversal is created using methods like #incoming and #outgoing method 
 These methods are also available on the @Neo4j::NodeMixin@ and @Neo4j::Rails::Model@.
 All the traversal methods such as #outgoing, #filter, #depth can be combined and chained.
 By default the start node is not included in the result. If you want to included the start node:  @node.outgoing(:foo).include_start_node@
+
+The traversal methods like @:outgoing@ returns a "Neo4j::Core::Traversal::Traverser":http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Traversal/Traverser
+which by default returns a an Ruby Enumerable of Neo4j::Node objects (or wrapper ruby classes if using the Neo4j::NodeMixin and Neo4j::Rails::Model). If you instead want to return path objects or relationships from the traversal you use the "#path method":http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Traversal/Traverser#paths-instance_method. See "this example":https://gist.github.com/2592759
+
 Check the Java Documentation for a more detailed info - "http://docs.neo4j.org/chunked/snapshot/tutorials-java-embedded-traversal.html":http://docs.neo4j.org/chunked/snapshot/tutorials-java-embedded-traversal.html or the RDoc API [[YARD Neo4j::Core::Traversal|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Traversal]]
+
 
 TIP: In all the code examples here, I have skipped creating Transactions. If you want to try these example, wrap the write operations (such as creating nodes and relationships) in a @Neo4j::Transaction.run{}@ block, or use the (Rails) Neo4j::Model instead which will create transactions automatically for you.
 
