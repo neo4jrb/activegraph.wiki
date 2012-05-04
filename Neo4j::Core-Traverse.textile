@@ -20,24 +20,15 @@ h4. Tweaking Performance
 It could be very expensive to create Ruby wrappers around every native Neo4j java node.
 You can avoid this by
 
-# Use Neo4j::Node instead of Neo4j::NodeMixin or the Neo4j::Rails::Model (e.g. use the _rels and _node methods) .
-# Use Neo4j::IdentityMap 
+# Use "Neo4j::Node":http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Node instead of "Neo4j::NodeMixin":http://rdoc.info/github/andreasronge/neo4j-wrapper/Neo4j/NodeMixin or the "Neo4j::Rails::Model":http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Model (e.g. use the _rels and _node methods).
+# Use "Neo4j::IdentityMap":http://rdoc.info/github/andreasronge/neo4j-wrapper/Neo4j/IdentityMap (avoid loading the same Ruby wrapper more then once).
 # Avoid loading Neo4j::NodeMixin/Neo4j::Rails::Model wrapper objects
 # Use the pacer gem, see below.
 # Use the Cypher Query language
 
-*Using Java Neo4j::Relationships*
-
-The @Neo4j::Node#:_rels@ and @Neo4j::Node#_rel@ returns @Neo4j::Relationship@ instead of your own Ruby wrapper class.
-@Neo4j::Relationship._end_node@ and @Neo4j::Relationship._start_node@ returns Neo4j::Node objects.
-Notice that @Neo4j::Node@ and @Neo4j::Relationships@ really are the Java objects.
-
 h4. Traversals
 
-An neo4j traversal is created using methods like #incoming and #outgoing method on the @Neo4j::Node@.
-These methods are also available on the @Neo4j::NodeMixin@ and @Neo4j::Rails::Model@.
-All the traversal methods such as #outgoing, #filter, #depth can be combined and chained.
-By default the start node is not included in the result. If you want to included the start node:  @node.outgoing(:foo).include_start_node@
+A Neo4j traversal is created using methods like #incoming and #outgoing method on the @Neo4j::Node@. These methods are also available on the @Neo4j::NodeMixin@ and @Neo4j::Rails::Model@. All the traversal methods such as #outgoing, #filter, #depth can be combined and chained. By default the start node is not included in the result. If you want to included the start node:  @node.outgoing(:foo).include_start_node@
 
 The traversal methods like @:outgoing@ returns a "Neo4j::Core::Traversal::Traverser":http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Traversal/Traverser
 which by default returns a an Ruby Enumerable of Neo4j::Node objects (or wrapper ruby classes if using the Neo4j::NodeMixin and Neo4j::Rails::Model). If you instead want to return path objects or relationships from the traversal you use the "#path method":http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Traversal/Traverser#paths-instance_method. See "this example":https://gist.github.com/2592759
