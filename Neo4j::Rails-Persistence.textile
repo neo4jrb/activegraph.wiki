@@ -3,7 +3,7 @@ The @Neo4j::Rails::Model@ and @Neo4j::Rails::Relationship@ implements the Rails 
 Example:
 
 ```ruby
-class IceCream < Neo4j::Model
+class IceCream < Neo4j::Rails::Model
   property :flavour
   validates_presence_of :flavour
 end
