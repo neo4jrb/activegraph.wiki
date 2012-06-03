@@ -86,7 +86,7 @@ Did you run the rails console before you did the first request to rails ?
 
 h4. Does neo4j have an Identity Map ?
 
-Yes but it is disabled by default. Read more about it here: "the identity map":http://guides.rubyonrails.org/3_1_release_notes.html#identity-map
+Yes and it is enabled by default (in >= 2.0.0). Read more about it here: "the identity map":http://guides.rubyonrails.org/3_1_release_notes.html#identity-map
 and "Neo4j::IdentityMap":http://neo4j.rubyforge.org/Neo4j/IdentityMap.html
 
 
