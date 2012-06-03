@@ -13,6 +13,7 @@ h4. Deployment
 
 * Installing JRuby - see "RVM":http://rvm.beginrescueend.com/
 * "Tomcat/Trinidad":https://github.com/calavera/trinidad
+* "TorqueBox"
 * "Glassfish App Server":http://www.scottlowe.eu/deploying-rails-3-with-jruby-15-daemonized-gl
 
 Trinidad needs the Java jar files in the lib folder.
