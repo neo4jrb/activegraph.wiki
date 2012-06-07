@@ -1,4 +1,4 @@
-The Neo4j node space consists of three basic elements: nodes, relationships that connect nodes and properties attached to both nodes and relationships. All relationships have a type, for example if the node space represents a social network, a relationship type could be *knows*. If a relationship of the type *knows* connects two nodes, that probably represents two people that know each other. A lot of the semantics, the meaning, of a node space is encoded in the relationship types of the application. 
+The Neo4j node space consists of three basic elements: nodes, relationships that connect nodes, and properties attached to both nodes and relationships. All relationships have a type. For example, if the node space represents a social network, a relationship type could be *knows*. If a relationship of the type *knows* connects two nodes, that probably represents two people that know each other. A lot of the semantics, or meaning, of a node space is encoded in the relationship types of the application. 
 
 h3. Creating Nodes
 
@@ -13,11 +13,11 @@ Neo4j::Transaction.run do
 end
 ```
 
-TIP: The <code>Neo4j::Node.new</code> does actually return a Java Neo4j "org.neo4j.graphdb.Node":http://api.neo4j.org/current/org/neo4j/graphdb/Node.html object which has been modified to fell more rubyish.
+TIP: The <code>Neo4j::Node.new</code> will actually return a Java Neo4j "org.neo4j.graphdb.Node object,":http://api.neo4j.org/current/org/neo4j/graphdb/Node.html which has been modified to feel more like ruby.
 
 h3. Transactions
 
-All Neo4j write operation must be wrapped in a transaction as shown above.
+All Neo4j write operations must be wrapped in a transaction as shown above.
 Here is one way of creating transaction:
 
 ```ruby
@@ -30,7 +30,7 @@ See "Yard":http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Transaction or 
 
 h3. Properties
 
-Example of setting properties.
+Example of setting properties:
 
 ```ruby
 Neo4j::Node.new :name=>'foo', :age=>123, :hungry => false, 4 => 3.14
@@ -43,21 +43,21 @@ node[4] = 3.14
 node[:age] #  => 123
 ```
 
-Properties can be of a primitive value (@Fixnum@, @Float@, @TrueClass@, @FalseClass@, @String) and arrays of those primitive values.
+Properties can be any primitive value (@Fixnum@, @Float@, @TrueClass@, @FalseClass@, @String@) or an array of those primitive values.
 
-*Notice* the @neo4j@ and @neo4j-wrapper@ gems has type conversion support (e.g allows to save DateTime objects).
-*Array Gotchas 1* all items in an array must be of the same type.
-*Array Gotchas 2* you can not change one item in the array (they are mutable), you have to create a new array each time you add, remove, change one item.
+*Notice* the @neo4j@ and @neo4j-wrapper@ gems support type conversion (e.g. for saving DateTime objects).
+*Array Gotcha #1* all items in an array must be of the same type.
+*Array Gotcha #2* you can't change just one item in an array (they are mutable), you have to create a new array each time you add, remove, or change an item.
 
 h3. Creating Relationships
 
-Example of creating an outgoing Neo4j::Relationship from node1 to node2 of type friends
+Example of creating an outgoing Neo4j::Relationship from node1 to node2 of type friends:
 
 ```ruby
 node1 = Neo4j::Node.new
 node2 = Neo4j::Node.new
 Neo4j::Relationship.new(:friends, node1, node2)
-# which is same as
+# which is same as:
 node1.outgoing(:friends) << node2
 ```
 
@@ -68,13 +68,13 @@ Example of getting relationships.
 ```ruby
 node1.rels # => an Enumerable of all incoming and outgoing relationship of any type
 node1.rel?  # => true if there are any relationship of any type
-node1.rels(:both, :friends) # => all relationship of type friends, both incoming and outgoing
 node1.rels(:outgoing, :friends) # => all outgoing relationship of type friends
+node1.rels(:both, :friends) # => all relationship of type friends, both incoming and outgoing
 node1.rel(:both, :best_friend)  # => returns one relationship, nil or throws an exception if there are more the two relationship from this node
 node1.rel(:incoming, :best_friend)
 ```
 
-Example of accessing nodes connected to a node via a relationship(s).
+Examples of accessing nodes via relationships with other nodes:
 
 ```ruby
 node1.node(:outgoing, :best_friend) # the node connected with outgoing relationship of type best friend (or an exception)
@@ -83,10 +83,10 @@ node1._node(:outgoing, :best_friend) # same as node but does not try to wrap the
 node1._nodes # same as nodes but does not try to wrap nodes
 ```
 
-This methods are also available in the @Neo4j::Rails::Model@ and @Neo4j::NodeMixin@.
+These methods are also available in the @Neo4j::Rails::Model@ and @Neo4j::NodeMixin@.
 See the "YARD docs":http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Rels
 
-*Notice* the first argument is always the direction, default to :both if not specified. 
+*Notice* the first argument is always the direction. It defaults to :both if not specified. 
 *Notice* the @_rels@ methods takes the same arguments as @rels@ and can sometimes be faster since it does not wrap nodes and relationships.
 
 h3. Finding Relationships between two nodes
@@ -115,4 +115,3 @@ Example of setting properties on relationships
 rel = node1.rels(:outgoing, :friends).first  # get the first relationship object 
 rel[:since] = 1982
 ```
-
