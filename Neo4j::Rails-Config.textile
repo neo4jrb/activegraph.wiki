@@ -73,7 +73,7 @@ neo4j-jars enterprise
 Add the neo4j-advanced and neo4j-enterprise gems to your Gemfile.
 
 Notice, if you are trying to create a new HA database you need to set the
-configuration option `keep_logical_logs=true` and then create a transaction on the master, or copy the complete database to the new HA instance (I think ...)
+configuration option `keep_logical_logs=true` and then create a transaction on the master, or copy the complete database to the new HA instance (I think ...). Make sure the nioneo_logical.log.vXX files are available on the server db.
 
 h3. FAQ
 
