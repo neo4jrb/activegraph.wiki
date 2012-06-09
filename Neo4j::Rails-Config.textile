@@ -10,7 +10,7 @@ config.neo4j.timestamps = false  # disable automatic timestamps on updated_at an
 
 h4. Rails Console 
 
-Since you can't have write access the database from several processes the rails console will only start up in read only mode if you already have a running rails application.
+The rails console will start up in read only mode if you already have a running rails application since Neo4j does not allow write access to the database from several processes.
 
 As a workaround you can use Neo4j HA which will replicate databases between processes.
 To enable write access from a rails console using Neo4j HA:
