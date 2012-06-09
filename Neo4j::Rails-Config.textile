@@ -22,6 +22,11 @@ require 'neo4j/rails/ha_console/railtie' if Rails.env == "development"
 # in application/config.rb : config.neo4j.storage_path = ... unless Rails.env == "development" 
 
 This will start a zookeeper process, configure the database location and configure Neo4j to use HA.
+To shutdown the zookeeper:
+```ruby
+Neo4j::Rails::HaConsole.shutdown_zookeeper
+```
+
 This is currently not released yet (use latest source from Github).
 
 h4. Deployment
