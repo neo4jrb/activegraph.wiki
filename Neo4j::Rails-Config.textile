@@ -8,6 +8,21 @@ config.neo4j.storage_path = "#{config.root}/db/neo4j-#{Rails.env}"
 config.neo4j.timestamps = false  # disable automatic timestamps on updated_at and created_at properties
 ```
 
+h4. Rails Console 
+
+Since you can't have write access the database from several processes the rails console will only start up in read only mode if you already have a running rails application.
+
+As a workaround you can use Neo4j HA which will replicate databases between processes.
+To enable write access from a rails console using Neo4j HA:
+# add development dependencies to your Gemfile: neo4j-advanced and neo4j-enterprise (check license)
+# in your application/config.rb, add
+```
+require 'neo4j/rails/ha_console/railtie' if Rails.env == "development"
+```
+# in application/config.rb : config.neo4j.storage_path = ... unless Rails.env == "development" 
+
+This will start a zookeeper process, configure the database location and configure Neo4j to use HA.
+This is currently not released yet (use latest source from Github).
 
 h4. Deployment
 
@@ -18,15 +33,18 @@ h4. Deployment
 
 Trinidad needs the Java jar files in the lib folder.
 There is a script for doing this:
-<pre>
+
+```
 neo4j-jars -local
-</pre>
+```
+
 Just type @neo4j-jars@ for help
 
 If you forget to add those jar files to your rails project you may get the following error message:
-<pre>
+
+```
 No index provider 'lucene' found
-</pre>
+```
 
 h3. Backup
 
