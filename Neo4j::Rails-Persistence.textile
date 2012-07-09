@@ -127,6 +127,7 @@ Notice that you can combine using @friends@ and the @outgoing@ / @incoming@ meth
 These methods may all return both saved and unsaved nodes.
 
 Example:
+
 ```ruby
 a.friends << b
 a.outgoing(:friends).first # => nil
@@ -213,10 +214,10 @@ p1.friends.destroy_all
 ```
 
 To destroy all relationships:
+
 ```ruby
 p1.rels.destroy_all
 p1.rels(:friends).delete_all # no callbacks, and only the friends relationships
-```
 
 actor = Actor.create
 actor.acted_in << movie1
