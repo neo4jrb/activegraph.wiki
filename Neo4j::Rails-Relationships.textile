@@ -65,8 +65,7 @@ a.rels(Person.friends).to_other(b)
 h3. Mapping Nodes and Relationships
 
 You can subclass both the Neo4j::Rails::Model and Neo4j::Rails::Relationship classes and specify the relationship between those.
-Remember that you can also do this without any declaration at any time (just like for declaring properties or just setting them 
-with the [] operator).
+Remember that you can also do this without any declaration at any time (just like for declaring properties or just setting them with the [] operator).
 
 Let say you want to express the domain that an Actor has a Role to a Movie. 
 Example create three files and put them in the @app/model@ folder.
