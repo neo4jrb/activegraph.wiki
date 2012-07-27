@@ -132,7 +132,7 @@ h4. A note on creating and saving relationships
 
 As seen "in issue #186":https://github.com/andreasronge/neo4j/issues/186 and "in the code":https://github.com/andreasronge/neo4j/blob/v2.0.1/lib/neo4j/rails/relationship_persistence.rb#L84 it is, at least by now, a very bad approach to create relationships and link them to nodes after that.
 
-Considering `Actor`, `Movie`, and `Role` objects from above, in Neo4j.rb version 2.0.1 this won't work:
+Considering @Actor@, @Movie@, and @Role@ objects from above, in Neo4j.rb version 2.0.1 this won't work:
 
 ```ruby
 actor = Actor.first
@@ -142,4 +142,4 @@ role.start_node = actor # raises an "undefined method `start_node='" exception
 role.end_node = role # raises an "undefined method `end_node='" exception
 ```
 
-Which is the normal behaviour for now because the `start_node=` and `end_node=` methods are protected.
+Which is the normal behaviour for now because the @start_node=@ and @end_node=@ methods are @protected@.
