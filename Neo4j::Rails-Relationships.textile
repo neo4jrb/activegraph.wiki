@@ -128,3 +128,18 @@ actor.outgoing(Actor.acted_in) # only include movie1
 TIP: By not specifying which class the relationship is associated to (using the @to@ method above) gives you more freedom. If you instead just declared @Actor.has_n(:acted_in)@ then an actor can have an acted_in relationship to different classes. Example @an_actor.acted_in << Neo4j::Rails::Model.new() << Thingy.create. 
 
 
+h4. A note on creating and saving relationships
+
+As seen "in issue #186":https://github.com/andreasronge/neo4j/issues/186 and "in the code":https://github.com/andreasronge/neo4j/blob/v2.0.1/lib/neo4j/rails/relationship_persistence.rb#L84 it is, at least by now, a very bad approach to create relationships and link them to nodes after that.
+
+Considering `Actor`, `Movie`, and `Role` objects from above, in Neo4j.rb version 2.0.1 this won't work:
+
+```ruby
+actor = Actor.first
+movie = Movie.first
+role = Role.new :title => "A cool film"
+role.start_node = actor # raises an "undefined method `start_node='" exception
+role.end_node = role # raises an "undefined method `end_node='" exception
+```
+
+Which is the normal behaviour for now because the `start_node=` and `end_node=` methods are protected.
