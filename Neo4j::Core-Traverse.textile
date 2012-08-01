@@ -48,11 +48,11 @@ Example:
 ```ruby
 # find all nodes with property name == 'foo' from node a
 # with outgoing relationship 'friends'
-a.outgoing(:friends).find{|node| node[:name} == 'foo'}
+a.outgoing(:friends).find{|node| node[:name] == 'foo'}
 
 # return an array names of all nodes from node a with 
 # outgoing relationship 'friends'
-a.outgoing(:friends).collect{|node| node[:name}} 
+a.outgoing(:friends).collect{|node| node[:name]} 
 ```
 
 
