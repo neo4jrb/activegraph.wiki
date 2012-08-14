@@ -2,6 +2,8 @@ You can use Lucene to find nodes. A common use case is to find one or more nodes
 
 See also [[Neo4j::Core-Cypher]], [[Neo4j::Wrapper-Rules-and-Functions]] and [[Neo4j::Core-Traverse]] for alternative of finding nodes and relationships.
 
+Neo4j also supports the "orm_adaptor":https://github.com/ianwhite/orm_adapter/ API which can be used for searching. 
+
 h4. Declaring Lucene Index
 
 You use the @Neo4j::Rails::Model#property@ and @Neo4j::Rails::Relationship#property@ to declare lucene index (same as for Neo4j::NodeMixin, see [[Neo4j::Wrapper-Lucene]]
