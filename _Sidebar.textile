@@ -1,3 +1,7 @@
+h1. Neo4j::Cypher
+
+* [The Cypher DSL]
+
 h1. Neo4j::Core
 
 * [[Node, Properties & Relationships|Neo4j::Core-Nodes-Properties-Relationships]] 
