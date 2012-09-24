@@ -1,6 +1,6 @@
 h1. Neo4j::Cypher
 
-* [[The Cypher DSL]|Neo4j::Cypher]
+* [[The Cypher DSL|Neo4j::Cypher]]
 
 h1. Neo4j::Core
 
