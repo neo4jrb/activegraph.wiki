@@ -40,6 +40,8 @@ require 'neo4j-cypher/neography' #adds a Neography::Rest#execute_cypher method
 @neo.execute_cypher(n) { |me| me > ':friends' > node > ':friends' > node(:foaf)[:name].ret }['data']
 ```
 
+See [[this|http://github.com/andreasronge/neo4j-cypher/tree/master/example/neography]] for a complete example.
+
 ### Start Nodes
 
 Every query describes a pattern, and in that pattern one can have multiple start points. A start point is a relationship or a node that form the starting points for a pattern match. You can either introduce start points by id, or by index lookups. Note that trying to use an index that doesn’t exist will throw an exception.
@@ -50,8 +52,9 @@ Binding a node as a start point is done with the node(*) method.
 
 ```ruby
 node(3)
-# same as START v0=node(3) RETURN v0
 ```
+
+Will generate `START v0=node(3) RETURN v0`. Notice that the last value evaluated will be the return value (when possible).
 
 #### Change Variable Name
 
@@ -66,18 +69,6 @@ node(3).as(:x)
 
 Will generate `START x = node(3) RETURN x`
 
-
-#### Multiple nodes by id
-
-Selected by an array of nodes or relationships using query argument:
-
-```ruby
-Neo4j.query([node1, node2]){|n| n }
-# same as START n0=node(node1.neo_id, node2.neo_id) RETURN n0
-```
-
-Alternative: `Neo4j.query{node(node_id1, node_id2) }`
-
 ### Variables
 
 Nodes and Relationships can also be used in WHERE and MATCH clauses.
@@ -85,17 +76,31 @@ To express that you want any node use the node or rel without any argument.
 Example:
 
 ```ruby
-Neo4j.query{x = node; n = node(3); match n <=> x; ret x}
+  node(3) <=> node
 ```
 
-which is same as: `START n0=node(3) MATCH (n0)--(v0) RETURN v`
+which is same as: `START v1=node(1) MATCH v3 = (v1)--(v2) RETURN v3`
+The spaceship operator `<=>` means match any outgoing or incoming relationship.
 
-Notice that the x variable will be assigned a cypher variable automatically (`v0` above)
+The `#as` method can be used if you need to specify the name of the variable.
+Example:
+
+```ruby
+  node(3) <=> node.as(:friends)
+```
+
+Which will instead generate the following string `START v1=node(1) MATCH v2 = (v1)--(friend) RETURN v2`
 
 A shorter way of doing this is using ruby symbols:
 
 ```ruby
-Neo4j.query{ node(3) <=> :x; :x}
+  node(3) <=> node(:friends)
+```
+
+An even short way of doing this is using ruby symbols.
+
+```ruby
+  node(3) <=> :friends
 ```
 
 ### Relationships
