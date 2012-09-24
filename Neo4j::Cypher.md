@@ -3,7 +3,7 @@
 ## Cypher 
 The cypher language is described here: [[Neo4j Cypher Documentation|http://docs.neo4j.org/chunked/snapshot/cypher-query-lang.html]]
 
-**The neo4j-cypher gem can be used both from neo4j.rb (see [[Neo4j%3A%3ACore-Cypher]]) and from the Neo4j rest API, see [[neography|https://github.com/maxdemarzi/neography]]**
+**The neo4j-cypher gem can be used both from neo4j.rb (see [[Neo4j::Core-Cypher]]) and from the Neo4j rest API, see [[neography|https://github.com/maxdemarzi/neography]]**
 
 ### Generating a Cypher String from a DSL
 
