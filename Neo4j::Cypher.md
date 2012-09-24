@@ -1,4 +1,4 @@
-“Cypher” is a declarative graph query language that allows for expressive and efficient querying of the graph store without having to write traversals through the graph structure in code. Neo4j.rb provides two ways of using cypher: express queries as Strings or use the Neo4j.rb Cypher DSL.
+“Cypher” is a declarative graph query language that allows for expressive and efficient querying of the graph store without having to write traversals through the graph structure in code. 
 
 ## Cypher 
 The cypher language is described here: [[Neo4j Cypher Documentation|http://docs.neo4j.org/chunked/snapshot/cypher-query-lang.html]]
@@ -11,8 +11,8 @@ The following DSL:
 
 ```ruby
 Neo4j::Cypher.query do
-    node(3) > :r > :x
-  end.to_s
+  node(3) > :r > :x
+end.to_s
 ```
 
 will generate the following string ```"START v1=node(3) MATCH v2 = (v1)-[:`r`]->(x) RETURN v2"```
@@ -23,11 +23,11 @@ Example:
 ```ruby
 Neo4j::Cypher.query do
     node(3) > :r > :x
-  end.return_names
+end.return_names
 ```
 It will return the following array: `[:v2]`
 
-Notice that both neography and neo4j-core includes methods which also executes method.
+**Notice that both neography and neo4j-core includes methods which also executes the query.**
 
 ### Using Neo4j::Cypher with Neography
 
@@ -46,43 +46,26 @@ Every query describes a pattern, and in that pattern one can have multiple start
 
 #### Node By Id
 
-Binding a node as a start point is done with the node(*) function.
+Binding a node as a start point is done with the node(*) method.
 
 ```ruby
-Neo4j.query{ node(3) }
-# same as START n=node(1) RETURN n
-```
-The node above will be assigned a variable automatically.
-To get the variable name: use the `columns` method, example:
-
-```ruby
-result = Neo4j.query{ node(3) }
-result.columns # => [:n0]
-result.first[:n0] #=> returns the node 3
+node(3)
+# same as START v0=node(3) RETURN v0
 ```
 
-Notice that the query result is a once forward Enumerable object.
-To read the result more then once use `#to_a` to create an array of the Enumerable.
-
-#### Change variable binding
+#### Change Variable Name
 
 There is a `#as` method which will change the name of the columns.
+The `#as` method is available on nodes, relationships, functions (like count) and paths.
+
 Example:
 
 ```ruby
-result = Neo4j.query{ node(3).as(:x }
-result.columns # => [:x]
-result.first[:x] #=> returns the node 3
+node(3).as(:x)
 ```
 
-#### Using existing nodes and relationship
+Will generate `START x = node(3) RETURN x`
 
-The query method allows parameters for start nodes and relationships.
-
-```ruby
-Neo4j.query(node){|n| n }
-# same as START n0=node(n.neo_id) RETURN n0
-```
 
 #### Multiple nodes by id
 
