@@ -17,6 +17,16 @@ Neo4j::Cypher.query do
 
 will generate the following string ```"START v1=node(3) MATCH v2 = (v1)-[:`r`]->(x) RETURN v2"```
 
+As shown above the DSL can automatically generate new variables. In order to know which values are returned there is a `return_names` available.
+
+Example: 
+```ruby
+Neo4j::Cypher.query do
+    node(3) > :r > :x
+  end.return_names
+```
+It will return the following array: `[:v2]`
+
 Notice that both neography and neo4j-core includes methods which also executes method.
 
 ### Using Neo4j::Cypher with Neography
