@@ -5,6 +5,8 @@ The cypher language is described here: [[Neo4j Cypher Documentation|http://docs.
 
 **The neo4j-cypher gem can be used both from neo4j.rb (see [[Neo4j::Core-Cypher]]) and from the Neo4j rest API, see [[neography|https://github.com/maxdemarzi/neography]]**
 
+See the RSpecs for a more examples [[here|http://github.com/andreasronge/neo4j-cypher/tree/master/spec]]
+
 ### Generating a Cypher String from a DSL
 
 The following DSL:
@@ -111,7 +113,7 @@ Match any relationships.
  node(3) > rel > :person 
 ```
 
-Same as `START v1=node(3) MATCH v2 = (v1)-[?]->(person) RETURN v2`
+This is same as `START v1=node(3) MATCH v2 = (v1)-[?]->(person) RETURN v2`
 
 Example of specifying start relationships:
 
@@ -120,8 +122,7 @@ rel(3,4,5)
 ```
 
 Which will generate the following string `START v1=relationship(3,4,5) RETURN v1`
-
-Unlike node in the DSL a symbol represent a relationship type instead of a variable name. For example
+Unlike node in the DSL a symbol represent a relationship type instead of a variable name. For example:
 
 ```ruby
 node(3) > rel(:friends) > node(:person)
@@ -134,7 +135,7 @@ This can also be written like this:
 node(3) > :r > :person
 ```
 
-If a relationship is a String it will be used in the match clause as is.
+If a relationship is specified as a string it will be used in the match clause as is.
 
 ```ruby
 node(3) > ':friend|knows' > 'bla'
@@ -158,26 +159,19 @@ Since you can inject your own nodes and relationship as argument to the Cypher D
 Example of `lookup`
 
 ```ruby
-Neo4j.query { lookup(Person, "desc", "A")
-# same as "START n0=node:person_fulltext(desc="A") RETURN n0"
+lookup('myindex', "desc", "A"
+# same as "START n0=node:myindex(desc="A") RETURN n0"
 ```
 
 Example of `query`
 
 ```ruby
-Neo4j.query { query(Person, "name:A", :fulltext) }
-# same as "START n0=node:person_fulltext(name:A) RETURN n0])"
+query('myindex', "name:A", :fulltext)
+# same as "START n0=node:myindex(name:A) RETURN n0])"
 ```
 
-Example of using query argument:
-
-```ruby
-# Notice that the neo4j-core and neo4j find method behaves differently.
-# For Neo4j::Rails::Model.find the first method is not needed since it returns one node
-Neo4j.query(Person.find("name: A").first) { |n| n}
-```
-
-The `lookup` and `query` methods knows where the lucene index is stored.
+See `query_rel` and `lookup_rel` for lucene queries on relationships.
+Notice that if you use Neo4j::Core (or Neo4j::Rails) you can use the class instead of the string describing the name of the index (see [[Neo4j::Core_Cypher]] 
 
 ### Match
 
