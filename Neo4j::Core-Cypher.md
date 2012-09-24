@@ -1,7 +1,13 @@
+See [[Neo4j::Cypher]] for the syntax.
+
 “Cypher” is a declarative graph query language that allows for expressive and efficient querying of the graph store without having to write traversals through the graph structure in code. Neo4j.rb provides two ways of using cypher: express queries as Strings or use the Neo4j.rb Cypher DSL.
 
 ## Cypher 
 The cypher language is described here: [[Neo4j Cypher Documentation|http://docs.neo4j.org/chunked/snapshot/cypher-query-lang.html]]
+
+## Neo4j.query
+
+Cypher queries can be executed directly from the Neo4j.query and Neo4j._query methods.
 
 ```ruby
 q = Neo4j._query("START n=node(42) RETURN n")
