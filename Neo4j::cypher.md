@@ -1,0 +1,1 @@
+The neo4j-cypher gem can be used both from neo4j.rb and from the rest client such as [[neography|https://github.com/maxdemarzi/neography]]
