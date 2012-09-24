@@ -105,31 +105,39 @@ An even short way of doing this is using ruby symbols.
 
 ### Relationships
 
-You can start from a relationship just like you do with nodes.
+Match any relationships.
 
 ```ruby
-rel(3)
+ node(3) > rel > :person 
 ```
 
-Which will generate the following string `START v0=relationship(3) RETURN v0`
-Unlike node in the DSL a symbol represent a relationship type. For example
+Same as `START v1=node(3) MATCH v2 = (v1)-[?]->(person) RETURN v2`
+
+Example of specifying start relationships:
+
+```ruby
+rel(3,4,5)
+```
+
+Which will generate the following string `START v1=relationship(3,4,5) RETURN v1`
+
+Unlike node in the DSL a symbol represent a relationship type instead of a variable name. For example
 
 ```ruby
 node(3) > rel(:friends) > node(:person)
 ```
 
-Which is same as `START v1=node(3) MATCH v2 = (v1)-[:/`friends/`]->(person) RETURN v2`
+Which is same as `START v1=node(3) MATCH v2 = (v1)-[:\\`friends\\`]->(person) RETURN v2`
 This can also be written like this:
 
 ```ruby
 node(3) > :r > :person
 ```
 
-
 If a relationship is a String it will be used in the match clause as is.
 
 ```ruby
-Neo4j.query{node(3) > ':friend|knows' > 'bla'; :x}
+node(3) > ':friend|knows' > 'bla'
 # same as "START n0=node(3) MATCH (n0)-[:friend|knows]->(bla) RETURN x"
 ```
 
@@ -138,10 +146,10 @@ Let say you want to return all the relationships instead from the query above.
 This can be done like this:
 
 ```ruby
-Neo4j.query{node(3) > (r=rel(':friend|knows')) > 'bla'; r}
-# same as "START n0=node(3) MATCH (n0)-[r:friend|knows]->(bla) RETURN r"
+node(3) > rel(':friend|knows').as(:foo) > :person
 ```
 
+Which is the same as `START v1=node(3) MATCH v2 = (v1)-[foo:friend|knows]->(person) RETURN v2`
 
 ### Index Lookup
 
