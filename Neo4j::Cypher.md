@@ -108,16 +108,23 @@ An even short way of doing this is using ruby symbols.
 You can start from a relationship just like you do with nodes.
 
 ```ruby
-Neo4j.query{ rel(3) }
-# same as "START r0=relationship(3) RETURN r0"
+rel(3)
 ```
 
-Just like nodes you can use symbols to represent a relationship variable.
+Which will generate the following string `START v0=relationship(3) RETURN v0`
+Unlike node in the DSL a symbol represent a relationship type. For example
 
 ```ruby
-Neo4j.query{node(3) > :r > 'bla'; :x}
-# same as "START n0=node(3) MATCH (n0)-[:r]->(bla) RETURN x"
+node(3) > rel(:friends) > node(:person)
 ```
+
+Which is same as `START v1=node(3) MATCH v2 = (v1)-[:/`friends/`]->(person) RETURN v2`
+This can also be written like this:
+
+```ruby
+node(3) > :r > :person
+```
+
 
 If a relationship is a String it will be used in the match clause as is.
 
