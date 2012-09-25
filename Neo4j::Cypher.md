@@ -1,6 +1,5 @@
 “Cypher” is a declarative graph query language that allows for expressive and efficient querying of the graph store without having to write traversals through the graph structure in code. 
 
-## Introduction
 
 The neo4j-cypher gem makes it possible to generate Cypher query strings from Ruby DSLs.
 The cypher language is described here: [[Neo4j Cypher Documentation|http://docs.neo4j.org/chunked/snapshot/cypher-query-lang.html]]
