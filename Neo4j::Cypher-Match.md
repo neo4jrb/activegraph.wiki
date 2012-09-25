@@ -79,6 +79,153 @@ node(3) < rel(':friends') < node
 Will generate: `START v1=node(3) MATCH v3 = (v1)<-[:friends]-(v2) RETURN v3`
 
 
+### #outgoing, #incoming and #both
+
+The `outgoing`, `incoming` and `both` method works a bit similar to the `<<`, `>>`, `<=>` operators.
+Instead of returning the path it will return the last node.
+
+Example:
+
+```ruby
+node(3).both # same as node(3).both(rel)
+```
+
+This will generate the following string `START v1=node(3) MATCH (v1)-[?]-(v2) RETURN v2`
+
+The outgoing, incoming and both methods also excepts `rel` object(s), string(s) or symbol(s).
+
+### outgoing one relationship
+
+Example, only navigate an outgoing relationship of a specific type:
+
+```ruby
+node(2).outgoing(:friends)
+``` 
+
+Same as `START v1=node(2) MATCH (v1)-[:`friends`]->(v2) RETURN v2`
+Notice, unlike the `>>` operator the return value is the `v2` node.
+
+The same match can also be expressed using the `rel` method, example:
+
+```ruby
+node(3).outgoing(rel(:friends))
+```
+
+### outgoing several relationships
+
+Here are different ways of writing a DSL for navigating several outgoing relationship types.
+
+```ruby
+node(3).outgoing(rel(:friends, :work, :family))
+```
+
+Generates 'START v1=node(3) MATCH (v1)-[:`friends`|`work`|`family`]->(v2) RETURN v2'
+
+Or
+
+```ruby
+node(3).outgoing(rel(:friends), rel(:work), rel(:friends))
+```
+
+Or
+
+```ruby
+node(3).outgoing(:friends, :work, :family)
+```
+
+### Variable Depth
+
+The depth of the match be specified in the `rel` method.
+
+Example, returns the relationships, if there is a path between 1 and 3 relationships away.
+
+```ruby
+node(3).outgoing('r:KNOWS*1..3')
+:r
+```
+
+This generates: `START v1=node(3) MATCH (v1)-[r:KNOWS*1..3]->(v2) RETURN r`
+
+Similar to: 
+
+```ruby
+node(3) > rel(':KNOWS*1..3').ret > :someone
+```
+
+Which generates: `START v2=node(3) MATCH (v2)-[v1:KNOWS*1..3]->(someone) RETURN v1`
+
+### Combinding #outgoing, #incoming and #both
+
+You can combine the `outgoing`, `incoming` and `both` methods to navigate several relationships in one go.
+
+```ruby
+node(3).outgoing(:friends).incoming(:friends).outgoing(:place)
+```
+
+This generates the following: `START v1=node(3) MATCH (v1)-[:`friends`]->(v2),(v2)<-[:`friends`]-(v3),(v3)-[:`place`]->(v4) RETURN v4`
+
+
+## The Match Block
+
+All start nodes and node variables has a `match`, which allows you use a another ruby block for the match expression.
+
+Example:
+
+```ruby
+node(3,4).match{|n| n <=> node(5) }
+```
+
+Same as `START v1=node(3,4),v2=node(5) MATCH (v1)--(v2) RETURN v1`
+
+A more complex example (but silly):
+
+```ruby
+node(3,4).match{|n| n >> :friends} >> :work
+```
+
+Same as 'START v1=node(3,4) MATCH (v1)-->(friends),v2 = (v1)-->(work) RETURN v2`
+
+## Binding Matching Nodes to Variables
+
+It is often useful to assign a variable to a path (as seen above), relationships or nodes.
+By doing that you can use the variable as a condition in the WHERE clause or in the RETURN clause.
+
+You can do that in two ways.
+
+### Using Ruby Varaibles
+
+Since we have access to the full ruby language we can also use ruby variables.
+
+Example: return all outgoing nodes with property </tt>name</t> equal <tt>'andreas'</tt>
+
+```ruby
+x = node
+node(3) >> x
+x[:name] == 'andreas'
+x
+```
+
+In the example above a new cypher variable name  will automatically be created and used as a normal Ruby variable (`x`)
+
+### Using Cypher Identifiers
+
+This example will instead create a cypher node variable `x`
+
+```ruby
+node(3) >> node(:x)
+node(:x)[:name] == 'andreas'
+:x 
+```
+Same as `START v1=node(3) MATCH (v1)-->(x) WHERE x.name = "andreas" RETURN x`
+
+Another example:
+
+```ruby
+node(3).outgoing(:friends).as(:a).incoming(:friends).as(:b).outgoing(:place).as(:c)
+```
+
+Same as `START v1=node(3) MATCH (v1)-[:`friends`]->(a),(a)<-[:`friends`]-(b),(b)-[:`place`]->(c) RETURN c'
+
 ## Paths
 
 A cypher path which can be created for example with the `<<` operator has a number of useful methods.
@@ -98,54 +245,6 @@ ret(:a, :b, :c, (node(3).as(:a) > ':KNOWS*0..1' > :b).length, (node(:b) > ':BLOC
 ```
 
 Is same as `START a=node(3) MATCH v1 = (a)-[:KNOWS*0..1]->(b),v2 = (b)-[:BLOCKS*0..1]->(c) RETURN a,b,c,length(v1),length(v2)`
-
-### Paths, #TODO
-
-More examples
-
-### #outgoing, #incoming and #both
-
-The `outgoing`, `incoming` and `both` method works a bit similar to the `<<`, `>>`, `<=>` operators.
-Instead of returning the path it will return the last node.
-
-Example:
-
-```ruby
-node(3).both # same as node(3).both(rel)
-```
-
-This will generate the following string `START v1=node(3) MATCH (v1)-[?]-(v2) RETURN v2`
-
-## Binding Matching Nodes to Variables
-
-It is often useful to assign a variable to a path (as seen above), relationships or nodes.
-By doing that you can use the variable as a condition in the WHERE clause or in the RETURN clause.
-
-You can do that in two ways.
-
-### Using Ruby Varaibles
-
-
-Example: return all outgoing nodes with property </tt>name</t> equal <tt>'andreas'</tt>
-
-```ruby
-x = node
-node(3) >> x
-x[:name] == 'andreas'
-x
-```
-
-In the example above a new cypher variable name  will automatically be created and used as a normal Ruby variable (`x`)
-
-### Using Cypher Variables
-
-This example will instead create a cypher node variable `x`
-```ruby
-node(3) >> node(:x)
-node(:x)[:name] == 'andreas'
-:x 
-```
-
 
 
 
