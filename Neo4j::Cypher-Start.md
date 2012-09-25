@@ -1,0 +1,133 @@
+## Start Nodes
+
+Every query describes a pattern, and in that pattern one can have multiple start points. A start point is a relationship or a node that form the starting points for a pattern match. You can either introduce start points by id, or by index lookups. Note that trying to use an index that doesn’t exist will throw an exception.
+See [[Neo4j Documetation|http://docs.neo4j.org/chunked/stable/query-start.html]].
+
+### Node By Id
+
+Binding a node as a start point can be done with the node method.
+
+Example:
+
+```ruby
+node(3)
+```
+
+Will generate `START v0=node(3) RETURN v0`. Remember that the last value evaluated will be the return value (when possible).
+
+### Variable Names
+
+As shown in the example above the DSL will automatically create a new variable, `v0`.
+There is a `#as` method which allows you to specify the variable name.
+The `#as` method is available on nodes, relationships, functions (like count) and paths.
+
+Example:
+
+```ruby
+node(3).as(:x)
+```
+
+Will generate `START x = node(3) RETURN x`
+
+### Variables
+
+Nodes and Relationships can also be used in [[WHERE|Neo4j::Cypher-Where]] and [[MATCH|Neo4j::Cypher-Match]] clauses.
+To express that you want any node use the node or rel without any argument.
+Example:
+
+```ruby
+  node(3) <=> node
+```
+
+which is same as: `START v1=node(1) MATCH v3 = (v1)--(v2) RETURN v3`
+The spaceship operator `<=>` means match any outgoing or incoming relationship.
+
+The `#as` method can be used if you need to specify the name of the variable.
+Example:
+
+```ruby
+  node(3) <=> node.as(:friends)
+```
+
+Which will instead generate the following string `START v1=node(1) MATCH v2 = (v1)--(friend) RETURN v2`
+
+A shorter way of doing this is using ruby symbols:
+
+```ruby
+  node(3) <=> node(:friends)
+```
+
+An even short way of doing this is using ruby symbols.
+
+```ruby
+  node(3) <=> :friends
+```
+
+### Relationships
+
+Match any relationships.
+
+```ruby
+ node(3) > rel > :person 
+```
+
+This is same as `START v1=node(3) MATCH v2 = (v1)-[?]->(person) RETURN v2`
+
+Example of specifying start relationships:
+
+```ruby
+rel(3,4,5)
+```
+
+Which will generate the following string `START v1=relationship(3,4,5) RETURN v1`
+Unlike node in the DSL a symbol represent a relationship type instead of a variable name. For example:
+
+```ruby
+node(3) > rel(:friends) > node(:person)
+```
+
+Which is same as `START v1=node(3) MATCH v2 = (v1)-[:\\`friends\\`]->(person) RETURN v2`
+This can also be written like this:
+
+```ruby
+node(3) > :r > :person
+```
+
+If a relationship is specified as a string it will be used in the match clause as is.
+
+```ruby
+node(3) > ':friend|knows' > 'bla'
+# same as "START n0=node(3) MATCH (n0)-[:friend|knows]->(bla) RETURN x"
+```
+
+You can also use relationship as variables. 
+Let say you want to return all the relationships instead from the query above.
+This can be done like this:
+
+```ruby
+node(3) > rel(':friend|knows').as(:foo) > :person
+```
+
+Which is the same as `START v1=node(3) MATCH v2 = (v1)-[foo:friend|knows]->(person) RETURN v2`
+
+### Index Lookup
+
+Since you can inject your own nodes and relationship as argument to the Cypher DSL there is less needed to use the `lookup` and `query` methods.
+
+Example of `lookup`
+
+```ruby
+lookup('myindex', "desc", "A"
+# same as "START n0=node:myindex(desc="A") RETURN n0"
+```
+
+Example of `query`
+
+```ruby
+query('myindex', "name:A", :fulltext)
+# same as "START n0=node:myindex(name:A) RETURN n0])"
+```
+
+See `query_rel` and `lookup_rel` for lucene queries on relationships.
+Notice that if you use Neo4j::Core (or Neo4j::Rails) you can use the class instead of the string describing the name of the index (see [[Neo4j::Core_Cypher]] 
+
