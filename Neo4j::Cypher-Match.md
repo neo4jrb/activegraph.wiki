@@ -3,11 +3,12 @@ See [[the Neo4j Documenation on Match|http://docs.neo4j.org/chunked/stable/query
 
 ## Match Operators and Methods
 
-The neo4j-cypher DSL uses methods to specify a match pattern by using the `<`, `>`, `>>`, `<<`, `<=>` and `outgoing` and `incoming` methods.
+The neo4j-cypher DSL uses the folloing matching methods/operators: `<`, `>`, `>>`, `<<`, `<=>` and `both`, `outgoing` and `incoming` methods.
 The  `<<`, `<=>` and `>>` is used when you don't care what type of relationship the has.
 The other operators and method allows you to specify which relationship(s) to navigate.
 
 Before reading this page please read about how to specify relationship patterns, nodes and variables here: [[Neo4j::Cypher-Start]]
+See [[Neo4j::Cypher-Return]] how to specify which value or values should be returned from a match.
 
 ### Related nodes, <=>
 
@@ -21,7 +22,7 @@ node(3) <=> :x
 
 Generates the following strings: `START v1=node(3) MATCH v2 = (v1)--(x) RETURN v2`
 
-### Unknown Type, Outgoing Node, <<
+### Unknown Type, Outgoing Node, >>
 
 You can specify the direction of a relationship to match. Example: match all outgoing relationship of any type
 

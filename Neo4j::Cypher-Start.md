@@ -129,5 +129,5 @@ query('myindex', "name:A")
 ```
 
 See `query_rel` and `lookup_rel` for lucene queries on relationships.
-Notice that if you use [[Neo4j::Core|Neo4j::Core-Cypher]] (or Neo4j::Rails) you can use the class instead of the string describing the name of the index (see [[Neo4j::Core_Cypher]] 
+Notice that if you use Neo4j::Core (or Neo4j::Rails) you can use the class instead of the string describing the name of the index, see [[Neo4j::Core-Cypher]]
 
