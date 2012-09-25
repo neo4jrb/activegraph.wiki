@@ -108,10 +108,28 @@ node(3) > rel(:friends) > node(:person)
 Which is same as `START v1=node(3) MATCH v2 = (v1)-[:'friends']->(person) RETURN v2`
 Notice that the relationship type is escaped so that you can have white spaces etc  as relationship types.
 
+Multiple relationship types is simply specified by more arguments for the rel method.
+Example:
+
+```ruby
+node(1) > rel(:friends, :work, :family) > node(:person)
+```
+
+Which will generate the following: 'START v1=node(1) MATCH v2 = (v1)-[:`friends`|`work`|`family`]->(person) RETURN v2'
+
+This can also be combined with the `#as` method.
+
+```ruby
+node(1) > rel(:friends, :work, :family).as(:foo) > node(:person)
+ret :foo
+```
+
+Which will generate `START v1=node(1) MATCH (v1)-[foo:`friends`|`work`|`family`]->(person) RETURN foo`
+
 ### Matching a Relationship with a Symbol
 
 If a symbol is specified when an relationship is expected it will automatically be coverted to a relationship.
-The example above can also be written like this:
+This means that instead of writing `node(3) > rel(:r) > :person` you can write:
 
 ```ruby
 node(3) > :r > :person

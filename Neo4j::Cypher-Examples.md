@@ -47,11 +47,11 @@
 
     n.with_match(rel_types.as(:out_types), end_nodes.as(:outgoing)) { |n, _, _| n < r < m } > r > m
 
-    ret([n,
-         :outgoing,
-         :out_types,
-         end_nodes.as(:incoming),
-         rel_types.as(:in_types)])
+    ret(n,
+        :outgoing,
+        :out_types,
+        end_nodes.as(:incoming),
+        rel_types.as(:in_types))
 ```
 
 

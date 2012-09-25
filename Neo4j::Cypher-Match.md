@@ -79,16 +79,29 @@ node(3) < rel(':friends') < node
 Will generate: `START v1=node(3) MATCH v3 = (v1)<-[:friends]-(v2) RETURN v3`
 
 
-#### Paths
+## Paths
 
-A path specified with for example `<<` has a number of useful methods. 
-For example, we can return the length of the path like this:
+A cypher path which can be created for example with the `<<` operator has a number of useful methods.
+ 
+### Paths, #length
+
+The length of a path can be returned, example:
 
 ```ruby
-Neo4j.query { p = node(3) >> :b; p.length }
+(node(3) >> :b).length
 ```
+This is same as `START v1=node(3) MATCH v2 = (v1)-->(b) RETURN length(v2)`
 
-Available methods for paths, see [[MatchRelRight|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher/MatchRelRight]]
+A more complex example
+```ruby
+ret(:a, :b, :c, (node(3).as(:a) > ':KNOWS*0..1' > :b).length, (node(:b) > ':BLOCKS*0..1' > :c).length)
+```ruby
+
+Is same as `START a=node(3) MATCH v1 = (a)-[:KNOWS*0..1]->(b),v2 = (b)-[:BLOCKS*0..1]->(c) RETURN a,b,c,length(v1),length(v2)`
+
+### Paths, #TODO
+
+More examples
 
 ### #outgoing, #incoming and #both
 
