@@ -1,20 +1,15 @@
-## Match
-
 Pattern matching is one of the pillars of Cypher. The pattern is used to describe the shape of the data that we are looking for. Cypher will then try to find patterns in the graph — these are called matching sub graphs.
 See [[the Neo4j Documenation on Match|http://docs.neo4j.org/chunked/stable/query-start.html]]
 
+## Match Operators and Methods
+
 The neo4j-cypher DSL uses methods to specify a match pattern by using the `<`, `>`, `>>`, `<<`, `<=>` and `outgoing` and `incoming` methods.
+The  `<<`, `<=>` and `>>` is used when you don't care what type of relationship the has.
+The other operators and method allows you to specify which relationship(s) to navigate.
 
-The `<`, `>` and `-` operators is used when you want to specify relationship type(s) between two nodes.
+Before reading this page please read about how to specify relationship patterns, nodes and variables here: [[Neo4j::Cypher::Start]]
 
-Example: `node > ':knows|friend' > other_node`
-
-The  `<<`, `<=>` and `outgoing` and `incoming` or used when you don't care what type of relationship the has.
-
-Example: `node >> other_node`
-
-
-### Related nodes
+### Related nodes, <=>
 
 The method `<=>` will generate a pattern match without regard to type or direction.
 
@@ -26,33 +21,62 @@ node(3) <=> :x
 
 Generates the following strings: `START v1=node(3) MATCH v2 = (v1)--(x) RETURN v2`
 
-:x#### Outgoing or Incoming of a Type
+### Unknown Type, Outgoing Node, <<
+
+You can specify the direction of a relationship to match. Example: match all outgoing relationship of any type
+
+```ruby
+node(3, 4) >> :x
+```
+
+See below for the `outgoing` method, which works in a similar way (it returns the node instead of the path).
+
+### Unknown Type, Incoming Node, <<
+
+This will generate: `START v1=node(3,4) MATCH v2 = (v1)-->(x) RETURN v2`
+
+Example: match all incoming relationship of any type and return those incoming nodes:
+
+```ruby
+node(3, 4) << node.ret
+```
+
+This will generate: `START v1=node(3,4) MATCH (v1)<--(v2) RETURN v2`
+See below for the `incoming` method, which works in a similar way (it returns the node instead of the path).
+
+### Outgoing or Incoming of a Type, -
 
 If you don't want to specify the direction of the relationship but only the type of relationship
 you can use the `-` operator:
 
 ```ruby
-Neo4j.query{node(3) - ':knows|friends' - :foo; :foo}
+node(3) - ':knows|friends' - :foo
+:foo
 # Same as "START n0=node(3) MATCH (n0)-[:knows|friends]-(foo) RETURN foo"
 ```
 
-#### Outgoing/Incoming Relationships
+### Outgoing of a Type, >
 
-You can specify the direction of relationship to match.
+Example, find all incoming relationship of type `friends` to a node and return the end node.
 
-Example: match all outgoing relationship of any type
 
 ```ruby
-Neo4j.query{node(3, 4) >> :x;  :x}
-# Same as "START n0=node(3,4) MATCH (n0)-->(x) RETURN x"
+node(3) > :friends > node(:x).ret
 ```
 
-By using the outgoing and incoming method you can use the declared has_n/has_one relationship types.
-Example, return friends of friends
+Will generate: `START v1=node(3) MATCH (v1)-[:`friends`]->(x) RETURN x`
+
+
+### Incoming of a Type, <
+
+Example, find all incoming relationship of type `friends` to a node and return the path.
+
 ```ruby
-Neo4j.query(Person.find(...)){|person| person.outgoing(Person.friends).outgoing(Person.friends)}
-# Same as "START n0=node(some_id) MATCH (n0)-[:`knows`]->(v0),(v0)-[:`knows`]->(v1) RETURN v1"
+node(3) < rel(':friends') < node
 ```
+
+Will generate: `START v1=node(3) MATCH v3 = (v1)<-[:friends]-(v2) RETURN v3`
+
 
 #### Paths
 

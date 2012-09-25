@@ -86,7 +86,7 @@ Unlike node in the DSL a symbol represent a relationship type instead of a varia
 node(3) > rel(:friends) > node(:person)
 ```
 
-Which is same as `START v1=node(3) MATCH v2 = (v1)-[:\\`friends\\`]->(person) RETURN v2`
+Which is same as `START v1=node(3) MATCH v2 = (v1)-[:'friends']->(person) RETURN v2`
 This can also be written like this:
 
 ```ruby
