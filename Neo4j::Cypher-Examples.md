@@ -1,52 +1,79 @@
 ## Examples
 
-### Example 5.2. Basic Friend finding based on social neighborhood
-See [[http://docs.neo4j.org/chunked/snapshot/cypher-cookbook-friend-finding.html]]
-Let say we want to express the following Cypher Query:
-
-```
-START joe=node(some node id)
-MATCH joe-[:knows]->friend-[:knows]->friend_of_friend, joe-[r?:knows]->friend_of_friend
-WHERE r IS NULL
-RETURN friend_of_friend.name, COUNT(*)
-ORDER BY COUNT(*) DESC, friend_of_friend.name
-```
-
-This can be done like this:
+"START v1=node(3) MATCH v2 = (v1)-[:`r`]->(x) RETURN v2"
 
 ```ruby
-Neo4j.query(joe_node) do |joe|
-  friends_of_friends = node(:friends_of_friends)
-  joe > ':knows' > node(:friend) > ':knows' > friends_of_friends
-  r = rel('r?:knows')
-  joe > r > friends_of_friends
-  r.exist?
-  ret(friends_of_friends[:name], count).desc(count).asc(friends_of_friends[:name])
-end
+  node(3) > :r > :x
 ```
 
-Or like this using the `outgoing` instead of the `>` operator
+
+"START v2=node(1) MATCH (v2)-[v1:`knows`]->(other) WHERE v1.since > 1994 and other.name = "foo" RETURN other"
 
 ```ruby
-Neo4j.query(joe_node) do |joe|
- friends_of_friends = joe.outgoing(:knows).outgoing(:knows)
- r = rel('r?:knows').as(:r)
- joe > r > friends_of_friends
- r.exist?
- ret(friends_of_friends[:name], count).desc(count).asc(friends_of_friends[:name])
-end
+  node(1) > (rel(:knows)[:since] > 1994) > (node(:other)[:name] == 'foo'); :other
 ```
 
-### Example 5.4. Find people based on similar favorites
+
+"START v2=node(1) MATCH (v2)-[v1:`friends`]->(v3) WHERE (v1.since = 1994) RETURN v3"
+
+```
+  node(1).outgoing(rel(:friends).where{|r| r[:since] == 1994})
+```
+
+"START v1=node(2,3,4,1) RETURN count(v1.property?"
 
 ```ruby
-Neo4j.query(me_node) do |me|
-  me.where_not { |m| m - ':friend' - :person } > ':favorite' > :stuff < ':favorite' < :person
-  ret(node(:person)[:name], count(:stuff).desc(count(:stuff)))
-end
+    node(2, 3, 4, 1)[:property?].count
 ```
 
-Is generates the following cypher string:
+"START v1=node(42) MATCH (v1)-[:`favorite`]->(stuff)<-[:`favorite`]-(person) WHERE not((v1)-[:`friend`]-(person)) RETURN person.name,count(stuff) ORDER BY count(stuff) DESC"
+
+```ruby
+    node(42).where_not { |m| m - :friend - :person } > :favorite > :stuff < :favorite < :person
+    ret(node(:person)[:name], count(:stuff).desc)
 ```
-START n0=node(42) MATCH (n0)-[:favorite]->(stuff)<-[:favorite]-(person) WHERE not((n0)-[:friend]-(person)) RETURN person.name,count(stuff) ORDER BY count(stuff) DESC
+
+
+== Complex Example
+
+"START n=node(42) MATCH (n)-[r]->(m) WITH n,collect(type(r)) as out_types,collect(m) as outgoing MATCH (n)<-[r]-(m) RETURN n,outgoing,out_types,collect(m) as incoming,collect(type(r)) as in_types"
+
+```ruby
+    n = node(42).as(:n)
+    r = rel('r')
+    m = node(:m)
+    rel_types = r.rel_type.collect
+    end_nodes = m.collect
+
+    n.with_match(rel_types.as(:out_types), end_nodes.as(:outgoing)) { |n, _, _| n < r < m } > r > m
+
+    ret([n,
+         :outgoing,
+         :out_types,
+         end_nodes.as(:incoming),
+         rel_types.as(:in_types)])
 ```
+
+
+=== Co-Tagged Places - Places Related through Tags
+
+Find places that are tagged with the same tags: Determine the tags for place x. What else is tagged the same as x that is not x."
+
+"START place=node:node_auto_index(name = "CoffeeShop1") MATCH place-[:tagged]->tag<-[:tagged]-otherPlace RETURN otherPlace.name, collect(tag.name) ORDER By otherPlace.name desc"
+
+Can be written like this:
+
+```ruby
+    other_place = node(:otherPlace)
+    place = lookup('node_auto_index', 'name', 'CoffeeShop1').as(:place)
+    place > rel(':tagged') > node(:tag) < rel(':tagged') < other_place
+    ret other_place[:name].desc, node(:tag)[:name].collect
+  end
+```
+
+Or in one line:
+
+```ruby
+  lookup('node_auto_index', 'name', 'CoffeeShop1') > rel(':tagged') > node(:tag).ret { |t| t[:name].collect } < rel(':tagged') < node(:otherPlace).ret { |n| n[:name].desc }
+```
+
