@@ -1,6 +1,7 @@
 h1. Neo4j::Cypher
 
 * [[Introduction|Neo4j::Cypher]]
+* [[API|Neo4j::Cypher-API]]
 * [[Start|Neo4j::Cypher-Start]]
 * [[Match|Neo4j::Cypher-Match]]
 * [[Where|Neo4j::Cypher-Where]]
