@@ -5,7 +5,7 @@ The cypher language is described here: [[Neo4j Cypher Documentation|http://docs.
 
 **The neo4j-cypher gem can be used both from neo4j.rb (see [[Neo4j::Core-Cypher]]) and from the Neo4j rest API, see [[neography|https://github.com/maxdemarzi/neography]]**
 
-See the RSpecs for a more examples [[here|http://github.com/andreasronge/neo4j-cypher/tree/master/spec]]
+See the RSpecs for more examples [[here|http://github.com/andreasronge/neo4j-cypher/tree/master/spec]]
 
 ### Generating a Cypher String from a DSL
 
