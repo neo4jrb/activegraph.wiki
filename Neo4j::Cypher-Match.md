@@ -7,7 +7,7 @@ The neo4j-cypher DSL uses methods to specify a match pattern by using the `<`, `
 The  `<<`, `<=>` and `>>` is used when you don't care what type of relationship the has.
 The other operators and method allows you to specify which relationship(s) to navigate.
 
-Before reading this page please read about how to specify relationship patterns, nodes and variables here: [[Neo4j::Cypher::Start]]
+Before reading this page please read about how to specify relationship patterns, nodes and variables here: [[Neo4j::Cypher-Start]]
 
 ### Related nodes, <=>
 
