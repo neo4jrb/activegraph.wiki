@@ -4,7 +4,7 @@ h1. Neo4j::Cypher
 * [[Start|Neo4j::Cypher-Start]]
 * [[Match|Neo4j::Cypher-Match]]
 * [[Where|Neo4j::Cypher-Where]]
-* [[Sorting|Neo4j::Cypher-Return]]
+* [[Return|Neo4j::Cypher-Return]]
 * [[Sorting|Neo4j::Cypher-Sorting]]
 * [[Examples|Neo4j::Cypher-Examples]]
 
