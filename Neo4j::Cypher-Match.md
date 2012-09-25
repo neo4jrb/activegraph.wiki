@@ -95,7 +95,7 @@ This is same as `START v1=node(3) MATCH v2 = (v1)-->(b) RETURN length(v2)`
 A more complex example
 ```ruby
 ret(:a, :b, :c, (node(3).as(:a) > ':KNOWS*0..1' > :b).length, (node(:b) > ':BLOCKS*0..1' > :c).length)
-```ruby
+```
 
 Is same as `START a=node(3) MATCH v1 = (a)-[:KNOWS*0..1]->(b),v2 = (b)-[:BLOCKS*0..1]->(c) RETURN a,b,c,length(v1),length(v2)`
 
