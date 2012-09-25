@@ -1,8 +1,9 @@
-### Match
+## Match
 
 Pattern matching is one of the pillars of Cypher. The pattern is used to describe the shape of the data that we are looking for. Cypher will then try to find patterns in the graph — these are called matching sub graphs.
+See [[the Neo4j Documenation on Match|http://docs.neo4j.org/chunked/stable/query-start.html]]
 
-In Neo4j.rb there are several methods to specify a match pattern by using the `<`, `>`, `>>`, `<<`, `<=>` and `outgoing` and `incoming` methods.
+The neo4j-cypher DSL uses methods to specify a match pattern by using the `<`, `>`, `>>`, `<<`, `<=>` and `outgoing` and `incoming` methods.
 
 The `<`, `>` and `-` operators is used when you want to specify relationship type(s) between two nodes.
 
@@ -13,18 +14,19 @@ The  `<<`, `<=>` and `outgoing` and `incoming` or used when you don't care what 
 Example: `node >> other_node`
 
 
-#### Related nodes
+### Related nodes
 
 The method `<=>` will generate a pattern match without regard to type or direction.
 
 Example:
 
 ```ruby
-Neo4j.query{node(3, 4) <=> :x; node(:x)[:desc] =~ /hej/; :x}
-# Same as "START n0=node(3,4) MATCH (n0)--(x) WHERE x.desc =~ /hej/ RETURN x"
+node(3) <=> :x
 ```
 
-#### Outgoing or Incoming of a Type
+Generates the following strings: `START v1=node(3) MATCH v2 = (v1)--(x) RETURN v2`
+
+:x#### Outgoing or Incoming of a Type
 
 If you don't want to specify the direction of the relationship but only the type of relationship
 you can use the `-` operator:
@@ -63,15 +65,49 @@ Neo4j.query { p = node(3) >> :b; p.length }
 
 Available methods for paths, see [[MatchRelRight|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher/MatchRelRight]]
 
-#### Binding Matching Nodes to Variables
+### #outgoing, #incoming and #both
+
+The `outgoing`, `incoming` and `both` method works a bit similar to the `<<`, `>>`, `<=>` operators.
+Instead of returning the path it will return the last node.
+
+Example:
+
+```ruby
+node(3).both # same as node(3).both(rel)
+```
+
+This will generate the following string `START v1=node(3) MATCH (v1)-[?]-(v2) RETURN v2`
+
+## Binding Matching Nodes to Variables
 
 It is often useful to assign a variable to a path (as seen above), relationships or nodes.
 By doing that you can use the variable as a condition in the WHERE clause or in the RETURN clause.
 
+You can do that in two ways.
+
+### Using Ruby Varaibles
+
+
 Example: return all outgoing nodes with property </tt>name</t> equal <tt>'andreas'</tt>
 
 ```ruby
-Neo4j.query { node(3) >> (x = node); x[:name] == 'andreas'; x }
+x = node
+node(3) >> x
+x[:name] == 'andreas'
+x
 ```
+
+In the example above a new cypher variable name  will automatically be created and used as a normal Ruby variable (`x`)
+
+### Using Cypher Variables
+
+This example will instead create a cypher node variable `x`
+```ruby
+node(3) >> node(:x)
+node(:x)[:name] == 'andreas'
+:x 
+```
+
+
 
 

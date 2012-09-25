@@ -114,20 +114,20 @@ Which is the same as `START v1=node(3) MATCH v2 = (v1)-[foo:friend|knows]->(pers
 
 Since you can inject your own nodes and relationship as argument to the Cypher DSL there is less needed to use the `lookup` and `query` methods.
 
-Example of `lookup`
+Example of finding a single node using the lucene index 'myindex':
 
 ```ruby
-lookup('myindex', "desc", "A"
+lookup('myindex', "desc", "A")
 # same as "START n0=node:myindex(desc="A") RETURN n0"
 ```
 
-Example of `query`
+Example of using the lucene query syntax:
 
 ```ruby
-query('myindex', "name:A", :fulltext)
+query('myindex', "name:A")
 # same as "START n0=node:myindex(name:A) RETURN n0])"
 ```
 
 See `query_rel` and `lookup_rel` for lucene queries on relationships.
-Notice that if you use Neo4j::Core (or Neo4j::Rails) you can use the class instead of the string describing the name of the index (see [[Neo4j::Core_Cypher]] 
+Notice that if you use [[Neo4j::Core|Neo4j::Core-Cypher]] (or Neo4j::Rails) you can use the class instead of the string describing the name of the index (see [[Neo4j::Core_Cypher]] 
 

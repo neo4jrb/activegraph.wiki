@@ -34,7 +34,8 @@ The query method allows parameters for start nodes and relationships.
 ```ruby
 Neo4j.query(node){|n| n }
 # same as START n0=node(n.neo_id) RETURN n0
-```
+``
+
 
 ### Multiple nodes by id
 
