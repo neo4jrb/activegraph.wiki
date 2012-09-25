@@ -1,5 +1,3 @@
-## Where
-
 You specify where clauses by using the <tt>==</tt>, <tt>!=</tt>, <tt>not</tt> <tt>\<</tt> comparable methods ([[Comparable|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher/Comparable]]) on properties ([[Property|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher/Property]]) or the <tt>is_a?</tt>, <tt>property?</tt>, <tt>exist?</tt> on node or relationship variables ([Neo4j::Core::Cypher::Variable|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher/Variable])
 
 Example:

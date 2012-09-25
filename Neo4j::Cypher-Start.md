@@ -1,11 +1,19 @@
-## Start Nodes
-
-Every query describes a pattern, and in that pattern one can have multiple start points. A start point is a relationship or a node that form the starting points for a pattern match. You can either introduce start points by id, or by index lookups. Note that trying to use an index that doesn’t exist will throw an exception.
-See [[Neo4j Documetation|http://docs.neo4j.org/chunked/stable/query-start.html]].
+Every query describes a pattern, and in that pattern one can have multiple start points. 
+A start point is a relationship or a node that form the starting points for a pattern match. 
+You can either introduce start points by id, or by index lookups.
+ 
+In Neo4j::Core and Neography (with the neo4j-cypher adapter) you can also give the start nodes as ruby arguments for the DSL
+Example:
+ 
+```ruby
+Neo4j.query(Person.find_by_name('andreas')) {|me| me > ':friends' > node(:myfriends).ret})
+```
+ 
+See also the [[Neo4j Documetation|http://docs.neo4j.org/chunked/stable/query-start.html]].
 
 ### Node By Id
 
-Binding a node as a start point can be done with the node method.
+Binding a node as a start point can be done with the `node` method.
 
 Example:
 
