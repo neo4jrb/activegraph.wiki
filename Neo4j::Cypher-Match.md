@@ -168,6 +168,7 @@ This generates the following: `START v1=node(3) MATCH (v1)-[:`friends`]->(v2),(v
 ## The Match Block
 
 All start nodes and node variables has a `match`, which allows you use a another ruby block for the match expression.
+This can be used to avoid using variables and instead rely on method chaining.  
 
 Example:
 
@@ -187,14 +188,14 @@ Same as 'START v1=node(3,4) MATCH (v1)-->(friends),v2 = (v1)-->(work) RETURN v2`
 
 ## Binding Matching Nodes to Variables
 
-It is often useful to assign a variable to a path (as seen above), relationships or nodes.
+It is often useful to assign a variable to a paths, relationships or nodes.
 By doing that you can use the variable as a condition in the WHERE clause or in the RETURN clause.
 
 You can do that in two ways.
 
-### Using Ruby Varaibles
+### Using Ruby Variables
 
-Since we have access to the full ruby language we can also use ruby variables.
+Since we have access to the full ruby language we can also use ruby variables (of course).
 
 Example: return all outgoing nodes with property </tt>name</t> equal <tt>'andreas'</tt>
 
@@ -228,8 +229,24 @@ Same as `START v1=node(3) MATCH (v1)-[:`friends`]->(a),(a)<-[:`friends`]-(b),(b)
 
 ## Paths
 
-A cypher path which can be created for example with the `<<` operator has a number of useful methods.
+A cypher path is return when using the operators like `<<`.
+The path object has the following useful methods: 
+
+* `where`, example: `(node(1) << :person).where{|path| path.nodes.all? { |x| x[:age] > 30 }}.ret(:person)`
+* `where_not`
+* `ret`
+* `all?`
+* `extract`, example `(node(1) >> :b >> :c).nodes.extract{ |n| n[:age]}`
+* `any?`
+* `none?`
+* `single?`
+* `foreach`, example: `(node(2) > rel > node(1)).nodes.foreach {|n| n[:marked] = true}
+* `shortest_path`
+* `shortest_paths`
+* `length`
  
+TODO - more docs
+
 ### Paths, #length
 
 The length of a path can be returned, example:
