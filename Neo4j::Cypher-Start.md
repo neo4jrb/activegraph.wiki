@@ -41,6 +41,7 @@ Will generate `START x = node(3) RETURN x`
 
 Nodes and Relationships can also be used in [[WHERE|Neo4j::Cypher-Where]] and [[MATCH|Neo4j::Cypher-Match]] clauses.
 To express that you want any node use the node or rel without any argument.
+
 Example:
 
 ```ruby
@@ -71,9 +72,23 @@ An even short way of doing this is using ruby symbols.
   node(3) <=> :friends
 ```
 
-### Relationships
+### Start Relationship, #rel
 
-Match any relationships.
+The `rel` is normally used for matching purpose, but can also be used to specify a start relationship.
+
+Example:
+
+```ruby
+rel 1,2,3
+```
+Is the same as `START v1=relationship(1,2,3) RETURN v1`
+
+
+### Optional Relationship, #rel
+
+The method `rel` with no arguments or the `rel?` method specifies an optional relationship.
+
+Match any outgoing relationships from node 3: 
 
 ```ruby
  node(3) > rel > :person 
@@ -81,32 +96,44 @@ Match any relationships.
 
 This is same as `START v1=node(3) MATCH v2 = (v1)-[?]->(person) RETURN v2`
 
-Example of specifying start relationships:
 
-```ruby
-rel(3,4,5)
-```
+### Matching a Relationship Type, #rel
 
-Which will generate the following string `START v1=relationship(3,4,5) RETURN v1`
-Unlike node in the DSL a symbol represent a relationship type instead of a variable name. For example:
+To match a relationship type is given as argument(s) for the `rel` method.
 
 ```ruby
 node(3) > rel(:friends) > node(:person)
 ```
 
 Which is same as `START v1=node(3) MATCH v2 = (v1)-[:'friends']->(person) RETURN v2`
-This can also be written like this:
+Notice that the relationship type is escaped so that you can have white spaces etc  as relationship types.
+
+### Matching a Relationship with a Symbol
+
+If a symbol is specified when an relationship is expected it will automatically be coverted to a relationship.
+The example above can also be written like this:
 
 ```ruby
 node(3) > :r > :person
 ```
 
+### Matching a Relationship with a String
+
 If a relationship is specified as a string it will be used in the match clause as is.
 
 ```ruby
-node(3) > ':friend|knows' > 'bla'
-# same as "START n0=node(3) MATCH (n0)-[:friend|knows]->(bla) RETURN x"
+node(3) > rel(':friend|knows') > 'bla'
 ```
+
+Will generate `START n0=node(3) MATCH (n0)-[:friend|knows]->(bla) RETURN x`
+
+String will automatically be converted to a relationship pattern. This means that the example above can be written like this:
+
+```ruby
+node(3) > ':friend|knows' > 'bla'
+```
+
+### Relationship Identifiers
 
 You can also use relationship as variables. 
 Let say you want to return all the relationships instead from the query above.
@@ -117,6 +144,27 @@ node(3) > rel(':friend|knows').as(:foo) > :person
 ```
 
 Which is the same as `START v1=node(3) MATCH v2 = (v1)-[foo:friend|knows]->(person) RETURN v2`
+This allows you to identify an relationship, which for example can be used later as a return value.
+
+Example:
+
+```ruby
+node(3) > rel(':friend|knows').as(:foo) > :person
+ret :foo
+```
+
+Which is same as:
+```ruby
+node(3) > rel(':friend|knows').as(:foo).ret > :person
+```
+
+Which will generate `START v1=node(3) MATCH (v1)-[foo:friend|knows]->(person) RETURN foo`
+See [[Neo4j::Cypher-Return]]
+
+### Relationship, #rel?
+
+The optinal
+
 
 ### Index Lookup
 

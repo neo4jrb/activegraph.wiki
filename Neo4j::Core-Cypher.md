@@ -1,6 +1,9 @@
-See [[Neo4j::Cypher]] for the syntax.
-
 “Cypher” is a declarative graph query language that allows for expressive and efficient querying of the graph store without having to write traversals through the graph structure in code. Neo4j.rb provides two ways of using cypher: express queries as Strings or use the Neo4j.rb Cypher DSL.
+
+See [[Neo4j::Cypher]] for Ruby DSL the syntax.
+
+Both Neo4j::Core/Neo4j::Wrapper/Neo4j::Rails (via the embedded neo4j database) and neography (via the neo4j REST API) wraps 
+the Neo4j::Cypher gem in order to also execute an query specified as a Ruby DSL.
 
 ## Neo4j.query and Neo4j._query
 
@@ -23,9 +26,9 @@ q.columns.first => :n
 
 ## Return Values
 
-The last value in the block is the return value (if possible) !
 **Notice that the query result is a once forward Enumerable object.**
 To read the result more then once use `#to_a` to create an array of the Enumerable.
+Remember that last value in the block is the return value (if possible).
 
 ## Using existing nodes and relationship
 
@@ -34,8 +37,7 @@ The query method allows parameters for start nodes and relationships.
 ```ruby
 Neo4j.query(node){|n| n }
 # same as START n0=node(n.neo_id) RETURN n0
-``
-
+```
 
 ### Multiple nodes by id
 
@@ -43,10 +45,10 @@ Selected by an array of nodes or relationships using query argument:
 
 ```ruby
 Neo4j.query([node1, node2]){|n| n }
-# same as START n0=node(node1.neo_id, node2.neo_id) RETURN n0
 ```
 
-Alternative: `Neo4j.query{node(node_id1, node_id2) }`
+Same as `START n0=node(node1.neo_id, node2.neo_id) RETURN n0`
+
 
 ## Index Lookup
 
