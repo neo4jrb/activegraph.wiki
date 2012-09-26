@@ -5,7 +5,7 @@ Creating an Neo4j application from scratch:
 
 <pre>
 gem install rails
-rails new myapp -m http://andreasronge.github.com/neo4j/rails.rb
+rails new myapp -m http://andreasronge.github.com/neo4j/rails.rb -O
 rails generate scaffold User name:string email:string
 rails s
 </pre>
@@ -13,6 +13,8 @@ open a webbrowser: "http://localhost:3000/users":http://localhost:3000/users
 
 The database will be stored in the @db/neo4j-development@ folder.
 To start with a fresh new database, simply delete that folder.
+
+The -O flag means: skip Active Record.
 
 h3. Neo4j.rb and Rails Example
 
@@ -30,28 +32,3 @@ Example: @rails generate scaffold Post title:string --timestamps@
 
 *Notice* There are no configuration needed to create new model objects. The neo4j generate scaffold command only creates source code in the @app/model@ folder.
 
-h3. Installation and Configuration
-
-If you don't want to use the Neo4j Project template above you can do it yourself.
-
-h4. Replace ActiveRecord with Neo4j
-
-Edit the config/application.rb 
-Replace the line require 'rails/all' with:
-```ruby
-require "action_controller/railtie"
-require "action_mailer/railtie"
-require "active_resource/railtie"
-require "rails/test_unit/railtie" 
-require 'neo4j'
-```
-
-Remove all references to active record in config/application.rb and config/environment/*
-
-h4. Include Dependency to Neo4j
-
-Add the following line to your Gemfile
-<code>
-gem 'neo4j', '2.0.0 or latest version'
-</code>
-and remove all sql gems. Install the gems specified in your Gemfile @bundle install@
