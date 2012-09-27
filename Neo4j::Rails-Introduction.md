@@ -16,7 +16,7 @@ The neo4j gem uses the `neo4j-core`, `neo4j-wrapper` and the `neo4j-cypher` gems
 * [[Third Party Gems|Neo4j::Rails-Third-Party]]
 * [[Scaffolding & Generators|Neo4j::Rails-Scaffolds-&-Generators]]
 
-==== Generate a Rails Application
+### Generate a Rails Application
 
 Example of creating an Neo4j Application from scratch:
 (make sure you have installed JRuby version >= 1.6.2)
