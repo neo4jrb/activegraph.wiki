@@ -14,10 +14,11 @@ See the RSpecs for more examples [[here|http://github.com/andreasronge/neo4j-cyp
 ## Content
 
 * [[API|Neo4j::Cypher-API]] - The neo4j-cypher and neography cypher adaptor.
-* [[Start|Neo4j::Cypher-Start]] - Start nodes and variables
-* [[Match|Neo4j::Cypher-Match]] - Navigating and matching relationships
-* [[Where|Neo4j::Cypher-Where]] - Filtering matches
-* [[Return|Neo4j::Cypher-Return]] - How to specify what to return
-* [[Sorting|Neo4j::Cypher-Sorting]] - Sort order and skip result items 
+* [[Start|Neo4j::Cypher-Start]] - Starting points in the graph, obtained via index lookups or by element IDs.
+* [[Match|Neo4j::Cypher-Match]] - The graph pattern to match, bound to the starting points.
+* [[Where|Neo4j::Cypher-Where]] - Filtering criteria.
+* [[Return|Neo4j::Cypher-Return]] - What to return.
+* [[Mutating|Neo4j::Cypher-Mutating]] - TODO Create,Delete,Set, Foreach
+* [[With|Neo4j::Cypher-With]] - TODO Divides a query into multiple, distinct parts.
 * [[Examples|Neo4j::Cypher-Examples]] - Some examples
 

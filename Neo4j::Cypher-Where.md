@@ -1,51 +1,77 @@
-You specify where clauses by using the <tt>==</tt>, <tt>!=</tt>, <tt>not</tt> <tt>\<</tt> comparable methods ([[Comparable|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher/Comparable]]) on properties ([[Property|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher/Property]]) or the <tt>is_a?</tt>, <tt>property?</tt>, <tt>exist?</tt> on node or relationship variables ([Neo4j::Core::Cypher::Variable|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher/Variable])
+Filtering of a match is done by using the  <tt>==</tt>, <tt>!=</tt>, <tt>not</tt> <tt>\<</tt> operators on nodes and relationship.
 
-Example:
 
-```ruby
-Neo4j.query {  n=node(3, 4); n[:desc] == "hej"; n }
-# same as START n0=node(3,4) WHERE n0.desc = "hej" RETURN n0
-```
-
-Example for optinal properties
+Example: to find my friends who are older then 30 years old
 
 ```ruby
-Neo4j.query {  n=node(3, 4); n[:desc?] == "hej"; n }
-# same as START n0=node(3,4) WHERE n0.desc? = "hej" RETURN n0
+node(42).as(:me) > :friends > (node[:age] > 32)
 ```
+Which generates `START me=node(42) MATCH v2 = (me)-[:`friends`]->(v1) WHERE v1.age > 32 RETURN v2'
 
-Checking if an property exists:
 
-```ruby
-Neo4j.query {  n=node(3, 1); n.property?(:belt); n }
-# same as START n0=node(3,1) WHERE has(n0.belt) RETURN n0
-```
+## Boolean Operations
 
-Available methods for variables see [[Property|http://rdoc.info/github/andreasronge/neo4j-core/Neo4j/Core/Cypher/Property]]
-
-#### none? single? any?
-
-The none?, single? any? methods can be found on both path variable or property array.
-
-Example:
-
-```ruby
-Neo4j.query {  p=node(3)>'*1..3'>:b; p.nodes.none? { |x| x[:age] == 25 }}
-# same as START n0=node(3) MATCH m2 = (n0)-[*1..3]->(b) WHERE none(x in nodes(m2) WHERE x.age = 25) RETURN m2
-```
-
-#### Boolean AND, OR operators
-
-The ruby <tt>&</tt>, <tt>|</tt> and <tt>!</tt> (only for Ruby 1.9) and <tt>not</tt> can be used to make compound where statements.
+You can use the bit operators <tt>&</tt>, <tt>|</tt>  as boolean operators AND and OR and the <tt>!</tt> operator (in ruby < 1.9 use the `not` method)
 
 Example: 
 
 ```ruby
-Neo4j.query { n=node(3, 1); where((n[:age] < 30) & ((n[:name] == 'foo') | (n[:size] > n[:age]))); ret n }
-# same as START n0=node(3,1) WHERE (n0.age < 30) and ((n0.name = "foo") or (n0.size > n0.age)) RETURN n0
+n=node(3, 1)
+(n[:age] < 30) & ((n[:name] == 'foo') | (n[:size] > n[:age]))
+n
 ```
 
-(use where method below because it is easier to read)
+Which will generate: `START v1=node(3,1) WHERE (v1.age < 30) and ((v1.name = \"foo\") or (v1.size > v1.age)) RETURN v1`
+
+
+### Optional Properties
+
+If a property does not exist in will raise an exception if it's used.
+
+An example using a property (`desc`) which may not exist.
+
+```ruby
+node(3,4)[:desc?] == 'hello'
+```
+
+Same as `START v1=node(3,4) WHERE v1.desc? = "hello" RETURN v1`
+
+### Checking if an property exists
+
+Use the `property?` method.
+
+Return only nodes which has property `belt`
+
+```ruby
+node(3, 1).property?(:belt)
+```
+
+## Predicates
+
+Predicates are boolean functions that return true or false for a given set of input. 
+They are used to filter out subgraphs in paths or in property arrays.
+
+### none?
+
+Returns true if the predicate holds for no element in the iterable.
+
+Example
+
+```ruby
+(node(3)>'*1..3'>:b).nodes.none? { |x| x[:age] == 25 }
+```
+
+### single?
+
+Returns true if the predicate holds for exactly one of the elements in the iterable.
+
+### all?
+
+Tests whether a predicate holds for all element of this iterable collection.
+
+### any?
+
+Tests whether a predicate holds for at least one element of this iterable collection.
 
 #### Regular Expression
 

@@ -24,6 +24,7 @@ h1. Neo4j::Wrapper
 
 h1. Neo4j::Rails
 
+* [[Introduction|Neo4j::Rails-Introduction]]
 * [[Persistence|Neo4j::Rails-Persistence]]
 * [[Find : Lucene|Neo4j::Rails-Lucene]]
 * [[Relationships|Neo4j::Rails-Relationships]]
