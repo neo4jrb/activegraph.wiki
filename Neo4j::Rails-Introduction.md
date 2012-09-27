@@ -21,6 +21,7 @@ The neo4j gem uses the `neo4j-core`, `neo4j-wrapper` and the `neo4j-cypher` gems
 Example of creating an Neo4j Application from scratch:
 (make sure you have installed JRuby version >= 1.6.2)
 
+```
  gem install rails
  rails new myapp -m http://andreasronge.github.com/neo4j/rails.rb -O
  cd myapp
@@ -28,5 +29,6 @@ Example of creating an Neo4j Application from scratch:
  rails generate scaffold User name:string email:string
  rails s
  open a webbrowser: http://localhost:3000/users
+```
 
 The -O flag above means that it will skip active record.
