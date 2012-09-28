@@ -9,7 +9,7 @@ See the RSpecs for more examples [[here|http://github.com/andreasronge/neo4j-cyp
 
 Why should I write my queries using the neo4j-cypher DSL instead of using original cypher syntax ?
 
-**My Answer** Better readablity for (ruby) programmers, which means easier to understand and write queries.
+*My Answer 1* Better readablity for (ruby) programmers, which means easier to understand and write queries.
 
 ### Why is the neo4j-cypher DSL more readable ?
 
@@ -51,6 +51,16 @@ Or using `>` operator and flagging what to return with the `ret` method.
 
 The Ruby DSL gives you the control how best to express queries using Ruby syntax.
 
+*Answer 2*
+
+Because it's a bit similar to the neo4j.rb syntax.
+
+For example, counting my friends:
+
+```ruby
+node(1).outgoing(:friends).count 
+```
+
 **Notice**
 
 * The neo4j-cypher gem can be used both from neo4j.rb (see [[Neo4j::Core-Cypher]]) and from the Neo4j rest API, see [[neography|https://github.com/maxdemarzi/neography]]
@@ -66,4 +76,3 @@ The Ruby DSL gives you the control how best to express queries using Ruby syntax
 * [[Return|Neo4j::Cypher-Return]] - What to return and aggregate.
 * [[With|Neo4j::Cypher-With]] - Divides a query into multiple, distinct parts. Create, Delete, Update
 * [[Examples|Neo4j::Cypher-Examples]] - Some examples
-
