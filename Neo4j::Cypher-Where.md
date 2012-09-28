@@ -46,6 +46,7 @@ Return only nodes which has property `belt`
 node(3, 1).property?(:belt)
 ```
 
+
 ## Predicates
 
 Predicates are boolean functions that return true or false for a given set of input. 
@@ -59,6 +60,12 @@ Example
 
 ```ruby
 (node(3)>'*1..3'>:b).nodes.none? { |x| x[:age] == 25 }
+```
+
+Same as 
+
+```
+START v2=node(3) MATCH v1 = (v2)-[*1..3]->(b) WHERE none(x in nodes(v1) WHERE x.age = 25) RETURN nodes(v1)
 ```
 
 ### single?
@@ -96,19 +103,18 @@ START n0=node(1) MATCH (n0)-[v1:`knows`]->(other) WHERE v1.since > 1994 and othe
 ### Match with WHERE and WHERE_NOT
 
 Cypher allows you to have a match in a where clause, example:
+
 ```
 START n0=node(1),interest=node(7) MATCH (n0)<--(person) WHERE (person)-->(interest) RETURN person
 ```
 
 Use *where* and *where_not* on nodes to achieve the same thing, example
+
 ```ruby
 node(1) << node(:person).where{|p| p >> node(7).as(:interest)}; :person
 ```
 
-### Return
-
-The last statement will be used as the cypher return clause.
-
+The `p` argument is the the node(:person) object. 
 
 Example:
 

@@ -26,7 +26,7 @@ h1. Neo4j::Cypher
 * [[API|Neo4j::Cypher-API]]
 * [[Start|Neo4j::Cypher-Start]], [[Match|Neo4j::Cypher-Match]]
 * [[Where|Neo4j::Cypher-Where]],  [[Return|Neo4j::Cypher-Return]]
-* [[Sorting|Neo4j::Cypher-Sorting]]
+* [[Sorting|Neo4j::Cypher-Sorting]] [[With & Mutate|Neo4j::Cypher-With]]
 * [[Examples|Neo4j::Cypher-Examples]]
 
 h1. Other
