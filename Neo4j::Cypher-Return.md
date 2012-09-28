@@ -84,3 +84,36 @@ node(2) >> node(:x).ret >> node(:y).ret
 ```
 
 Will generate: `START v1=node(2) MATCH (v1)-->(x)-->(y) RETURN x,y`
+
+## Aggregate
+
+Read first how aggregation works in neo4j [[here|http://docs.neo4j.org/chunked/snapshot/query-aggregation.html]]
+
+
+### Count
+
+COUNT is used to count the number of rows. COUNT can be used in two forms — COUNT(*) which just counts the number of matching rows, and COUNT(<identifier>), which counts the number of non-null values in <identifier>.
+
+Example, count my friends
+
+```ruby
+node(1).outgoing(:friends).count 
+```
+
+Same as `START v2=node(1) MATCH (v2)-[:`friends`]->(v1) RETURN count(v1)`
+
+Example: To count the number of nodes, for example the number of nodes connected to one node, you can use
+
+```ruby
+node(1) >> node.ret; ret count 
+```
+
+Same as `START v1=node(1) MATCH (v1)-->(v2) RETURN v2,count(*)`
+
+## Sorting and Skipping
+
+TODO write docs or see the rspecs
+
+## Distinct
+
+TODO write docs, or see the rspecs
