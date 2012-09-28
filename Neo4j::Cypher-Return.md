@@ -105,7 +105,7 @@ Same as `START v2=node(1) MATCH (v2)-[:`friends`]->(v1) RETURN count(v1)`
 Example: To count the number of nodes, for example the number of nodes connected to one node, you can use
 
 ```ruby
-node(1) >> node.ret; ret count 
+ret node(1).outgoing,count
 ```
 
 Same as `START v1=node(1) MATCH (v1)-->(v2) RETURN v2,count(*)`
