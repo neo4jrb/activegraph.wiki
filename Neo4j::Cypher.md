@@ -8,6 +8,7 @@ See the RSpecs for more examples [[here|http://github.com/andreasronge/neo4j-cyp
 ## Why ?
 
 Why should I write my queries using the neo4j-cypher DSL instead of using original cypher syntax ?
+
 **My Answer** Better readablity for (ruby) programmers, which means easier to understand and write queries.
 
 ### Why is the neo4j-cypher DSL more readable ?
@@ -63,7 +64,6 @@ The Ruby DSL gives you the control how best to express queries using Ruby syntax
 * [[Match|Neo4j::Cypher-Match]] - The graph pattern to match, bound to the starting points.
 * [[Where|Neo4j::Cypher-Where]] - Filtering criteria.
 * [[Return|Neo4j::Cypher-Return]] - What to return.
-* [[Mutating|Neo4j::Cypher-Mutating]] - TODO Create,Delete,Set, Foreach
-* [[With|Neo4j::Cypher-With]] - TODO Divides a query into multiple, distinct parts.
+* [[With|Neo4j::Cypher-With]] - Divides a query into multiple, distinct parts. Create, Delete, Update
 * [[Examples|Neo4j::Cypher-Examples]] - Some examples
 
