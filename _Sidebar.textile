@@ -1,27 +1,3 @@
-h1. Neo4j::Cypher
-
-* [[Introduction|Neo4j::Cypher]]
-* [[API|Neo4j::Cypher-API]]
-* [[Start|Neo4j::Cypher-Start]]
-* [[Match|Neo4j::Cypher-Match]]
-* [[Where|Neo4j::Cypher-Where]]
-* [[Return|Neo4j::Cypher-Return]]
-* [[Sorting|Neo4j::Cypher-Sorting]]
-* [[Examples|Neo4j::Cypher-Examples]]
-
-h1. Neo4j::Core
-
-* [[Node, Properties & Relationships|Neo4j::Core-Nodes-Properties-Relationships]] 
-* [[Find : Traverse|Neo4j::Core-Traverse]] 
-* [[Find : Cypher|Neo4j::Core-Cypher]] 
-* [[Find : Lucene|Neo4j::Core-Lucene]] 
-
-h1. Neo4j::Wrapper
-
-* [[Find : Lucene|Neo4j::Wrapper-Lucene]]
-* [[Find : Rules&Cypher|Neo4j::Wrapper-Rules-and-Functions]]
-* [[Multitenancy]]
-
 h1. Neo4j::Rails
 
 * [[Introduction|Neo4j::Rails-Introduction]]
@@ -30,6 +6,28 @@ h1. Neo4j::Rails
 * [[Relationships|Neo4j::Rails-Relationships]]
 * [[Third Party Gems|Neo4j::Rails-Third-Party]]
 * [[Scaffolding & Generators|Neo4j::Rails-Scaffolds-&-Generators]]
+
+h1. Neo4j::Wrapper
+
+* [[Find : Lucene|Neo4j::Wrapper-Lucene]]
+* [[Find : Rules&Cypher|Neo4j::Wrapper-Rules-and-Functions]]
+* [[Multitenancy]]
+
+h1. Neo4j::Core
+
+* [[Node, Properties & Relationships|Neo4j::Core-Nodes-Properties-Relationships]] 
+* [[Find : Traverse|Neo4j::Core-Traverse]] 
+* [[Find : Cypher|Neo4j::Core-Cypher]] 
+* [[Find : Lucene|Neo4j::Core-Lucene]] 
+
+h1. Neo4j::Cypher
+
+* [[Introduction|Neo4j::Cypher]]
+* [[API|Neo4j::Cypher-API]]
+* [[Start|Neo4j::Cypher-Start]], [[Match|Neo4j::Cypher-Match]]
+* [[Where|Neo4j::Cypher-Where]],  [[Return|Neo4j::Cypher-Return]]
+* [[Sorting|Neo4j::Cypher-Sorting]]
+* [[Examples|Neo4j::Cypher-Examples]]
 
 h1. Other
 * [[FAQ, Config, etc ...|Neo4j::Rails-Config]]
