@@ -63,7 +63,7 @@ The Ruby DSL gives you the control how best to express queries using Ruby syntax
 * [[Start|Neo4j::Cypher-Start]] - Starting points in the graph, obtained via index lookups or by element IDs.
 * [[Match|Neo4j::Cypher-Match]] - The graph pattern to match, bound to the starting points.
 * [[Where|Neo4j::Cypher-Where]] - Filtering criteria.
-* [[Return|Neo4j::Cypher-Return]] - What to return.
+* [[Return|Neo4j::Cypher-Return]] - What to return and aggregate.
 * [[With|Neo4j::Cypher-With]] - Divides a query into multiple, distinct parts. Create, Delete, Update
 * [[Examples|Neo4j::Cypher-Examples]] - Some examples
 
