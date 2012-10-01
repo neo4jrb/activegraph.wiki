@@ -256,15 +256,41 @@ Example: Tests whether a predicate holds for all element of this collection coll
 (node(3)>'*1..3'>node(1)).nodes.all?{|n| n[:age] > 30} 
 ```
  
-Generates: 
-```
-START v2=node(3),v3=node(1) 
-MATCH v1 = (v2)-[*1..3]->(v3) 
-WHERE all(x in nodes(v1) WHERE x.age > 30) 
-RETURN all(x in nodes(v1) WHERE x.age > 30)
-```
+Generates:  `START v2=node(3),v3=node(1) MATCH v1 = (v2)-[*1..3]->(v3) WHERE all(x in nodes(v1) WHERE x.age > 30) RETURN nodes(v1)`
 
 Other predicate methods are: `any?` `none?` `single?`
+
+###  Scalar functions: Length
+
+Scalar functions return a single value, see <http://docs.neo4j.org/chunked/1.8/query-function.html>
+
+Example: To return or filter on the length of a collection, use the LENGTH() function
+
+```ruby
+node(3) >> :b >> :c).length
+```
+
+Generates cypher: `START v1=node(3) MATCH v2 = (v1)-->(b)-->(c) RETURN length(v2)`
+
+### Scalar functions: Type
+
+The `rel_type` returns a string representation of the relationship type, example:
+
+```ruby
+node(3) > (r = rel) > node; r.rel_type
+```
+
+Generates: `START v1=node(3) MATCH (v1)-[?]->(v2) RETURN type(v3)`
+
+### Scalar function: neo_id
+
+The `neo_id` method (same name as used in neo4j-core gem) returns the id of the relationship or node.
+
+```ruby
+node(3,4,5).neo_id 
+```
+
+Generates `START v1=node(3,4,5) RETURN ID(v1)`
 
 ## Paths
 
@@ -301,4 +327,3 @@ ret(:a, :b, :c, (node(3).as(:a) > ':KNOWS*0..1' > :b).length, (node(:b) > ':BLOC
 ```
 
 Is same as `START a=node(3) MATCH v1 = (a)-[:KNOWS*0..1]->(b),v2 = (b)-[:BLOCKS*0..1]->(c) RETURN a,b,c,length(v1),length(v2)`
-
