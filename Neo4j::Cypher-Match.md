@@ -119,7 +119,7 @@ Example, only navigate an outgoing relationship of a specific type:
 node(2).outgoing(:friends)
 ``` 
 
-Same as `START v1=node(2) MATCH (v1)-[:`friends`]->(v2) RETURN v2`
+Same as START v1=node(2) MATCH (v1)-[:\`friends\`]->(v2) RETURN v2
 Notice, unlike the `>>` operator the return value is the `v2` node.
 
 The same match can also be expressed using the `rel` method, example:
@@ -136,7 +136,7 @@ Here are different ways of writing a DSL for navigating several outgoing relatio
 node(3).outgoing(rel(:friends, :work, :family))
 ```
 
-Generates 'START v1=node(3) MATCH (v1)-[:`friends`|`work`|`family`]->(v2) RETURN v2'
+Generates START v1=node(3) MATCH (v1)-[:\`friends\`|\`work\`|\`family\`]->(v2) RETURN v2'
 
 Or
 
