@@ -194,22 +194,20 @@ end
 ret p.nodes.extract{|c| c[:cluster_size]}
 ```
 
-Same as ```
+Same as 
   START v3=node(1) 
-  MATCH (v3)-[:`merged_into`]->(c1),v1 = (c1)-[:merged_into*1..]->(b) 
+  MATCH (v3)-[:\`merged_into\`]->(c1),v1 = (c1)-[:merged_into*1..]->(b) 
   WITH c1,max(length(v1)) as v2 WHERE (c1)-[:merged_into]->(b) length(v1) = v2 
-  RETURN extract(x in nodes(v1) : x.cluster_size)"
-```
-
+  RETURN extract(x in nodes(v1) : x.cluster_size)
 
 ## Summary of Paths methods
 
-A cypher path is return when using the operators like `<<`.
+A cypher path is return when using the operators like `<<` (inlike `outgoing`, `incoming`)
 The path object has the following useful methods: 
 
 * `where`, example: `(node(1) << :person).where{|path| path.nodes.all? { |x| x[:age] > 30 }}.ret(:person)`
 * `where_not`
-* `ret`
+* `ret` - the path will also be returned from the query
 * `all?`
 * `extract`, example `(node(1) >> :b >> :c).nodes.extract{ |n| n[:age]}`
 * `any?`
