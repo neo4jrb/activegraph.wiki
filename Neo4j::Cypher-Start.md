@@ -105,7 +105,7 @@ To match a relationship type is given as argument(s) for the `rel` method.
 node(3) > rel(:friends) > node(:person)
 ```
 
-Which is same as `START v1=node(3) MATCH v2 = (v1)-[:'friends']->(person) RETURN v2`
+Which is same as `START v1=node(3) MATCH v2 = (v1)-[:\`friends\`]->(person) RETURN v2`
 Notice that the relationship type is escaped so that you can have white spaces etc  as relationship types.
 
 Multiple relationship types is simply specified by more arguments for the rel method.
@@ -124,7 +124,7 @@ node(1) > rel(:friends, :work, :family).as(:foo) > node(:person)
 ret :foo
 ```
 
-Which will generate `START v1=node(1) MATCH (v1)-[foo:`friends`|`work`|`family`]->(person) RETURN foo`
+Which will generate `START v1=node(1) MATCH (v1)-[foo:\`friends\`|\`work\`|\`family\`]->(person) RETURN foo`
 
 ### Matching a Relationship with a Symbol
 
