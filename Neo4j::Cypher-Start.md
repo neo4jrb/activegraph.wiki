@@ -198,10 +198,10 @@ When the query is executed it will return a node, and null, since the node has n
 Alternative, using the `outgoing` method:
 
 ```ruby
-node(3).as(:me).outgoing(rel?(:knows)).ret(:me, :knows)
+node(3).as(:me).outgoing(rel?(:knows).as(:knows)).ret(:me, :knows)
 ```
 
-Generates: `START me=node(3) MATCH (me)-[?:`knows`]->(v1) RETURN me,knows`
+Generates: START me=node(3) MATCH (me)-[knows?:\`knows\`]->(v1) RETURN me,knows
 
 ### Index Lookup
 
