@@ -117,7 +117,7 @@ Example, only navigate an outgoing relationship of a specific type:
 
 ```ruby
   node(2).outgoing(:friends)
-``` 
+```
 
 Same as START v1=node(2) MATCH (v1)-[:\`friends\`]->(v2) RETURN v2
 Notice, unlike the `>>` operator the return value is the `v2` node.
