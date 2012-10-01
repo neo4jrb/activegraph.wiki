@@ -116,7 +116,7 @@ The outgoing, incoming and both methods also excepts `rel` object(s), string(s) 
 Example, only navigate an outgoing relationship of a specific type:
 
 ```ruby
-node(2).outgoing(:friends)
+  node(2).outgoing(:friends)
 ``` 
 
 Same as START v1=node(2) MATCH (v1)-[:\`friends\`]->(v2) RETURN v2
@@ -125,7 +125,7 @@ Notice, unlike the `>>` operator the return value is the `v2` node.
 The same match can also be expressed using the `rel` method, example:
 
 ```ruby
-node(3).outgoing(rel(:friends))
+  node(2).outgoing(rel(:friends))
 ```
 
 ### outgoing several relationships
