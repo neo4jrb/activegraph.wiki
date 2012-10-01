@@ -28,11 +28,10 @@ Alternative, using the `where` method and a ruby block.
 ```ruby
 node(3,1).where{|n| (n[:name] == 'foo') | (n[:size] > n[:age]) } } 
 ```
-=> 
+Generates:
 ```
-START v1=node(3,1) WHERE (v1.name = \"foo\") or (v1.size > v1.age) RETURN v1
+START v1=node(3,1) WHERE (v1.name = "foo") or (v1.size > v1.age) RETURN v1
 ```
-
 
 ### Optional Properties
 
