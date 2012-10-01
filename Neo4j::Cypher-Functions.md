@@ -204,6 +204,7 @@ Same as:
 
 START v3=node(1) MATCH (v3)-[:\`merged_into\`]->(c1),v1 = (c1)-[:merged_into*1..]->(b) WITH c1,max(length(v1)) as v2 MATCH (c1)-[:merged_into*1..]->(b) WHERE length(v1) = v2 RETURN extract(x in nodes(v1) : x.cluster_size)
 
+Notice the `match{...}` method above does nothing except maybe makes the code a bit more readable. You can skip that method.
 
 ## Summary of Paths methods
 
