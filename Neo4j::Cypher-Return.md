@@ -84,7 +84,3 @@ node(2) >> node(:x).ret >> node(:y).ret
 ```
 
 Will generate: `START v1=node(2) MATCH (v1)-->(x)-->(y) RETURN x,y`
-
-## Distinct
-
-TODO write docs, or see the rspecs
