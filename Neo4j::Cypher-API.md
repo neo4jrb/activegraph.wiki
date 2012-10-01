@@ -1,8 +1,9 @@
-The API for the neo4j-cypher gem consists of one method: `Neo4j::Cypher.query` which returns an object of type `Neo4j::Cypher::Result'
+The API for the neo4j-cypher gem consists of one method: `Neo4j::Cypher.query` which returns an object of type `Neo4j::Cypher::Result`
 
 ## Neo4j::Cypher.query
 
-The `Neo4j::Cypher.query` method takes a ruby block as argument and returns an `Neo4j::Cypher::Result` object which can convert it to a string.
+The `Neo4j::Cypher.query` method takes a ruby block as argument and returns an `Neo4j::Cypher::Result`. The `Neo4j::Cypher::Result#to_s` method returns the query as a string.
+
 Example:
 
 ```ruby
@@ -11,11 +12,11 @@ Neo4j::Cypher.query do
 end.to_s
 ```
 
-Will generate the following string ```"START v1=node(3) MATCH v2 = (v1)-[:`r`]->(x) RETURN v2"```
+This will generate the following string ```"START v1=node(3) MATCH v2 = (v1)-[:`r`]->(x) RETURN v2"```
 
 ## Neo4j::Cypher::Result
 
-The `Neo4j::Cypher::Result` object is returned by the `Neo4j::Cypher.query` method.
+The `Neo4j::Cypher::Result` has two useful method `to_s` (as shown above) and `return_names`.
 As shown in the example above the DSL can automatically generate new variables. In order to know which values are returned use the `return_names` method.
 
 Example: 
