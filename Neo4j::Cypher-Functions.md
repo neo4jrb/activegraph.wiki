@@ -194,20 +194,16 @@ Similar syntax to `abs`, see above
 ## Complex Example
 
 ```ruby
-node(1) > :merged_into > (c1=node(:c1))
-p = c1 > ':merged_into*1..' > (b=node(:b))
-with_match(c1, p.length.max) do |cc1, l|
-  cc1 > ':merged_into' > b
-  p.length == l
-end  
-ret p.nodes.extract{|c| c[:cluster_size]}
+match { node(1) > :merged_into > node(:c1) }
+p = match{node(:c1) > ':merged_into*1..' > node(:b)}
+with_match(node(:c1), p.length.max) { |c1, l| c1 > ':merged_into*1..' > node(:b); p.length == l }
+ret p.nodes.extract(&:cluster_size)
 ```
 
-Same as 
+Same as:
 
-START v3=node(1) MATCH (v3)-[:`merged_into`]->(c1),v1 = (c1)-[:merged_into*1..]->(b) WITH c1,max(length(v1)) as v2 MATCH (c1)-[:merged_into]->(b) WHERE length(v1) = v2 RETURN extract(x in nodes(v1) : x.cluster_size)
- 
-TODO
+START v3=node(1) MATCH (v3)-[:\`merged_into\`]->(c1),v1 = (c1)-[:merged_into*1..]->(b) WITH c1,max(length(v1)) as v2 MATCH (c1)-[:merged_into*1..]->(b) WHERE length(v1) = v2 RETURN extract(x in nodes(v1) : x.cluster_size)
+
 
 ## Summary of Paths methods
 
