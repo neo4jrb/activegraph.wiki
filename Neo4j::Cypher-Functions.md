@@ -42,6 +42,13 @@ node(3) >> :b >> :c).length
 
 Generates cypher: `START v1=node(3) MATCH v2 = (v1)-->(b)-->(c) RETURN length(v2)`
 
+A more complex example
+```ruby
+ret(:a, :b, :c, (node(3).as(:a) > ':KNOWS*0..1' > :b).length, (node(:b) > ':BLOCKS*0..1' > :c).length)
+```
+
+Is same as `START a=node(3) MATCH v1 = (a)-[:KNOWS*0..1]->(b),v2 = (b)-[:BLOCKS*0..1]->(c) RETURN a,b,c,length(v1),length(v2)`
+
 ### rel_type
 
 The `rel_type` returns a string representation of the relationship type, example:
@@ -114,7 +121,7 @@ node(3) >> :b >> node(2)).rels
 
 Generates: `START v1=node(3),v2=node(2) MATCH v3 = (v1)-->(b)-->(v2) RETURN relationships(v3)`
 
-# extract
+### extract
 
 To return a single property, or the value of a function from a collection of nodes or relationships, you can use `extract`. It will go through a collection, run an expression on every element, and return the results in an collection with these values. It works like the map method in Ruby, example:
 
@@ -124,8 +131,78 @@ To return a single property, or the value of a function from a collection of nod
 
 Generates `START v2=node(3),v3=node(4),v4=node(1) MATCH v1 = (v2)-->(v3)-->(v4) RETURN extract(x in nodes(v1) : x.age)`
 
+### filter
 
-## Paths
+`filter` returns all the elements in a collection that comply to a predicate, example:
+
+```ruby
+a=node(2).as(:a)
+ret a[:array], a[:array].filter{|n| n.length == 3} }
+```
+
+Generates: `START a=node(2) RETURN a.array,filter(x in a.array : length(x) = 3)`
+
+### tail
+
+`tail` returns all but the first element in a collection, example:
+
+```ruby
+node(2)[:array].tail
+```
+=> "START v1=node(2) RETURN tail(v1.array)"
+
+### range
+
+Not implemented yet.
+
+## Mathematical functions
+
+These functions all operate on numerical expressions only, and will return an error if used on any other values.
+
+### abs
+
+`abs` returns the absolute value of a number, example
+
+```ruby
+(node(1)[:age] - node(2)[:age]).abs
+```
+
+Generates: `START v1=node(1),v2=node(2) RETURN abs(v1.age - v2.age)`
+
+### round
+
+Similar syntax to `abs`, see above
+
+### sqrt
+
+Similar syntax to `abs`, see above
+
+### sign
+
+Similar syntax to `abs`, see above
+
+
+## Complex Example
+
+```ruby
+node(1) > :merged_into > (c1=node(:c1))
+p = c1 > ':merged_into*1..' > (b=node(:b))
+with(c1, p.length.max) do |cc1, l|
+  cc1 > ':merged_into' > b
+  p.length == l
+end  
+ret p.nodes.extract{|c| c[:cluster_size]}
+```
+
+Same as ```
+  START v3=node(1) 
+  MATCH (v3)-[:`merged_into`]->(c1),v1 = (c1)-[:merged_into*1..]->(b) 
+  WITH c1,max(length(v1)) as v2 WHERE (c1)-[:merged_into]->(b) length(v1) = v2 
+  RETURN extract(x in nodes(v1) : x.cluster_size)"
+```
+
+
+## Summary of Paths methods
 
 A cypher path is return when using the operators like `<<`.
 The path object has the following useful methods: 
@@ -143,20 +220,3 @@ The path object has the following useful methods:
 * `shortest_paths`
 * `length`
  
-TODO - more docs
-
-### Paths, #length
-
-The length of a path can be returned, example:
-
-```ruby
-(node(3) >> :b).length
-```
-This is same as `START v1=node(3) MATCH v2 = (v1)-->(b) RETURN length(v2)`
-
-A more complex example
-```ruby
-ret(:a, :b, :c, (node(3).as(:a) > ':KNOWS*0..1' > :b).length, (node(:b) > ':BLOCKS*0..1' > :c).length)
-```
-
-Is same as `START a=node(3) MATCH v1 = (a)-[:KNOWS*0..1]->(b),v2 = (b)-[:BLOCKS*0..1]->(c) RETURN a,b,c,length(v1),length(v2)`
