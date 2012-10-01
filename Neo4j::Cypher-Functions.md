@@ -1,6 +1,6 @@
 ## Predicates
 
-Predicates are commonly used to filter out subgraphs in the WHERE part of a query, see
+Predicates are commonly used to filter out subgraphs in the WHERE part of a query but can also be used on property arrays (!), see
 <http://docs.neo4j.org/chunked/1.8/query-function.html>
 
 ### all?
@@ -61,6 +61,58 @@ node(3,4,5).neo_id
 ```
 
 Generates `START v1=node(3,4,5) RETURN ID(v1)`
+
+### coalesce
+
+Returns the first non-null value in the list of expressions passed to it, example:
+
+```ruby
+n=node(3); coalesce(n[:hair_colour?], n[:eyes?]) }
+```
+
+Generates: `START v1=node(3) RETURN coalesce(v1.hair_colour?, v1.eyes?)`
+
+### head
+
+Returns the first element in a collection, example:
+
+```ruby
+node(2)[:array].head 
+```
+
+Generates: `START v1=node(2) RETURN head(v1.array)`
+
+### last
+
+`last` returns the last element in a collection. Similar syntax to `head`, see above.
+
+
+## Collection functions
+
+Collection functions return collections of things — nodes in a path, and so on.
+This is typically used on paths.
+Remember that the `>`, `<<` (etc...) operators returns paths, but the `outgoing`, `incoming` returns the end nodes.
+
+### nodes
+
+Returns all nodes in a path, example:
+
+```ruby
+(node(3) >> :b >> node(2)).nodes
+```
+
+Generates: `START v1=node(3),v2=node(2) MATCH v3 = (v1)-->(b)-->(v2) RETURN nodes(v3)`
+
+
+### rels
+
+Returns all relationships in a path.
+
+```ruby
+node(3) >> :b >> node(2)).rels 
+```
+
+Generates: `START v1=node(3),v2=node(2) MATCH v3 = (v1)-->(b)-->(v2) RETURN relationships(v3)`
 
 ## Paths
 
