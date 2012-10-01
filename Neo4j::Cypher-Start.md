@@ -195,6 +195,14 @@ For example: node 3 does not have any relationship of type `knows`
 Generates cypher: `START v1=node(3) MATCH (v1)-[k?:`knows`]->(person) RETURN v1,k`
 When the query is executed it will return a node, and null, since the node has no outgoing `knows` relationship.
 
+Alternative, using the `outgoing` method:
+
+```ruby
+node(3).as(:me).outgoing(rel?(:knows)).ret(:me, :knows)
+```
+
+Generates: `START me=node(3) MATCH (me)-[?:`knows`]->(v1) RETURN me,knows`
+
 ### Index Lookup
 
 Since you can inject your own nodes and relationship as argument to the Cypher DSL there is less needed to use the `lookup` and `query` methods.
