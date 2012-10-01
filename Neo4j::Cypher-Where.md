@@ -6,7 +6,7 @@ Example: to find my friends who are older then 30 years old
 ```ruby
 node(42).as(:me) > :friends > (node[:age] > 32)
 ```
-Which generates `START me=node(42) MATCH v2 = (me)-[:`friends`]->(v1) WHERE v1.age > 32 RETURN v2'
+Which generates ```START me=node(42) MATCH v2 = (me)-[:\`friends\`]->(v1) WHERE v1.age > 32 RETURN v2```
 
 
 ## Boolean Operations
