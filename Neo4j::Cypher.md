@@ -74,7 +74,7 @@ node(1).outgoing(:friends).count
 * [[Match|Neo4j::Cypher-Match]] - The graph pattern to match, bound to the starting points.
 * [[Where|Neo4j::Cypher-Where]] - Filtering criteria.
 * [[Return|Neo4j::Cypher-Return]] - What to return and aggregate, e.g. `ret`
-* [[Functions|Neo4j::Cypher-Functions]] - Predicates, Scalar functions and Aggregated functions
+* [[Functions|Neo4j::Cypher-Functions]] - Predicates, Scalar functions and Aggregated functions, e.g. `any?`, `extract`
 * [[Aggregation|Neo4j::Cypher-Aggregation]] Cypher offers aggregation, much like SQL’s GROUP BY, e.g. `count`
 * [[Sorting|Neo4j::Cypher-Sorting]] Sorting `desc`, `asc`, `skip` and `limit`
 * [[With|Neo4j::Cypher-With]] - Divides a query into multiple, distinct parts. Create, Delete, Update, e.g. `with`
