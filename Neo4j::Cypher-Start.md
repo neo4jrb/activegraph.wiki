@@ -115,7 +115,7 @@ Example:
 node(1) > rel(:friends, :work, :family) > node(:person)
 ```
 
-Which will generate the following: 'START v1=node(1) MATCH v2 = (v1)-[:`friends`|`work`|`family`]->(person) RETURN v2'
+Which will generate the following: 'START v1=node(1) MATCH v2 = (v1)-[:\`friends\`|\`work\`|\`family\`]->(person) RETURN v2'
 
 This can also be combined with the `#as` method.
 
