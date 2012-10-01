@@ -70,9 +70,9 @@ node(1).outgoing(:friends).count
 ## Content
 
 * [[API|Neo4j::Cypher-API]] - The neo4j-cypher and neography cypher adaptor.
-* [[Start|Neo4j::Cypher-Start]] - Starting points in the graph, obtained via index lookups or by element IDs.
-* [[Match|Neo4j::Cypher-Match]] - The graph pattern to match, bound to the starting points.
-* [[Where|Neo4j::Cypher-Where]] - Filtering criteria.
+* [[Start|Neo4j::Cypher-Start]] - Starting points in the graph: `node`, `rel`, `query`, `lookup`
+* [[Match|Neo4j::Cypher-Match]] - The graph pattern to match, bound to the starting points, e.g. `outgoing`, `<=>`
+* [[Where|Neo4j::Cypher-Where]] - Filtering criteria, e.g. `&`, `==`
 * [[Return|Neo4j::Cypher-Return]] - What to return and aggregate, e.g. `ret`
 * [[Functions|Neo4j::Cypher-Functions]] - Predicates, Scalar functions and Aggregated functions, e.g. `any?`, `extract`
 * [[Aggregation|Neo4j::Cypher-Aggregation]] Cypher offers aggregation, much like SQL’s GROUP BY, e.g. `count`
