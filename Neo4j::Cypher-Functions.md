@@ -114,6 +114,17 @@ node(3) >> :b >> node(2)).rels
 
 Generates: `START v1=node(3),v2=node(2) MATCH v3 = (v1)-->(b)-->(v2) RETURN relationships(v3)`
 
+# extract
+
+To return a single property, or the value of a function from a collection of nodes or relationships, you can use `extract`. It will go through a collection, run an expression on every element, and return the results in an collection with these values. It works like the map method in Ruby, example:
+
+```ruby
+(node(3) >> node(4) >> node(1)).nodes.extract{|n| n[:age]}}
+```
+
+Generates `START v2=node(3),v3=node(4),v4=node(1) MATCH v1 = (v2)-->(v3)-->(v4) RETURN extract(x in nodes(v1) : x.age)`
+
+
 ## Paths
 
 A cypher path is return when using the operators like `<<`.
