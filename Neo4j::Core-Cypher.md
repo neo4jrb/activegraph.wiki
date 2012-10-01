@@ -2,12 +2,14 @@
 
 See [[Neo4j::Cypher]] for Ruby DSL the syntax.
 
-Both Neo4j::Core/Neo4j::Wrapper/Neo4j::Rails (via the embedded neo4j database) and neography (via the neo4j REST API) wraps 
+Both neo4j-core (via the embedded neo4j database) and neography (via the neo4j REST API) wraps 
 the Neo4j::Cypher gem in order to also execute an query specified as a Ruby DSL.
+
+Notice that the neo4j-wrapper and neo4j gems includes the neo4j-core gem.
 
 ## Neo4j.query and Neo4j._query
 
-Cypher queries can be executed directly from the Neo4j.query and Neo4j._query methods.
+Cypher queries can be executed directly from the `Neo4j.query` and `Neo4j._query` methods.
 
 Using Strings:
 ```ruby
