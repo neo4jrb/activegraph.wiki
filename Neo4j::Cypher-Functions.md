@@ -131,6 +131,15 @@ To return a single property, or the value of a function from a collection of nod
 
 Generates `START v2=node(3),v3=node(4),v4=node(1) MATCH v1 = (v2)-->(v3)-->(v4) RETURN extract(x in nodes(v1) : x.age)`
 
+#### Using The Ruby Ampersand Colon Shortcut
+
+Methods like extract can also use the ruby ambersand colon shortcut.
+The example above can also be written like:
+
+```ruby
+(node(3) >> node(4) >> node(1)).nodes.extract(&:age)
+```
+
 ### filter
 
 `filter` returns all the elements in a collection that comply to a predicate, example:
