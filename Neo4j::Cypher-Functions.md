@@ -3,7 +3,9 @@
 Predicates are commonly used to filter out subgraphs in the WHERE part of a query, see
 <http://docs.neo4j.org/chunked/1.8/query-function.html>
 
-Example: Tests whether a predicate holds for all element of this collection collection.
+### all?
+
+Example: Return the path where all the predicate holds for all element of this collection:
 
 ```ruby
 (node(3)>'*1..3'>node(1)).nodes.all?{|n| n[:age] > 30} 
@@ -11,13 +13,28 @@ Example: Tests whether a predicate holds for all element of this collection coll
  
 Generates:  `START v2=node(3),v3=node(1) MATCH v1 = (v2)-[*1..3]->(v3) WHERE all(x in nodes(v1) WHERE x.age > 30) RETURN nodes(v1)`
 
-Other predicate methods are: `any?` `none?` `single?`
+### single?
 
-###  Scalar functions: Length
+Returns true if the predicate holds for exactly one of the elements in the collection.
+Similar syntax to all?, see above.
+
+### any?
+
+Tests whether a predicate holds for at least one element in the collection.
+Similar syntax to all?, see above.
+
+### none?
+
+Returns true if the predicate holds for no element in the collection.
+Similar syntax to all?, see above.
+
+##  Scalar functions
 
 Scalar functions return a single value, see <http://docs.neo4j.org/chunked/1.8/query-function.html>
 
-Example: To return or filter on the length of a collection, use the LENGTH() function
+### length
+
+Example: To return or filter on the length of a collection, use the `length` method.
 
 ```ruby
 node(3) >> :b >> :c).length
@@ -25,7 +42,7 @@ node(3) >> :b >> :c).length
 
 Generates cypher: `START v1=node(3) MATCH v2 = (v1)-->(b)-->(c) RETURN length(v2)`
 
-### Scalar functions: Type
+### rel_type
 
 The `rel_type` returns a string representation of the relationship type, example:
 
@@ -35,7 +52,7 @@ node(3) > (r = rel) > node; r.rel_type
 
 Generates: `START v1=node(3) MATCH (v1)-[?]->(v2) RETURN type(v3)`
 
-### Scalar function: neo_id
+### neo_id
 
 The `neo_id` method (same name as used in neo4j-core gem) returns the id of the relationship or node.
 
