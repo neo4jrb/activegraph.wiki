@@ -105,7 +105,7 @@ To match a relationship type is given as argument(s) for the `rel` method.
 node(3) > rel(:friends) > node(:person)
 ```
 
-Which is same as `START v1=node(3) MATCH v2 = (v1)-[:\`friends\`]->(person) RETURN v2`
+Which is same as START v1=node(3) MATCH v2 = (v1)-[:\`friends\`]->(person) RETURN v2
 Notice that the relationship type is escaped so that you can have white spaces etc  as relationship types.
 
 Multiple relationship types is simply specified by more arguments for the rel method.
@@ -124,11 +124,11 @@ node(1) > rel(:friends, :work, :family).as(:foo) > node(:person)
 ret :foo
 ```
 
-Which will generate `START v1=node(1) MATCH (v1)-[foo:\`friends\`|\`work\`|\`family\`]->(person) RETURN foo`
+Which will generate START v1=node(1) MATCH (v1)-[foo:\`friends\`|\`work\`|\`family\`]->(person) RETURN foo
 
 ### Matching a Relationship with a Symbol
 
-If a symbol is specified when an relationship is expected it will automatically be coverted to a relationship.
+If a symbol is specified when an relationship is expected it will automatically be converted to a relationship.
 This means that instead of writing `node(3) > rel(:r) > :person` you can write:
 
 ```ruby
@@ -139,11 +139,13 @@ node(3) > :r > :person
 
 If a relationship is specified as a string it will be used in the match clause as is.
 
+Example: Return the path from node 3 navigating outgoing relationship of type `friend` or type `knows` depth one.
+
 ```ruby
 node(3) > rel(':friend|knows') > 'bla'
 ```
 
-Will generate `START n0=node(3) MATCH (n0)-[:friend|knows]->(bla) RETURN x`
+Will generate `START v1=node(3) MATCH v2 = (v1)-[:friend|knows]->(bla) RETURN v2`
 
 String will automatically be converted to a relationship pattern. This means that the example above can be written like this:
 
@@ -181,8 +183,17 @@ See [[Neo4j::Cypher-Return]]
 
 ### Relationship, #rel?
 
-The optinal
+As a convenience method, use the rel? method to specify optional relationship.
+If the relationship is there, it is returned. If it’s not, nil is returned in it’s place.
 
+For example: node 3 does not have any relationship of type `knows`
+
+```ruby
+ node(3).ret > rel?(:knows).as(:k).ret > :person
+```
+
+Generates cypher: `START v1=node(3) MATCH (v1)-[k?:`knows`]->(person) RETURN v1,k`
+When the query is executed it will return a node, and null, since the node has no outgoing `knows` relationship.
 
 ### Index Lookup
 
@@ -204,4 +215,3 @@ query('myindex', "name:A")
 
 See `query_rel` and `lookup_rel` for lucene queries on relationships.
 Notice that if you use Neo4j::Core (or Neo4j::Rails) you can use the class instead of the string describing the name of the index, see [[Neo4j::Core-Cypher]]
-
