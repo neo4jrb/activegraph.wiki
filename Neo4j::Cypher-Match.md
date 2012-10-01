@@ -244,6 +244,28 @@ node(3).outgoing(:friends).as(:a).incoming(:friends).as(:b).outgoing(:place).as(
 
 Same as `START v1=node(3) MATCH (v1)-[:`friends`]->(a),(a)<-[:`friends`]-(b),(b)-[:`place`]->(c) RETURN c'
 
+
+## Predicates
+
+Predicates are commonly used to filter out subgraphs in the WHERE part of a query, see
+<http://docs.neo4j.org/chunked/1.8/query-function.html>
+
+Example: Tests whether a predicate holds for all element of this collection collection.
+
+```ruby
+(node(3)>'*1..3'>node(1)).nodes.all?{|n| n[:age] > 30} 
+```
+ 
+Generates: 
+```
+START v2=node(3),v3=node(1) 
+MATCH v1 = (v2)-[*1..3]->(v3) 
+WHERE all(x in nodes(v1) WHERE x.age > 30) 
+RETURN all(x in nodes(v1) WHERE x.age > 30)
+```
+
+Other predicate methods are: `any?` `none?` `single?`
+
 ## Paths
 
 A cypher path is return when using the operators like `<<`.
@@ -279,5 +301,4 @@ ret(:a, :b, :c, (node(3).as(:a) > ':KNOWS*0..1' > :b).length, (node(:b) > ':BLOC
 ```
 
 Is same as `START a=node(3) MATCH v1 = (a)-[:KNOWS*0..1]->(b),v2 = (b)-[:BLOCKS*0..1]->(c) RETURN a,b,c,length(v1),length(v2)`
-
 
