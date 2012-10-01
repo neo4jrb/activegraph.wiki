@@ -6,7 +6,7 @@ The ability to chain queries together allows for powerful constructs. In Cypher,
 
 There are two different ways of using `with` method: on paths or on the global context
 
-### With on a path object
+### With on a path/node object
 
 Example of using `with` on a path
 
