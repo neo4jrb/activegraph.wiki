@@ -3,24 +3,44 @@ See [[the Neo4j Documenation on Match|http://docs.neo4j.org/chunked/stable/query
 
 ## Match Operators and Methods
 
-The neo4j-cypher DSL uses the folloing matching methods/operators: `<`, `>`, `>>`, `<<`, `<=>` and `both`, `outgoing` and `incoming` methods.
-The  `<<`, `<=>` and `>>` is used when you don't care what type of relationship the has.
+The neo4j-cypher DSL uses the following matching methods/operators: `<`, `>`, `>>`, `<<`, `<=>` and `both`, `outgoing` and `incoming` methods.
+The  `<<`, `<=>` and `>>` is used when you want to navigate any relationships.
 The other operators and method allows you to specify which relationship(s) to navigate.
 
 Before reading this page please read about how to specify relationship patterns, nodes and variables here: [[Neo4j::Cypher-Start]]
 See [[Neo4j::Cypher-Return]] how to specify which value or values should be returned from a match.
 
+### Return Values
+
+One difference between using the `outgoing` method and the `>` operator is that the `outgoing` method will return the end node and the operator (<,>, etc...) will return the path.
+
+Example, return the path from node 3 navigating outgoing relationship of type friends
+
+```ruby
+node(3) > :friends > node
+```
+
+Generates: START v1=node(3) MATCH v3 = (v1)-[:\`friends\`]->(v2) RETURN v3
+
+Example, return the end node navigating from node 3 outgoing relationship of type friends.
+
+```
+node(3).outgoing(:friends)
+```
+
+Generates: START v1=node(3) MATCH (v1)-[:\`friends\`]->(v2) RETURN v2
+
 ### Related nodes, <=>
 
 The method `<=>` will generate a pattern match without regard to type or direction.
 
-Example:
+Example, return all incoming and outgoing paths from node 2.
 
 ```ruby
-node(3) <=> :x
+node(3) <=> node
 ```
 
-Generates the following strings: `START v1=node(3) MATCH v2 = (v1)--(x) RETURN v2`
+Generates the following strings: `START v1=node(3) MATCH v3 = (v1)--(v2) RETURN v3`
 
 ### Unknown Type, Outgoing Node, >>
 
@@ -58,15 +78,13 @@ node(3) - ':knows|friends' - :foo
 
 ### Outgoing of a Type, >
 
-Example, find all incoming relationship of type `friends` to a node and return the end node.
-
+Example, find all outgoing nodes navigating relationships of type `friends`:
 
 ```ruby
 node(3) > :friends > node(:x).ret
 ```
 
 Will generate: `START v1=node(3) MATCH (v1)-[:`friends`]->(x) RETURN x`
-
 
 ### Incoming of a Type, <
 
@@ -77,7 +95,6 @@ node(3) < rel(':friends') < node
 ```
 
 Will generate: `START v1=node(3) MATCH v3 = (v1)<-[:friends]-(v2) RETURN v3`
-
 
 ### #outgoing, #incoming and #both
 
@@ -262,6 +279,5 @@ ret(:a, :b, :c, (node(3).as(:a) > ':KNOWS*0..1' > :b).length, (node(:b) > ':BLOC
 ```
 
 Is same as `START a=node(3) MATCH v1 = (a)-[:KNOWS*0..1]->(b),v2 = (b)-[:BLOCKS*0..1]->(c) RETURN a,b,c,length(v1),length(v2)`
-
 
 
