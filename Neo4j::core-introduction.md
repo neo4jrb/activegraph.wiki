@@ -11,3 +11,7 @@ This gem is only a thin JRuby wrapper around the Neo4j Java API. It does not wra
 
 ## Content
 
+* [[Introduction|Neo4j::Wrapper-Introduction]]
+* [[Find : Lucene|Neo4j::Wrapper-Lucene]]
+* [[Find : Rules&Cypher|Neo4j::Wrapper-Rules-and-Functions]]
+* [[Multitenancy]]
