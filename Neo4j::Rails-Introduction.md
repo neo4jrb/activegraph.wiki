@@ -1,8 +1,14 @@
-The neo4j gem contains two Rails Active Model complient classes: `Neo4j::Rails::Model` and `Neo4j::Rails::Relationship`.
+## API
+
+The neo4j gem contains two Rails Active Model complient classes:
+
+* [Neo4j::Rails::Model](http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Model)
+* [Neo4j::Rails::Relationship](http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Relationships)
+
 They also implements a small subset of the Active Record API.
 The neo4j gem uses the `neo4j-core`, `neo4j-wrapper` and the `neo4j-cypher` gems.
 
-### Links
+## Links
 
 * [[Using Neo4j with Rails|http://geekmonkey.org/articles/25-using-neo4j-with-rails-3-2]]
 * [[Neo4j.rb Overview|http://www.jayway.com/2012/05/07/neo4j-rb-2-0-an-overview/]] 
