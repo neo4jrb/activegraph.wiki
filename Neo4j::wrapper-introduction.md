@@ -2,22 +2,18 @@ You can use the neo4j-wrapper gem when you don't need rails but still need a map
 
 ## API
 
-The neo4j-wrapper gem defines to mixins:
+The neo4j-wrapper gem defines these mixins:
 
 * [Neo4j::NodeMixin](http://rdoc.info/github/andreasronge/neo4j-wrapper/Neo4j/NodeMixin) 
 * [Neo4j::RelationshipMixin](http://rdoc.info/github/andreasronge/neo4j-wrapper/Neo4j/RelationshipMixin)
 
-## Mapping Nodes/Relationships to Ruby Classes
-
-There is a complete example [here](http://github.com/andreasronge/neo4j/tree/master/example/simple/)
-
 ## Creating a Model
 
-The following example specifies how to map a Neo4j node to a Ruby Person instance.
+The following example shows how to map a Neo4j node to a Ruby Person instance.
 
 ```ruby
 require "rubygems"
-require "neo4j"
+require "neo4j-wrapper"
 
 class Person
   include Neo4j::NodeMixin
@@ -78,7 +74,6 @@ Example:
 ```
 
 So, why declare properties in the class at all?  By declaring a property in the class, you get the sexy dot notation. Also, when using Neo4j.rb from Ruby on Rails you sometimes need to declare properties on your models to get  *accepts_nested_attributes_for* and *ActiveModel::MassAssignmentSecurity* working.
-It is not required to declare an property in order to use an index on that property (as in Neo4j.rb version <= 0.4.6).
 
 ### Properties as a hash
 
@@ -248,3 +243,8 @@ puts "Person #{person.name} employed by #{company[:name]}"
 # navigate the outgoing relationship:
 company.employees.each {|x| puts x.name}
 ```
+
+### Other Examples
+
+There is a complete example [here](http://github.com/andreasronge/neo4j/tree/master/example/simple/)
+
