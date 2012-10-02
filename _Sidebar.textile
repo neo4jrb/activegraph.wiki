@@ -15,7 +15,7 @@ h1. Neo4j::Wrapper
 * [[Multitenancy]]
 
 h1. Neo4j::Core
-* [[Neo4j::Core Introduction|Neo4j::Core-Introduction]] 
+* [[Introduction|Neo4j::Core-Introduction]] 
 * [[Node, Properties & Relationships|Neo4j::Core-Nodes-Properties-Relationships]] 
 * [[Find : Traverse|Neo4j::Core-Traverse]] 
 * [[Find : Cypher|Neo4j::Core-Cypher]] 
