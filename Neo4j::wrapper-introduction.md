@@ -169,26 +169,26 @@ lucas.outgoing("Movie#directed").should include(star_wars_3, star_wars_4)
 star_wars_3.incoming("Movie#directed").should include(lucas)
 ```
 
-h3. Finding Nodes and Queries
+### Finding Nodes and Queries
 
 There are three ways of finding/querying nodes in Neo4j: 
-# by traversing the graph
-# by using Lucene queries
-# using the unique neo4j id (Neo4j::NodeMixin#neo_id).
-# Using Cypher
+* by traversing the graph
+* by using Lucene queries
+* using the unique neo4j id (Neo4j::NodeMixin#neo_id).
+* Using Cypher
 
 When doing a traversal one starts from a node and traverses one or more relationships (one or more levels deep).
 This start node can be either the reference node which is always found (Neo4j#ref_node) or by finding a start
 node from a Lucene query.
 
-h3. How do I sort the traversal result ?
+### How do I sort the traversal result ?
 
-# Using the @Enumerable#sort_by@ 
-# Using lucene, see "Indexing and Quering with Lucene":lucene.html
-# Using @Neo4j::NodeMixin#has_list@, see above
-# Implement your own "indexing" tree in neo4j
+* Using the @Enumerable#sort_by@ 
+* Using lucene, see "Indexing and Quering with Lucene":lucene.html
+* Using @Neo4j::NodeMixin#has_list@, see above
+* Implement your own "indexing" tree in neo4j
 
-h3. Inheritance
+## Inheritance
 
 It works as expected, example:
 
