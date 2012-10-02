@@ -2,13 +2,14 @@ Neo4j.rb (@neo4j@ gem) is a JRuby wrapper for the [[Neo4j|http://neo4j.org]] gra
 
 The @neo4j@ gem makes it possible to use neo4j from Rails. The @neo4j@ gem has dependencies to three other neo4j gems: @neo4j-core@, @neo4j-wrapper@ and @neo4j-cypher@
 
-## Content
+h2. Content
+
 * [[neo4j|Neo4j::Rails-Introduction]] - Neo4j Rails Introduction
 * [[neo4j-wrapper|Neo4j::Wrapper-Introduction]] - mapping ruby classes to neo4j.
 * [[neo4j-core|Neo4j::Core-Introduction]] - wrapping the Neo4j Java API in a rubyish API.
 * [[Introduction|Neo4j::Cypher]] - A DSL for the Cypher Query language
 
-## Why ?
+h2. Why ?
 
 * Whiteboard friendly -  you use the language of graph (node, properties and relationship) to describe your domain as you already do on the whiteboard.
 * Seamless integration with Ruby on Rails:
