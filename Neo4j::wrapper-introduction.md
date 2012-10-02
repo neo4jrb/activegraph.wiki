@@ -1,4 +1,9 @@
-The neo4j-wrapper gem defines to mixin [Neo4j::NodeMixin](http://rdoc.info/github/andreasronge/neo4j-wrapper/Neo4j/NodeMixin) and [Neo4j::RelationshipMixin](http://rdoc.info/github/andreasronge/neo4j-wrapper/Neo4j/RelationshipMixin)
+## API
+
+The neo4j-wrapper gem defines to mixins:
+
+* [Neo4j::NodeMixin](http://rdoc.info/github/andreasronge/neo4j-wrapper/Neo4j/NodeMixin) 
+* [Neo4j::RelationshipMixin](http://rdoc.info/github/andreasronge/neo4j-wrapper/Neo4j/RelationshipMixin)
 
 ## Mapping Nodes/Relationships to Ruby Classes
 
