@@ -20,6 +20,8 @@ end
 
 The @find@ and @all@ methods use the model's Lucene index to search for either one or a set of nodes respectively. Make sure to index the properties that you'll query on.
 
+*Notice 2* If you don't declare the index it will try to use cypher to perform the query (this since neo4j version 2.2)
+
 Another example:
 
 ```ruby
