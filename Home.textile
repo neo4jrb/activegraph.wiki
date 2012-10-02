@@ -4,10 +4,10 @@ The @neo4j@ gem makes it possible to use neo4j from Rails. The @neo4j@ gem has d
 
 h2. Content
 
-* [[neo4j|Neo4j::Rails-Introduction]] - Neo4j Rails Introduction
-* [[neo4j-wrapper|Neo4j::Wrapper-Introduction]] - mapping ruby classes to neo4j.
-* [[neo4j-core|Neo4j::Core-Introduction]] - wrapping the Neo4j Java API in a rubyish API.
-* [[Introduction|Neo4j::Cypher]] - A DSL for the Cypher Query language
+* [[neo4j|Neo4j::Rails-Introduction]] - Using neo4j together with Rails
+* [[neo4j-wrapper|Neo4j::Wrapper-Introduction]] - Mapping ruby classes to neo4j (without rails)
+* [[neo4j-core|Neo4j::Core-Introduction]] - Working with the Neo4j Java API but in a nicer Ruby API.
+* [[neo4j-cypher|Neo4j::Cypher]] - Querying the database use a Ruby DSL
 
 h2. Why ?
 
