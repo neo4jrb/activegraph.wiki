@@ -1,3 +1,5 @@
+You can use the neo4j-wrapper gem when you don't need rails but still need a mapping to Ruby classes for Neo4j nodes and relationships. The neo4j-wrapper is included in the neo4j gem.
+
 ## API
 
 The neo4j-wrapper gem defines to mixins:
