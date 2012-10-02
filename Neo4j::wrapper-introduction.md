@@ -4,7 +4,7 @@ The neo4j-wrapper gem defines to mixin [Neo4j::NodeMixin](http://rdoc.info/githu
 
 There is a complete example [here](http://github.com/andreasronge/neo4j/tree/master/example/simple/)
 
-h3. Creating a Model
+## Creating a Model
 
 The following example specifies how to map a Neo4j node to a Ruby Person instance.
 
@@ -36,7 +36,7 @@ the Neo4j node space and be retrieved/queried by traversing the node space or pe
 
 A Lucene index will be updated when the name or salary property changes.
 
-h3. Creating a node
+## Creating a node
 
 Creating a Person node instance
 
@@ -44,7 +44,7 @@ Creating a Person node instance
   person = Person.new
 ```
 
-h3. Properties
+## Properties
 
 Setting a property:
 
