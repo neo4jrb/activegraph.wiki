@@ -14,7 +14,7 @@ Cypher queries can be executed directly from the `Neo4j.query` and `Neo4j._query
 Using Strings:
 ```ruby
 q = Neo4j._query("START n=node(42) RETURN n")
-q.first(:n) #=> the @node
+q.first[:n] #=> the @node
 q.columns.first => :n
 ```
 
@@ -22,8 +22,8 @@ Using the DSL:
 
 ```ruby
 q = Neo4j.query{ node(42) }
-q.first(:n) #=> the @node
-q.columns.first => :n
+q.columns.first => :v2 # which identifier did the DSL use ?
+q.first[:v2] #=> the @node
 ```
 
 ## Return Values
