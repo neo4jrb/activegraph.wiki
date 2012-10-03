@@ -101,3 +101,13 @@ Neo4j.query { a=node(3); b = node(2); ret a[:age], b[:age], (a[:age] - b[:age]).
 # instead or ret you can simply return an array
 ```
 
+### The IN operator.
+
+To check if an element exists in a collection, you can use the IN operator.
+Example:
+
+```ruby
+node(3, 1, 2)[:name].in?(["Peter", "Tobias"])
+```
+
+Generates `START v1=node(3,1,2) WHERE (v1.name IN ["Peter","Tobias"]) RETURN v1`
