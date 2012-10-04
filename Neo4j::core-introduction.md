@@ -31,7 +31,14 @@ end
 Neo4j.ref_node.outgoing(:people).count # => 2 
 Neo4j.ref_node.outgoing(:people).find{|n| n[:name] == 'andreas'}.props #  => {"_neo_id"=>7, "name"=>"andreas"}
 
-# Cypher, check the cypher DSL docs
-Neo4j.query(Neo4j.ref_node) {|ref_node| ref_node.outgoing(:people)[:name] == 'andreas'}.columns # => [:v1] 
-Neo4j.query(Neo4j.ref_node) {|ref_node| ref_node.outgoing(:people)[:name] == 'andreas'}.first[:v1].props # =>{"_neo_id"=>7, "name"=>"andreas"} 
+# The same in Cypher, check the cypher DSL docs !
+
+# the following line returns  2
+Neo4j.query(Neo4j.ref_node) {|ref_node| ref_node.outgoing(:people).count.as(:nbr_people)}.first[:nbr_people]  
+
+# The following line returns [:v1] 
+Neo4j.query(Neo4j.ref_node) {|ref_node| ref_node.outgoing(:people)[:name] == 'andreas'}.columns 
+
+# The following line returns {"_neo_id"=>7, "name"=>"andreas"}
+Neo4j.query(Neo4j.ref_node) {|ref_node| ref_node.outgoing(:people)[:name] == 'andreas'}.first[:v1].props
 ```
