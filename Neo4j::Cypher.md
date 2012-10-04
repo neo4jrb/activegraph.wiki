@@ -2,8 +2,7 @@
 
 
 The neo4j-cypher gem makes it possible to generate Cypher query strings from Ruby DSLs.
-The cypher language is described here: [[Neo4j Cypher Documentation|http://docs.neo4j.org/chunked/snapshot/cypher-query-lang.html]]
-See the RSpecs for more examples [[here|http://github.com/andreasronge/neo4j-cypher/tree/master/spec]] or the [[Neo4j Cypher DSL blog|http://www.jayway.com/2012/10/04/the-cypher-ruby-dsl-for-the-neo4j-graph-database/]]
+The cypher language is described here: [[Neo4j Cypher Documentation|http://docs.neo4j.org/chunked/snapshot/cypher-query-lang.html]]. See the RSpecs for more examples [[here|http://github.com/andreasronge/neo4j-cypher/tree/master/spec]] or the [[Neo4j Cypher DSL blog|http://www.jayway.com/2012/10/04/the-cypher-ruby-dsl-for-the-neo4j-graph-database/]]
 
 ## Why ?
 
