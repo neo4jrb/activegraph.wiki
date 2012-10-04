@@ -42,3 +42,12 @@ Neo4j.query(Neo4j.ref_node) {|ref_node| ref_node.outgoing(:people)[:name] == 'an
 # The following line returns {"_neo_id"=>7, "name"=>"andreas"}
 Neo4j.query(Neo4j.ref_node) {|ref_node| ref_node.outgoing(:people)[:name] == 'andreas'}.first[:v1].props
 ```
+
+## Installation
+
+```
+rvm use jruby-1.7.0.RC1
+gem install neo4j-core
+```
+
+It only works with JRuby !
