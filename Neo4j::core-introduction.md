@@ -15,3 +15,23 @@ This gem is only a thin JRuby wrapper around the Neo4j Java API. It does not wra
 * [[Find : Lucene|Neo4j::Wrapper-Lucene]]
 * [[Find : Rules&Cypher|Neo4j::Wrapper-Rules-and-Functions]]
 * [[Multitenancy]]
+
+## Example
+
+```ruby
+require 'neo4j-core'
+Neo4j::Transaction.run do
+  andreas = Neo4j::Node.new(:name => 'andreas')
+  peter = Neo4j::Node.new(:name => 'peter')
+  Neo4j::Relationship.new(:friends, andreas, peter, :since => 2008)
+  Neo4j.ref_node.outgoing(:people) << andreas << peter
+end
+
+# Traversal API and Ruby Enumerable
+Neo4j.ref_node.outgoing(:people).count # => 2 
+Neo4j.ref_node.outgoing(:people).find{|n| n[:name] == 'andreas'}.props #  => {"_neo_id"=>7, "name"=>"andreas"}
+
+# Cypher, check the cypher DSL docs
+Neo4j.query(Neo4j.ref_node) {|ref_node| ref_node.outgoing(:people)[:name] == 'andreas'}.columns # => [:v1] 
+Neo4j.query(Neo4j.ref_node) {|ref_node| ref_node.outgoing(:people)[:name] == 'andreas'}.first[:v1].props # =>{"_neo_id"=>7, "name"=>"andreas"} 
+```
