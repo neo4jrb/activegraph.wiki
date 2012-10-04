@@ -1,4 +1,4 @@
-You can use the neo4j-wrapper gem when you don't need rails but still need a mapping to Ruby classes for Neo4j nodes and relationships. The neo4j-wrapper is included in the neo4j gem.
+You can use the neo4j-wrapper gem when you don't need rails but still need a mapping to Ruby classes for Neo4j nodes and relationships. The neo4j-wrapper is included in the neo4j gem but can also be used standalone, check the [github project](https://github.com/andreasronge/neo4j-wrapper).
 
 ## API
 
@@ -247,4 +247,3 @@ company.employees.each {|x| puts x.name}
 ### Other Examples
 
 There is a complete example [here](http://github.com/andreasronge/neo4j/tree/master/example/simple/)
-
