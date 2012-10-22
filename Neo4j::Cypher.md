@@ -26,7 +26,7 @@ Why should I write my queries using the neo4j-cypher DSL instead of using origin
 
 ### Why is the neo4j-cypher DSL more readable ?
 
-For example: Find my friends I got 1994 using the original cypher language:
+For example: Find my friends I got since 1994 using the original cypher language:
 
 ```
   START me=node(1) 
