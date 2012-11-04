@@ -32,7 +32,7 @@ This is currently not released yet (use latest source from Github).
 h4. Deployment
 
 * Installing JRuby - see "RVM":http://rvm.beginrescueend.com/
-* "Tomcat/Trinidad":https://github.com/calavera/trinidad
+* "Tomcat/Trinidad":https://github.com/trinidad/trinidad
 * "TorqueBox"
 * "Glassfish App Server":http://www.scottlowe.eu/deploying-rails-3-with-jruby-15-daemonized-gl
 
