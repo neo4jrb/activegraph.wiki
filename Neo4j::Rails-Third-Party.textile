@@ -35,7 +35,7 @@ Neo4j::Rails::Model.send(:include, ActiveModel::SerializerSupport)
 Neo4j::Rails::Relationships::NodesDSL.delegate(:active_model_serializer, to: :to_a)
 ```
 
-see "git hub issue 227":https://github.com/andreasronge/neo4j/issues/227
+see "github issue 227":https://github.com/andreasronge/neo4j/issues/227
 
 h4. Neo4j Helper
 
