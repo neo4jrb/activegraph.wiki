@@ -25,6 +25,18 @@ h4. CanCan alternative
 
 see "allowy":https://github.com/dnagir/allowy
 
+h4. active_model_serializers
+
+The active model serializer can be used to serialise objects for an HTTP API.
+To get the basic support added the following to an initialiser in my Rails app:
+
+@
+Neo4j::Rails::Model.send(:include, ActiveModel::SerializerSupport)
+Neo4j::Rails::Relationships::NodesDSL.delegate(:active_model_serializer, to: :to_a)
+@
+
+see "git hub issue 227":https://github.com/andreasronge/neo4j/issues/227
+
 h4. Neo4j Helper
 
 see "neo4j_helper":http://github.com/pehrlich/neo4j_helper
