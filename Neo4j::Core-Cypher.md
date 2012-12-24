@@ -22,7 +22,7 @@ Using the DSL:
 
 ```ruby
 q = Neo4j.query{ node(42) }
-q.columns.first => :v2 # which identifier did the DSL use ?
+q.columns.first #=> :v2 # which identifier did the DSL use ?
 q.first[:v2] #=> the @node
 ```
 
