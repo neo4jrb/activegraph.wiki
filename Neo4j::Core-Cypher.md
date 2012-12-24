@@ -15,7 +15,7 @@ Using Strings:
 ```ruby
 q = Neo4j._query("START n=node(42) RETURN n")
 q.first[:n] #=> the @node
-q.columns.first => :n
+q.columns.first #=> :n
 ```
 
 Using the DSL:
