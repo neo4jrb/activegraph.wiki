@@ -81,19 +81,16 @@ See the example - https://github.com/andreasronge/neo4j/tree/master/example/ha-c
 Example of a config/application.rb file:
 
 <pre>
-config.neo4j['ha.db']=true
+config.neo4j['enable_ha']=true
 config.neo4j['ha.server_id']=1
 config.neo4j['ha.server'] = 'localhost:6001'
 config.neo4j['ha.coordinators] = 'localhost:2181,localhost:2182,localhost:2183'
-</pre>
-
-Then add the correct jar files to the lib folder (when using a servlet container):
-<pre>
-cd YOUR_RAILS_ROOT
-neo4j-jars enterprise
+config.neo4j['ha.cluster_server'] = 'localhost:2181'
 </pre>
 
 Add the neo4j-advanced and neo4j-enterprise gems to your Gemfile.
+
+Require the 'neo4j-enterprise' and 'neo4j-advanced' gem in the config/application.rb file.
 
 Notice, if you are trying to create a new HA database you need to set the
 configuration option `keep_logical_logs=true` and then create a transaction on the master, or copy the complete database to the new HA instance (I think ...). Make sure the nioneo_logical.log.vXX files are available on the server db.
