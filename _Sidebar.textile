@@ -7,6 +7,7 @@ h1. Neo4j::Rails
 * [[Third Party Gems & extensions|Neo4j::Rails-Third-Party]]
 * [[Scaffolding & Generators|Neo4j::Rails-Scaffolds-&-Generators]]
 * [[HA Cluster|Neo4j::Ha-Cluster]]
+
 h1. Neo4j::Wrapper
 
 * [[Introduction|Neo4j::Wrapper-Introduction]]
