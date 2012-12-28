@@ -2,7 +2,7 @@ Neo4j.rb (@neo4j@ gem) is a JRuby wrapper for the [[Neo4j|http://neo4j.org]] gra
 
 The @neo4j@ gem makes it possible to use neo4j from Rails. The @neo4j@ gem has dependencies to three other neo4j gems: @neo4j-core@, @neo4j-wrapper@ and @neo4j-cypher@
 
-It uses Neo4j Version 1.8.
+It (from version 2.2.3) uses Neo4j version 1.8.1 or >=1.9.M03
 
 h2. Content
 
