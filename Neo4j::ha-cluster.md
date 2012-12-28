@@ -33,7 +33,7 @@ This works in neo4j version 2.2.3
 
 Follow the instruction above for using rails console with write support.
 
-* Download the neo4j-enterprise from [[here|http://www.neo4j.org/install]].
+* Download the neo4j-enterprise from [[here|http://www.neo4j.org/install]] (version >= 1.9.M03)
 * Unpack the file.
 * Edit the `conf/neo4j.properties` file 
 ```
