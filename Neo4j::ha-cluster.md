@@ -8,3 +8,5 @@ The Neo4j HA Cluster can also be useful as a development tool. By using HA clust
 ## Using the Neo4j Server Admin 
 
 Follow the instruction above for using rails console with write support.
+
+* Download the neo4j-enterprise from [[here|http://www.neo4j.org/install]]
