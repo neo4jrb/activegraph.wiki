@@ -39,4 +39,4 @@ Example of creating an Neo4j Application from scratch:
 
 The -O flag above means that it will skip active record.
 
-See [Neo4j::Rails-Config] how to use rails console with write support.
+See [[Neo4j::Rails-Config]] how to use rails console with write support.
