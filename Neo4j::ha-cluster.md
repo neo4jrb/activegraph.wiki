@@ -8,6 +8,8 @@ Notice, there is no need to install the neo4j server in order to run a Neo4j(.rb
 More info: [[Neo4j HA documentation|http://docs.neo4j.org/chunked/1.9.M03/ha.html]] and [[HA Cluster|Neo4j::Rails-Config]] for example of Neo4j::Config configuration.
 Also check the license for neo4j-enterprise (different to neo4j-community).
 
+Make sure you are using neo4j.rb version >= 2.2.3
+
 ## Rails Console with Write Support
 
 The rails console will start up in read-only mode if you already have a running rails application since Neo4j does not allow write access to the database from several processes.
