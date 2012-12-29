@@ -55,6 +55,7 @@ Notice its possible to use both the rails console using Neo4j HA and at the same
 
 ## A complete example
 
+### Generate a normal Rails Application
 * Generate a new normal Rails Application
 ```
 rvm jruby # make sure you are using JRuby
@@ -63,12 +64,16 @@ rails new myapp -m http://andreasronge.github.com/neo4j/rails.rb -O
 cd myapp
 ```
 
+### Update Gem Dependencies
+
 * Edit the Gemfile (add neo4j-community, neo4j-advanced and neo4j-enterprise) see above or [[Gemfile|https://gist.github.com/4407344#file-gemfile]]
 
 * Download and resolve gem dependencies
 ```
 bundle update
 ```
+
+### Scaffold a Rails User
 
 * Generate model,view controller for User
 ```
@@ -81,9 +86,11 @@ rails s
 ```
 And open a browser [[http://localhost:3000/users]]. If you open a rails console you will only have read only support, since only one process can access the database at the time. As a workaround you can use a HA Cluster instead.
 
+### Configure HA Cluster
+
 * Stop the rails server (Control C)
 
-* Edit two lines in the `config/application.rb', see above or [[this|https://gist.github.com/4407344#file-application-rb]] 
+* Edit two lines in the `config/application.rb`, see above or [[this|https://gist.github.com/4407344#file-application-rb]] 
 
 * Start rails again, `rails s`
 
@@ -94,5 +101,10 @@ And open a browser [[http://localhost:3000/users]]. If you open a rails console 
 ** Check that it replicates to the Rails console database, `User.all.count`
 ** Create a User in the Rails console, `User.create(:name => 'kalle', :email=>'a@b.se')`
 
+### Visualize DB with Neo4j Server
+
+* Next, step, download the Neo4j Server so that we can visualize the graph database.
+
+* TODO
 
 
