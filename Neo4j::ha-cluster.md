@@ -75,3 +75,9 @@ bundle
 rails generate scaffold User name:string email:string
 ```
 
+* You have just create a normal Rails application but using Neo4j as database, 
+```
+rails s
+```
+And open a browser [[http://localhost:3000/users]]
+
