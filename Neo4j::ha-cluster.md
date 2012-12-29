@@ -52,3 +52,26 @@ org.neo4j.server.database.mode=HA
 ```
 
 Notice its possible to use both the rails console using Neo4j HA and at the same time use the Neo4j Server UI using Neo4j HA.
+
+## A complete example
+
+* Generate a new normal Rails Application
+```
+rvm jruby # make sure you are using JRuby
+gem install rails
+rails new myapp -m http://andreasronge.github.com/neo4j/rails.rb -O
+cd myapp
+```
+
+* Edit the Gemfile (add neo4j-community, neo4j-advanced and neo4j-enterprise) see [[Gemfile|https://gist.github.com/4407344#file-gemfile]]
+
+* Download the dependencies
+```
+bundle
+```
+
+* Generate model,view controller for User
+```
+rails generate scaffold User name:string email:string
+```
+
