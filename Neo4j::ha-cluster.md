@@ -63,11 +63,11 @@ rails new myapp -m http://andreasronge.github.com/neo4j/rails.rb -O
 cd myapp
 ```
 
-* Edit the Gemfile (add neo4j-community, neo4j-advanced and neo4j-enterprise) see [[Gemfile|https://gist.github.com/4407344#file-gemfile]]
+* Edit the Gemfile (add neo4j-community, neo4j-advanced and neo4j-enterprise) see above or [[Gemfile|https://gist.github.com/4407344#file-gemfile]]
 
 * Download and resolve gem dependencies
 ```
-bundle
+bundle update
 ```
 
 * Generate model,view controller for User
@@ -79,5 +79,20 @@ rails generate scaffold User name:string email:string
 ```
 rails s
 ```
-And open a browser [[http://localhost:3000/users]]
+And open a browser [[http://localhost:3000/users]]. If you open a rails console you will only have read only support, since only one process can access the database at the time. As a workaround you can use a HA Cluster instead.
+
+* Stop the rails server (Control C)
+
+* Edit two lines in the `config/application.rb', see above or [[this|https://gist.github.com/4407344#file-application-rb]] 
+
+* Start rails again, `rails s`
+
+* Start a Rails console in another terminal window `rails console`
+
+* Test it, for example:
+** Create a user in the browser.
+** Check that it replicates to the Rails console database, `User.all.count`
+** Create a User in the Rails console, `User.create(:name => 'kalle', :email=>'a@b.se')`
+
+
 
