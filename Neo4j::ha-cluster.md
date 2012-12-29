@@ -65,7 +65,7 @@ cd myapp
 
 * Edit the Gemfile (add neo4j-community, neo4j-advanced and neo4j-enterprise) see [[Gemfile|https://gist.github.com/4407344#file-gemfile]]
 
-* Download the dependencies
+* Download and resolve gem dependencies
 ```
 bundle
 ```
