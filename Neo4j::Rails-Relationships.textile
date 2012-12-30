@@ -35,6 +35,7 @@ The @has_one@ and @has_n@ method also generate accessors for getting the relatio
 m = Member.find(42)
 m.posts_rels.to_a #=> an array of all type Neo4j::Rails::Relationship (or subclass of that).
 m.avatar_rel #=> an object of  type Neo4j::Rails::Relationship (or subclass of that).
+m.avatar_rel.rel_type #=> returns a symbol of the relationship type
 ```
 
 You can also access any relationship using the rels and rel method, see [[Neo4j::Core-Nodes-Properties-Relationships]]
