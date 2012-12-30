@@ -53,7 +53,7 @@ org.neo4j.server.database.mode=HA
 
 Notice its possible to use both the rails console using Neo4j HA and at the same time use the Neo4j Server UI using Neo4j HA.
 
-## A complete example
+## A Complete Example
 
 ### Generate a normal Rails Application
 * Generate a new normal Rails Application
@@ -103,8 +103,8 @@ And open a browser [[http://localhost:3000/users]]. If you open a rails console 
 
 ### Visualize DB with Neo4j Server
 
-* Next, step, download the Neo4j Server so that we can visualize the graph database.
+See above which lines in the neo4j server configuration you need to edit or here are the complete configuration files:
 
-* TODO
-
+* [[neo4j.properties|https://gist.github.com/4407344#file-neo4j-properties]]
+* [[neo4j-server.properties|https://gist.github.com/4407344#file-neo4j-server-properties]]
 
