@@ -61,6 +61,15 @@ Neo4j::Relationship.new(:friends, start_node, end_node)
 start_node.outgoing(:friends) << end_node
 ```
 
+Declared relationships can be used here as well:
+```ruby
+  Neo4j::Relationship.new(User.friends, start_node, end_node)
+  # which is same as:
+  start_node.friends << end_node
+  # User.friends has a relationship type of :'User#friends'
+```
+
+
 h3. Finding Relationships & Nodes
 
 Example of getting relationships.
