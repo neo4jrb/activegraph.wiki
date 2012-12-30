@@ -51,6 +51,8 @@ ha.pull_interval=1
 org.neo4j.server.database.mode=HA
 ```
 
+* Start the server, `bin/neo4j start`
+
 Notice its possible to use both the rails console using Neo4j HA and at the same time use the Neo4j Server UI using Neo4j HA.
 
 ## A Complete Example
