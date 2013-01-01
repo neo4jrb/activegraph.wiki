@@ -57,6 +57,8 @@ Notice its possible to use both the rails console using Neo4j HA and at the same
 
 ## A Complete Example
 
+See [[screencast|http://youtu.be/PblrbrT5JNY]] or follow the instructions below.
+
 ### Generate a normal Rails Application
 * Generate a new normal Rails Application
 ```
@@ -109,4 +111,3 @@ See above which lines in the neo4j server configuration you need to edit or here
 
 * [[neo4j.properties|https://gist.github.com/4407344#file-neo4j-properties]]
 * [[neo4j-server.properties|https://gist.github.com/4407344#file-neo4j-server-properties]]
-
