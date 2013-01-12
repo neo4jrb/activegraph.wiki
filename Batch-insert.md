@@ -1,13 +1,13 @@
 The Neo4j batch inserter Java API is not wrapped in a Ruby API (it was supported in 1.x version of neo4j.rb).
 
-I would suggest instead using only Neo4j::Core (neo4j-core gem) and make sure you only commit after each 1000-3000 write operation.
+I would suggest first try without the batch inserter api and make sure you only commit after each 1000-3000 write operation.
 
 Here is an helper class <https://gist.github.com/4516914>.
 
 Example of usage
 ```ruby
 t = TransactionalExec.new(1000) do |data|
-   Neo4j::Node.new(data) # or use your model classes (the Neo4j::Rails::Model)
+   Neo4j::Node.new(data) # or use your model classes (the Neo4j::Rails::Model) which might be slower
 end
 
 t.execute([{:name => 'a'}, {:name => 'b'}]
