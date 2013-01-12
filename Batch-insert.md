@@ -9,7 +9,6 @@ Example of usage
 t = TransactionalExec.new(1000) do |data|
    Neo4j::Node.new(data) # or use your model classes (the Neo4j::Rails::Model)
 end
-```
 
 t.execute([{:name => 'a'}, {:name => 'b'}]
 ```
