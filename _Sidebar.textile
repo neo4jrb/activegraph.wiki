@@ -33,3 +33,4 @@ h1. Neo4j::Cypher
 h1. Other
 * [[FAQ, Config, etc ...|Neo4j::Rails-Config]]
 * [[Upgrading]]
+* [[Batch Insert]]
