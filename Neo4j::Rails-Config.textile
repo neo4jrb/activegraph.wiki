@@ -67,7 +67,7 @@ Example of a config/application.rb file:
 config.neo4j['enable_ha']=true
 config.neo4j['ha.server_id']=1
 config.neo4j['ha.server'] = 'localhost:6001'
-config.neo4j['ha.coordinators] = 'localhost:2181,localhost:2182,localhost:2183'
+config.neo4j['ha.coordinators'] = 'localhost:2181,localhost:2182,localhost:2183'
 config.neo4j['ha.cluster_server'] = 'localhost:2181'
 </pre>
 
