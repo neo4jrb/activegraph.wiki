@@ -1,6 +1,6 @@
 ## API
 
-The neo4j gem contains two Rails Active Model complient classes:
+The neo4j gem contains two Rails Active Model compliant classes:
 
 * [Neo4j::Rails::Model](http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Model)
 * [Neo4j::Rails::Relationship](http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Relationships)
