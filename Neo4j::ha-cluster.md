@@ -111,3 +111,7 @@ See above which lines in the neo4j server configuration you need to edit or here
 
 * [[neo4j.properties|https://gist.github.com/4407344#file-neo4j-properties]]
 * [[neo4j-server.properties|https://gist.github.com/4407344#file-neo4j-server-properties]]
+
+## Issues
+
+* Ha Cluster and debug see [[GitHub Issue 240|https://github.com/andreasronge/neo4j/issues/240]]
