@@ -9,7 +9,7 @@ See https://github.com/andreasronge/devise-neo4j
 ("devise-neo4j gem":http://github.com/benjackson/devise-neo4j not updated yet to 2.0)
 Old example: "devise_example":http://github.com/andreasronge/devise_example
 
-From a user using device 2.2.x (see "issue 239":ehttps://github.com/andreasronge/neo4j/issues/239)
+From a user using device 2.2.x (see "issue 239":https://github.com/andreasronge/neo4j/issues/239)
 
 ```
 gem 'neo4j'
