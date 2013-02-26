@@ -9,6 +9,14 @@ See https://github.com/andreasronge/devise-neo4j
 ("devise-neo4j gem":http://github.com/benjackson/devise-neo4j not updated yet to 2.0)
 Old example: "devise_example":http://github.com/andreasronge/devise_example
 
+From a user using device 2.2.x (see "issue 239":ehttps://github.com/andreasronge/neo4j/issues/239)
+
+```
+gem 'neo4j'
+gem 'devise', '~> 2.2.0'
+gem 'devise-neo4j', :git => 'https://github.com/cfitz/devise-neo4j.git', :branch => 'devise2'
+```
+
 h4. carrierwave-neo4j
 
 See "http://github.com/reu/carrierwave-neo4j":https://github.com/reu/carrierwave-neo4j
