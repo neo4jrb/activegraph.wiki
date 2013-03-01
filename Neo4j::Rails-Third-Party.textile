@@ -48,3 +48,7 @@ see "github issue 227":https://github.com/andreasronge/neo4j/issues/227
 h4. Neo4j Helper
 
 see "neo4j_helper":http://github.com/pehrlich/neo4j_helper
+
+h2. Example Applications
+
+* "Facebook Demo":http://github.com/cfitz/neo4j-facebook-demo
