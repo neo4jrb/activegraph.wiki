@@ -79,7 +79,7 @@ IceCream.all('flavour: vanilla') #=> [vanilla_sugar, vanilla_waffle]
 IceCream.all('flavour: vanilla AND cone: sugar') #=> [vanilla_sugar]
 IceCream.all('flavour: chocolate') #=> []
 IceCream.all(:flavour => 'chocolate')
-IceCream.find(:all, :condition => {:flavour => 'chocolate'}, :sort => {:name => :asc})
+IceCream.find(:all, :conditions => {:flavour => 'chocolate'}, :sort => {:name => :asc})
 IceCream.find(:all, 'name: choclate').asc(:name)
 ```
 
