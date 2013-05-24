@@ -28,6 +28,6 @@ When used from rails the thread context variable Neo4j.threadlocal_ref_node is a
 
 Multitenency is supported for both Neo4j::NodeMixin and Neo4j::Rails::Model.
 
-For more information – "multitenancy-with-neo4jrb":http://blog.vivekprahlad.com/multitenancy-with-neo4jrb.
+For more information – "multitenancy-with-neo4jrb":http://web.archive.org/web/20130301113508/http://blog.vivekprahlad.com/multitenancy-with-neo4jrb.
 
 In Neo4j there is just one reference node. Neo4j.rb has support for having more than one reference node. Instead of returning the reference node from the Java API, neo4j.rb uses the thread local storage where the user can have his own node as a reference node. By doing that the lucene files will also be prefixed so that the lucene database is also split.
