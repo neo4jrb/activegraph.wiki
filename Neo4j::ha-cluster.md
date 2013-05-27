@@ -23,11 +23,11 @@ gem 'neo4j-community', '1.9.M03'
 gem 'neo4j-advanced', '1.9.M03'
 gem 'neo4j-enterprise', '1.9.M03'
 ```
-* in your application/config.rb, add
+* in your `config/application.rb`, add
 ```
 require 'neo4j/rails/ha_console/railtie' if Rails.env.development?
 ```
-* in config/application.rb : `config.neo4j.storage_path = ... unless Rails.env.development?` This is needed since the ha_console/railties will set the location of the database (rails console and rails server will have different databases which will be synchronized).
+* Modify/Add line: `config.neo4j.storage_path = ... unless Rails.env.development?` This is needed since the ha_console/railties will set the location of the database (rails console and rails server will have different databases which will be synchronized).
 
 This works in neo4j version 2.2.3
 
