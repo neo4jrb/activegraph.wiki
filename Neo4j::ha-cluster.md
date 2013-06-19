@@ -115,6 +115,4 @@ See above which lines in the neo4j server configuration you need to edit or here
 
 ## Issues
 
-Neo4j 1.9.M03 was the last version that would let a HA cluster start without a majority of the nodes in the cluster.
-Start the server (`Neo4j.start` or simply start using it) and load a page so that Neo4j starts. It will continue waiting until you also start the console and trigger Neo4j to start (SomeModel.first will work).
-
+Neo4j 1.9.M03 was the last version that would let a HA cluster start without a majority of the nodes in the cluster. This means that to use neo4j 1.9 (neo4j.rb 2.3.0)  you must start the server and load a page so that Neo4j starts. It will continue waiting until you also start the console and trigger Neo4j to start (e.g. Neo4j.start) see see https://github.com/andreasronge/neo4j/issues/258 
