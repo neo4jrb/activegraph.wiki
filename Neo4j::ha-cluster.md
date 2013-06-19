@@ -8,7 +8,7 @@ Notice, there is no need to install the neo4j server in order to run a Neo4j(.rb
 More info: [[Neo4j HA documentation|http://docs.neo4j.org/chunked/1.9.M03/ha.html]] and [[HA Cluster|Neo4j::Rails-Config]] for example of Neo4j::Config configuration.
 Also check the license for neo4j-enterprise (different to neo4j-community).
 
-Make sure you are using neo4j.rb version >= 2.2.3
+Make sure you are using neo4j.rb version >= 2.3.0
 
 ## Rails Console with Write Support
 
@@ -19,9 +19,9 @@ To enable write access from a rails console using Neo4j HA:
 
 * Add development dependencies to your Gemfile: `neo4j-advanced` and `neo4j-enterprise`, example:
 ```
-gem 'neo4j-community', '1.9.M03'
-gem 'neo4j-advanced', '1.9.M03'
-gem 'neo4j-enterprise', '1.9.M03'
+gem 'neo4j-community', '1.9'
+gem 'neo4j-advanced', '1.9'
+gem 'neo4j-enterprise', '1.9'
 ```
 * in your `config/application.rb`, add
 ```
@@ -29,7 +29,7 @@ require 'neo4j/rails/ha_console/railtie' if Rails.env.development?
 ```
 * Modify/Add line: `config.neo4j.storage_path = ... unless Rails.env.development?` This is needed since the ha_console/railties will set the location of the database (rails console and rails server will have different databases which will be synchronized).
 
-This works in neo4j version 2.2.3
+This works in neo4j version 2.3.0
 
 ## Using the Neo4j Server Admin 
 
@@ -99,6 +99,7 @@ And open a browser [[http://localhost:3000/users]]. If you open a rails console 
 * Start rails again, `rails s`
 
 * Start a Rails console in another terminal window `rails console`
+* Start neo4j, `Neo4j.start` see issue below.
 
 * Test it, for example:
 ** Create a user in the browser.
@@ -114,4 +115,6 @@ See above which lines in the neo4j server configuration you need to edit or here
 
 ## Issues
 
-* Ha Cluster and debug see [[GitHub Issue 240|https://github.com/andreasronge/neo4j/issues/240]]
+Neo4j 1.9.M03 was the last version that would let a HA cluster start without a majority of the nodes in the cluster.
+Start the server (`Neo4j.start` or simply start using it) and load a page so that Neo4j starts. It will continue waiting until you also start the console and trigger Neo4j to start (SomeModel.first will work).
+
