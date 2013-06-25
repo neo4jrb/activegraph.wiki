@@ -60,7 +60,7 @@ To only find the friends relationships between those nodes:
 p1.friends_rels.to_other(p3)
 
 # not using the has_n accessor
-a.rels(Person.friends).to_other(b)
+a.rels(:both, Person.friends).to_other(b)
 ```
 
 h3. Mapping Nodes and Relationships
