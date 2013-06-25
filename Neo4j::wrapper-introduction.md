@@ -101,7 +101,7 @@ Example:
 
 ```ruby
   person.outgoing(:best_friends) << other_node
-  person.rels(:best_friends).outgoing.first.end_node # => other_node (if there is only one relationship of type 'best_friends' on person)
+  person.rels(:outgoing, :best_friends).first.end_node # => other_node (if there is only one relationship of type 'best_friends' on person)
 ```
 
 ### Mapping -  one to many, many to many
