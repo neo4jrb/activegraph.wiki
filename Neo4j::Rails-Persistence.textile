@@ -244,16 +244,12 @@ h4. destroy and delete
 The destroy and delete method works like the Active Record methods.
 
 ```ruby
-rel = p1.rels(:friends).find{|rel| rel.end_node == p3}
-rel.destroy
+rel = p1.rels(:outgoing, :friends).find{|rel| rel.end_node == p3}
+rel.destroy  # destroys the friend relationship manually
 
-p1.friends.find(p2).delete
-```
+p1.friends.delete(p2)  # destroys the friend relationship
 
-You can also delete the relationship object like this.
-
-```ruby
-p1.friends.delete(p2)
+p1.friends.find(p2).delete  # deletes p2 and the friend relationship
 ```
 
 h4. delete_all and destroy_all
@@ -268,7 +264,7 @@ To destroy all relationships:
 
 ```ruby
 p1.rels.destroy_all
-p1.rels(:friends).delete_all # no callbacks, and only the friends relationships
+p1.rels(:both, :friends).delete_all # no callbacks, and only the friends relationships
 
 actor = Actor.create
 actor.acted_in << movie1
@@ -343,4 +339,3 @@ class UsersController < ApplicationController
     end
   end
 ```
-
