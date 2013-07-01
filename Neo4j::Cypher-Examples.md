@@ -71,7 +71,8 @@ node(2, 3, 4, 1)[:property?].count
 START v1=node(42)
 MATCH (v1)-[:`favorite`]->(stuff)<-[:`favorite`]-(person)
 WHERE not((v1)-[:`friend`]-(person))
-RETURN person.name,count(stuff) ORDER BY count(stuff) DESC
+RETURN person.name,count(stuff)
+ORDER BY count(stuff) DESC
 ```
 
 **Ruby**
@@ -123,7 +124,8 @@ Find places that are tagged with the same tags: Determine the tags for place x. 
 ```
 START place=node:node_auto_index(name = "CoffeeShop1")
 MATCH place-[:tagged]->tag<-[:tagged]-otherPlace
-RETURN otherPlace.name, collect(tag.name) ORDER By otherPlace.name desc
+RETURN otherPlace.name, collect(tag.name)
+ORDER By otherPlace.name desc
 ```
 
 **Ruby**
