@@ -27,6 +27,7 @@ gem 'neo4j-enterprise', '1.9'
 ```
 require 'neo4j/rails/ha_console/railtie' if Rails.env.development?
 ```
+**Note**: Due to the way Rails loads Railties, it currently isn't possible to put this into `development.rb`.
 * Modify/Add line: `config.neo4j.storage_path = ... unless Rails.env.development?` This is needed since the ha_console/railties will set the location of the database (rails console and rails server will have different databases which will be synchronized).
 
 This works in neo4j version 2.3.0
