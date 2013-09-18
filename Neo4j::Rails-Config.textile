@@ -36,7 +36,7 @@ No index provider 'lucene' found
 
 h3. Backup
 
-See "Configuration & Backup":configuration.html
+See "Configuration & Backup":configuration
 
 Add the following line in your config/application.rb file:
 
