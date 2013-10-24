@@ -5,7 +5,7 @@ The neo4j gem contains two Rails Active Model compliant classes:
 * [Neo4j::Rails::Model](http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Model)
 * [Neo4j::Rails::Relationship](http://rdoc.info/github/andreasronge/neo4j/Neo4j/Rails/Relationships)
 
-They also implements a small subset of the Active Record API.
+They also implement a small subset of the Active Record API.
 The neo4j gem uses the `neo4j-core`, `neo4j-wrapper` and the `neo4j-cypher` gems.
 
 ## Links
@@ -24,7 +24,7 @@ The neo4j gem uses the `neo4j-core`, `neo4j-wrapper` and the `neo4j-cypher` gems
 
 ### Generate a Rails Application
 
-Example of creating an Neo4j Application from scratch:
+Example of creating a Neo4j Application from scratch:
 (make sure you have installed JRuby version >= 1.6.2)
 
 ```
@@ -39,4 +39,4 @@ Example of creating an Neo4j Application from scratch:
 
 The -O flag above means that it will skip active record.
 
-See [[Neo4j::Rails-Config]] how to use rails console with write support.
+See [[Neo4j::Rails-Config]] for how to use rails console with write support.
