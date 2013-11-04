@@ -1,5 +1,5 @@
 # Neo4j Core
-TODO, copy info from https://github.com/andreasronge/neo4j-core
+TODO, copy info from https://github.com/andreasronge/neo4j-core/tree/3.0
 
 Todo: write a wish list of feature wanted
 
