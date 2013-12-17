@@ -226,7 +226,7 @@ by using the @to@ method in @has_one@ or @has_n@.
 ```ruby
 class Member < Neo4j::Rails::Model
   has_n(:posts).to(Post)
-  has_one(:avatar).to(Avator)
+  has_one(:avatar).to(Avatar)
 
   accepts_nested_attributes_for :avatar, :allow_destroy => true
   accepts_nested_attributes_for :posts, :reject_if => proc { |attributes| attributes[:title].blank? }
