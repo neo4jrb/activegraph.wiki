@@ -109,6 +109,14 @@ BlogEntry.all('text: long', :type => :fulltext).size #=> 1
 
 Notice that you need to specify the @:fulltext@ configuration property for both declaring the index and searching.
 
+You can use Lucene syntax as described "here":http://lucene.apache.org/core/3_0_3/queryparsersyntax.html with a fulltext query for more power.
+
+```ruby
+BlogEntry.find(:first, 'text: "some string"~2', type: :fulltext) #=> e
+BlogEntry.find(:first, 'text: zome~', type: :fulltext) #=> e
+BlogEntry.find(:all, 'text: s?me', type: :fulltext).count #=> 1
+```
+
 h4. Dynamic Finders
 
 If you declare an index you neo4j.rb will generate finder methods for you.
