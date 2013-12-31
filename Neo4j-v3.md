@@ -58,33 +58,71 @@ end
 Currently only very limited queries are supported.
 We want to support a subset of the ActiveRecord query API, see http://guides.rubyonrails.org/active_record_querying.html
 
-The `ActiveNode` model has two query methods: `find` and `all`
+The `Neo4j::ActiveNode` module has two query methods: `find` and `all`
 
-Example, finding all blog nodes having the exact title 'neo4j'
-
+### all
 ```
+# Find all blog models
+Blog.all
+
+# Find all blog models with the exact title: neo4j
 Blog.all(title: "neo4j")
 ```
 
-Example, find one blog node having the exact title 'neo4j.rb v3.0':
+### find
+
+Find returns one ruby object or nil if none was found.
 
 ```
+# find one blog node having the exact title 'neo4j.rb v3.0':
 Blog.find(title: "neo4j")
-```
 
-If an index is declared on a property it will try to use the index in order to speed up the search.
-
-Other examples:
-
-```
 # Example, find by id
 Blog.find(4242)
 ```
 
+### Not impl. yet
+
+```
+# Simple helper for the cypher where clause, http://docs.neo4j.org/chunked/stable/query-where.html
+Blog.where(:n, 'n.name = {name} XOR (n.age < {age} AND n.name = "Tobias") OR NOT (n.name = "Tobias" OR
+  n.name={name}', name: 'Peter', age: 30)
+
+# Order
+Blog.order(created_at: :desc)
+
+# Chaining methods
+Blog.where(:n, 'n.name = {name}', name: 'Andreas').order(:name, text: :asc)
+```
 
 ## Inheritance
 
-It works as expected
+Index and properties are inherited.
+
+Example:
+
+```
+  class Vehicle
+    include Neo4j::ActiveNode
+    property :name, type: String
+    index :name
+  end
+
+  class Car < Vehicle
+    property :model
+    index :model
+  end
+
+   bike = Vehicle.create(name: 'bike')
+   volvo = Car.create(name: 'volvo', model: 'v60')
+   saab = Car.create(name: 'saab', model: '900')
+
+   Car.find(name: 'volvo') # => volvo
+   Vehicle.find(name: 'volvo') # => volvo
+
+   Car.find(model: '900') # => saab
+   Vehicle.find(model: '900') # => saab
+```
 
 
 ### Rails Example
