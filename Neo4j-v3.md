@@ -55,6 +55,11 @@ end
 
 ## Query
 
+Currently only very limited queries are supported.
+We want to support a subset of the ActiveRecord query API, see http://guides.rubyonrails.org/active_record_querying.html
+
+The `ActiveNode` model has two query methods: `find` and `all`
+
 Example, finding all blog nodes having the exact title 'neo4j'
 
 ```
