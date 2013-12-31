@@ -1,8 +1,64 @@
-# Neo4j Core
-TODO, copy info from https://github.com/andreasronge/neo4j-core/tree/3.0
 
-Todo: write a wish list of feature wanted
+The Neo4j V3 is a complete rewrite and will work on MRI since you can run it from the Neo4j Server API. The Neo4j embedded API is only available if running on JRuby.
 
-# Neo4j::Rails
+### Usage from Ruby
 
-https://github.com/andreasronge/neo4j/blob/3.0/spec/e2e/model_spec.rb
+Installation of Neo4j Server and start server:
+
+```
+rake neo4j:install[community-2.0.0,RC1]
+rake neo4j:start
+```
+
+(The Rake task has been copied from architect4r)
+
+
+Example, Open a session to the neo4j server database (in IRB for example)
+
+```ruby
+  Neo4j::Session.open(:server_db, "http://localhost:7474")
+```
+
+After you have created a session you can now use the database, see below.
+
+### Usage from JRuby
+
+On JRuby you can access the database in two different ways: using the embedded db or the server db.
+
+Example, Open a session to the neo4j embedded database (running in the same JVM)
+
+```ruby
+  session = Neo4j::Session.open(:embedded_db, '/folder/db')
+  session.start
+```
+
+## Examples
+
+```ruby
+class Post
+  include Neo4j::ActiveNode
+  property :title
+  property :text, default: 'bla bla bla'
+  property :score, type: Integer, default: 0
+
+  validates :title, :presence => true
+  validates :score, numericality: { only_integer: true }
+
+  index :title
+
+  before_save do
+    self.score = score * 100
+  end
+end
+```
+
+### Rails Example
+
+See Rails 4 example: https://github.com/andreasronge/neo4j/tree/3.0/example/blog
+
+
+## Neo4j Core
+
+The neo4j gem uses the neo4j-core gem, see https://github.com/andreasronge/neo4j-core
+See https://github.com/andreasronge/neo4j-core/tree/3.0
+
