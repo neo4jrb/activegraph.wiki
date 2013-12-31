@@ -1,5 +1,4 @@
-
-The Neo4j V3 is a complete rewrite and will work on MRI since you can run it from the Neo4j Server API. The Neo4j embedded API is only available if running on JRuby.
+The Neo4j V3 is a complete rewrite and will work on MRI since you can run it using either the Neo4j server or embedded API. The Neo4j embedded API is only available if running on JRuby.
 
 ### Usage from Ruby
 
@@ -32,7 +31,9 @@ Example, Open a session to the neo4j embedded database (running in the same JVM)
   session.start
 ```
 
-## Examples
+## Creating a model
+
+Example:
 
 ```ruby
 class Post
@@ -51,6 +52,13 @@ class Post
   end
 end
 ```
+
+## Query
+
+Examples how to query
+
+Finding all
+
 
 ### Rails Example
 
