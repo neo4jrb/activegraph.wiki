@@ -58,13 +58,13 @@ end
 Example, finding all blog nodes having the exact title 'neo4j'
 
 ```
-Blog.all(title: 'neo4j')
+Blog.all(title: "neo4j")
 ```
 
 Example, find one blog node having the exact title 'neo4j.rb v3.0':
 
 ```
-Blog.find(title: 'neo4j')
+Blog.find(title: "neo4j")
 ```
 
 If an index is declared on a property it will try to use the index in order to speed up the search.
