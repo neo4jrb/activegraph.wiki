@@ -169,6 +169,12 @@ Not sure we should impl. this:
 ```
 # Return all blogs with comments, same as 'MATCH (n:Blog) -[:comments]->(comment) RETURN n' 
 Blog.match(outgoing: :comments)
+
+# Find all comments for blogs made by user andreas
+Blog.comments(user: 'andreas')
+
+# Find all comments made for blogs made last day
+Blog.comments_rels(created_at: [Time.now - 1.day ... Time.now])
 # TODO more possibilities to explore
 ```
 
