@@ -95,6 +95,37 @@ Blog.order(created_at: :desc)
 Blog.where(:n, 'n.name = {name}', name: 'Andreas').order(:name, text: :asc)
 ```
 
+## Relationship
+
+### Direct Access, #rels
+
+** Not Implemented Yet **
+
+Exposes directly the Neo4j-core API, see https://github.com/andreasronge/neo4j-core
+
+```
+blog.rels(dir: :outgoing, type: :comments)
+```
+
+## Declared Relationships
+
+** Not Implemented Yet **
+```
+class Blog
+  include Neo4j::ActiveNode
+  has_n :comments
+end
+class Comment
+  include Neo4j::ActiveNode
+  has_one(:belongs_to_blog).from(:comments)
+end
+
+blog = Blog.create
+
+```
+
+Similar to https://github.com/andreasronge/neo4j/wiki/Neo4j%3A%3ARails-Relationships
+
 ## Inheritance
 
 Index and properties are inherited.
