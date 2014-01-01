@@ -147,6 +147,24 @@ Blog.order(created_at: :desc)
 Blog.where(:n, 'n.name = {name}', name: 'Andreas').order(:name, text: :asc)
 ```
 
+### Match
+
+**Not Implemented Yet**
+Not sure we should impl. this:
+
+```
+# Return all blogs with comments, same as 'MATCH (n:Blog) -[:comments]->(comment) RETURN n' 
+Blog.match(outgoing: :comments)
+# TODO more possibilities to explore
+```
+
+Can be combined with where and sort
+
+
+## Cypher
+
+Same as in neo4j-core
+
 ## Relationship
 
 ### Direct Access, #rels
