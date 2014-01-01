@@ -53,6 +53,51 @@ class Post
 end
 ```
 
+## Callbacks
+
+Implements like Active Records the following callback hooks:
+
+* initialize
+* find
+* save
+* create
+* update
+* destroy
+
+## created_at, updated_at
+
+**Not Implemented Yet**
+
+See http://neo4j.rubyforge.org/classes/Neo4j/Rails/Timestamps.html
+
+Investigate, instead of having Active Model compliant Relationship objects which mostly is used to have
+`created_at`, and `update_at` we need something else.
+
+```
+class Blog
+  include Neo4j::ActiveNode
+  has_n(:comments, on_updated: set_timestamp, :on_created: set_timestamp)
+  property :updated_at  # will automatically be set when model changes
+end
+```
+
+```
+class Blog
+  include Neo4j::ActiveNode
+  has_n(:comments, on_updated :handle_update_rel, on_created: :handle_create_rel)
+  property :updated_at  # will automatically be set when model changes
+
+  def handle_update_rel(relationship, changed_props)
+   # this method is called when a relationship is changed
+  end
+
+  def handle_create_rel(relationship, changed_props, other_node)
+   # this method is called when a relationship is created
+  end
+
+end
+```
+
 ## Query
 
 Currently only very limited queries are supported.
@@ -122,7 +167,10 @@ class Comment
   has_one(:belongs_to_blog).from(:comments)
 end
 
+comment = Comment.create
 blog = Blog.create
+comment.belongs_to_blog = blog
+blog.comments.to_a #=> includes comment
 
 ```
 
