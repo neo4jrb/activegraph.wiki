@@ -81,7 +81,9 @@ Blog.find(title: "neo4j")
 Blog.find(4242)
 ```
 
-### Not impl. yet
+### Where, Order
+
+**Not Implemented Yet**
 
 ```
 # Simple helper for the cypher where clause, http://docs.neo4j.org/chunked/stable/query-where.html
@@ -99,7 +101,7 @@ Blog.where(:n, 'n.name = {name}', name: 'Andreas').order(:name, text: :asc)
 
 ### Direct Access, #rels
 
-** Not Implemented Yet **
+**Not Implemented Yet**
 
 Exposes directly the Neo4j-core API, see https://github.com/andreasronge/neo4j-core
 
@@ -107,9 +109,9 @@ Exposes directly the Neo4j-core API, see https://github.com/andreasronge/neo4j-c
 blog.rels(dir: :outgoing, type: :comments)
 ```
 
-## Declared Relationships
+### Declared Relationships
 
-** Not Implemented Yet **
+**Not Implemented Yet**
 ```
 class Blog
   include Neo4j::ActiveNode
