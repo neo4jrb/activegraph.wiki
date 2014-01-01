@@ -31,6 +31,20 @@ Example, Open a session to the neo4j embedded database (running in the same JVM)
   session.start
 ```
 
+### Usage from Rails
+
+The configuration above can be done from the rails `config/application.rb` file by setting the 
+
+```
+module Blog
+  class Application < Rails::Application
+     # ...
+     config.neo4j.session_type = :embedded_db # or server_db
+     config.neo4j.session_path = File.expand_path('neo4j-db', Rails.root) # or http://localhost:port
+  end
+end
+```
+
 ## Creating a model
 
 Example:
