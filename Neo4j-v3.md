@@ -81,6 +81,8 @@ class Blog
 end
 ```
 
+User defined callbacks for relationships:
+
 ```
 class Blog
   include Neo4j::ActiveNode
@@ -97,6 +99,9 @@ class Blog
 
 end
 ```
+
+The reason why we don't want active model compliant relationship objects is because the code is very complex, 
+and maybe not much used.
 
 ## Query
 
