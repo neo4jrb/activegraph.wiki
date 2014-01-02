@@ -45,7 +45,10 @@ module Blog
 end
 ```
 
-## Creating a model
+## Property
+
+All properties for Neo4j::ActiveNode objects must be declared (unlike neo4j-core nodes).
+Properties are declared using the `property` method which is the same as `attribute` from the [active_attr](https://github.com/cgriego/active_attr) gem.
 
 Example:
 
@@ -66,6 +69,8 @@ class Post
   end
 end
 ```
+
+Properties can be indexed using the `index` method, see example above.
 
 ## Callbacks
 
