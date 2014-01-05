@@ -67,6 +67,8 @@ class Post
   before_save do
     self.score = score * 100
   end
+
+  has_n :friends
 end
 ```
 
@@ -204,7 +206,6 @@ blog.rels(dir: :outgoing, type: :comments)
 
 ### Declared Relationships
 
-**Not Implemented Yet**
 ```
 class Blog
   include Neo4j::ActiveNode
@@ -226,7 +227,7 @@ Similar to https://github.com/andreasronge/neo4j/wiki/Neo4j%3A%3ARails-Relations
 
 ## Inheritance
 
-Index and properties are inherited.
+Index, properties and declared relationships (#has_n and #has_one) are inherited.
 
 Example:
 
