@@ -127,7 +127,15 @@ and maybe not much used.
 ## Query
 
 Currently only very limited queries are supported.
-We want to support a subset of the ActiveRecord query API, see http://guides.rubyonrails.org/active_record_querying.html
+We want to support a subset of the ActiveRecord query API, see http://guides.rubyonrails.org/active_record_querying.html.
+
+However, you can always run cypher queries on the Session object.
+
+```
+Neo4j::Session.current.query("MATCH (blog:Blog) WHERE blog.title = 'neo4j' RETURN blog")
+```
+See http://docs.neo4j.org/chunked/stable/query-match.html
+
 
 The `Neo4j::ActiveNode` module has two query methods: `find` and `all`
 
