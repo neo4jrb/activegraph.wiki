@@ -202,11 +202,8 @@ Same as in neo4j-core
 
 ## Relationship
 
-### Direct Access, #rels
+Same as the Neo4j-core API, see https://github.com/andreasronge/neo4j-core
 
-**Not Implemented Yet**
-
-Exposes directly the Neo4j-core API, see https://github.com/andreasronge/neo4j-core
 
 ```
 blog.rels(dir: :outgoing, type: :comments)
