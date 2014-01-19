@@ -5,7 +5,7 @@ The Neo4j V3 is a complete rewrite and will work on MRI since you can run it usi
 Installation of Neo4j Server and start server:
 
 ```
-rake neo4j:install[community-2.0.0,RC1]
+rake neo4j:install[community-2.0.0]
 rake neo4j:start
 ```
 
