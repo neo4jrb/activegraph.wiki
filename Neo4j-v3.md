@@ -226,6 +226,8 @@ blog = Blog.create
 comment.belongs_to_blog = blog
 blog.comments.to_a #=> includes comment
 
+# or create a relationship object with properties
+rel = Blog.comments.create(comment, since: 1994)
 ```
 
 Similar to https://github.com/andreasronge/neo4j/wiki/Neo4j%3A%3ARails-Relationships
