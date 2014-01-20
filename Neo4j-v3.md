@@ -33,17 +33,25 @@ Example, Open a session to the neo4j embedded database (running in the same JVM)
 
 ### Usage from Rails
 
-The configuration above can be done from the rails `config/application.rb` file by setting the 
+```
+rails new myapp -m http://andreasronge.github.com/neo4j/neo4j.rb -O
+```
+
+Or manually modify the rails config file `config/application.rb`:
 
 ```
+require 'neo4j/railtie'
+
 module Blog
   class Application < Rails::Application
-     # ...
-     config.neo4j.session_type = :embedded_db # or server_db
-     config.neo4j.session_path = File.expand_path('neo4j-db', Rails.root) # or http://localhost:port
+     # This is for embedded db, only available from JRuby
+     #config.neo4j.session_type = :embedded_db # or server_db
+     #config.neo4j.session_path = File.expand_path('neo4j-db', Rails.root) # or http://localhost:port
   end
 end
 ```
+
+You can skip Active Record by using the -O flag when generating the rails project.
 
 ## Property
 
