@@ -95,12 +95,7 @@ Implements like Active Records the following callback hooks:
 
 ## created_at, updated_at
 
-**Not Implemented Yet**
-
 See http://neo4j.rubyforge.org/classes/Neo4j/Rails/Timestamps.html
-
-Investigate, instead of having Active Model compliant Relationship objects which mostly is used to have
-`created_at`, and `update_at` we need something else.
 
 ```
 class Blog
