@@ -33,6 +33,7 @@ Example, Open a session to the neo4j embedded database (running in the same JVM)
 
 ### Usage from Rails
 
+```ruby
  rails new myapp -m http://andreasronge.github.com/neo4j/rails.rb -O
  cd myapp
  rake neo4j:install[community-2.0.0]
