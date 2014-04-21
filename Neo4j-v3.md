@@ -1,5 +1,10 @@
 The Neo4j V3 is a complete rewrite and will work on MRI since you can run it using either the Neo4j server or embedded API. The Neo4j embedded API is only available if running on JRuby.
 
+### Neo4j-core
+
+Please read the [neo4j-core](https://github.com/andreasronge/neo4j-core) README.
+The neo4j gem uses the neo4j-core gem. Neo4j gem provides an active model compliant api which means it will work great together with rails. Neo4j-core gem contains many useful methods and classes.
+
 ### Usage from Ruby
 
 Installation of Neo4j Server and start server:
@@ -282,4 +287,3 @@ See Rails 4 example: https://github.com/andreasronge/neo4j/tree/3.0/example/blog
 
 The neo4j gem uses the neo4j-core gem, see https://github.com/andreasronge/neo4j-core
 See https://github.com/andreasronge/neo4j-core/tree/3.0
-
