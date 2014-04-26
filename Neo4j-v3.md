@@ -10,12 +10,9 @@ The neo4j gem uses the neo4j-core gem. Neo4j gem provides an active model compli
 Installation of Neo4j Server and start server:
 
 ```
-rake neo4j:install[community-2.0.0]
+rake neo4j:install[community-2.0.2]
 rake neo4j:start
 ```
-
-(The Rake task has been copied from architect4r)
-
 
 Example, Open a session to the neo4j server database (in IRB for example)
 
@@ -36,18 +33,21 @@ Example, Open a session to the neo4j embedded database (running in the same JVM)
   session.start
 ```
 
+### Usage from Heroku
+
+See https://gist.github.com/andreasronge/11189170 how to configure the Neo4j::Session with basic authentication.
+
 ### Usage from Rails
 
 ```ruby
  rails new myapp -m http://andreasronge.github.com/neo4j/neo4j.rb -O
  cd myapp
- rake neo4j:install[community-2.0.0]
+ rake neo4j:install[community-2.0.2]
  rake neo4j:start
 
- # does not work yet
  rails generate scaffold User name:string email:string
  rails s
- open a webbrowser: http://localhost:3000/users
+ open http://localhost:3000/users
 ```
 
 Or manually modify the rails config file `config/application.rb`:
