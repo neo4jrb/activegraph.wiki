@@ -35,7 +35,17 @@ Example, Open a session to the neo4j embedded database (running in the same JVM)
 
 ### Usage from Heroku
 
-See https://gist.github.com/andreasronge/11189170 how to configure the Neo4j::Session with basic authentication.
+Example of a rails `config/application.rb` file:
+
+```
+config.neo4j.session_options = { basic_auth: { username: 'foo', password: 'bar'} } 
+config.neo4j.session_type = :server_db 
+config.neo4j.session_path = 'http://localhost:7474'
+```
+
+All options from HTTParty are available. For more Information see http://rdoc.info/github/jnunemaker/httparty/HTTParty/ClassMethods  
+
+See https://gist.github.com/andreasronge/11189170 how to configure the Neo4j::Session with basic authentication from a none rails application.
 
 ### Usage from Rails
 
