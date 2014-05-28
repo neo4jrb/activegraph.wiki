@@ -162,6 +162,13 @@ end
 The reason why we don't want active model compliant relationship objects is because the code is very complex, 
 and maybe not much used.
 
+## Validation
+
+Support the Active Model validation, such as:
+
+* validates :age, presence: true
+* validates_uniqueness_of :name, :scope => :adult
+
 ## Query
 
 Currently only very limited queries are supported.
