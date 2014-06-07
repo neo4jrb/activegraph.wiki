@@ -171,18 +171,7 @@ Support the Active Model validation, such as:
 
 ## Query
 
-Currently only very limited queries are supported.
-We want to support a subset of the ActiveRecord query API, see http://guides.rubyonrails.org/active_record_querying.html.
-
-However, you can always run cypher queries on the Session object.
-
-```
-Neo4j::Session.current.query("MATCH (blog:Blog) WHERE blog.title = 'neo4j' RETURN blog")
-```
-See http://docs.neo4j.org/chunked/stable/query-match.html
-
-
-The `Neo4j::ActiveNode` module has two query methods: `find` and `all`
+The `Neo4j::ActiveNode` module has two query methods: `find` and `all`, which accepts the same arguments as `Neo4j::Session#query` in [neo4j-core](http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Session#query-instance_method)
 
 ### all
 ```
@@ -190,7 +179,7 @@ The `Neo4j::ActiveNode` module has two query methods: `find` and `all`
 Blog.all
 
 # Find all blog models with the exact title: neo4j
-Blog.all(title: "neo4j")
+Blog.all(conditions: title: "neo4j")
 ```
 
 ### find
@@ -199,13 +188,13 @@ Find returns one ruby object or nil if none was found.
 
 ```
 # find one blog node having the exact title 'neo4j.rb v3.0':
-Blog.find(title: "neo4j")
+Blog.find(conditions: title: "neo4j")
 
 # Example, find by id
 Blog.find(4242)
 ```
 
-### Where, Order
+### Where, Order, Fluent API - NOT IMPLEMENTED
 
 **Not Implemented Yet**
 
