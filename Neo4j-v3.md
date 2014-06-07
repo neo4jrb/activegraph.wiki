@@ -194,6 +194,11 @@ Blog.find(conditions: title: "neo4j")
 Blog.find(4242)
 ```
 
+### Orm_Adapter
+
+You can also use the orm_adapter API, by calling #to_adapter on your class.
+See the API, https://github.com/ianwhite/orm_adapter
+
 ### Where, Order, Fluent API - NOT IMPLEMENTED
 
 **Not Implemented Yet**
