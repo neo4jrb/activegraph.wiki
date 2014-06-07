@@ -271,6 +271,20 @@ rel = Blog.comments.create(comment, since: 1994)
 
 Similar to https://github.com/andreasronge/neo4j/wiki/Neo4j%3A%3ARails-Relationships
 
+Notice, has_one relationships can be created and queries.
+Example
+
+```ruby
+class Person
+  include Neo4j::ActiveNode
+  has_one(:address)
+end
+
+my_address = Address.create # a Neo4j::ActiveNode
+Person.create(address: my_address)
+Person.all(conditions: {address: my_address})
+```
+
 ## Inheritance
 
 Index, properties and declared relationships (#has_n and #has_one) are inherited.
