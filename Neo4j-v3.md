@@ -314,6 +314,10 @@ Example:
    Vehicle.find(model: '900') # => saab
 ```
 
+### Neo4j with devise
+
+See https://github.com/cheerfulstoic/devise-neo4j
+Soon released ...
 
 ### Rails Example
 
