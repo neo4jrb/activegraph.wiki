@@ -285,6 +285,157 @@ Person.create(address: my_address)
 Person.all(conditions: {address: my_address})
 ```
 
+## QuickQuery (work in progress)
+
+QuickQuery (find in the query branch, not yet in Master) is intended as Cypher shorthand for quick query retrieval and property setting over defined models. It is friendly for ActiveRecord users who may not be Cypher experts and anyone who wants to return whole objects for inclusion in Views. Its methods generate queries using Neo4j::Core::Query, which is the preferred method of performing Cypher queries for maximum flexibility and power.
+
+### Getting Started
+
+Start a QuickQuery by calling the `qq` method on any ActiveModel class or instance.
+
+```ruby
+Student.qq
+#or
+s = Student.all.first
+s.qq
+```
+
+### Identifiers
+
+All queries generated using QuickQuery will automatically assign Cypher identifiers to all nodes and relationships. Nodes start with `:n1` and increment, relationships start with `:r1`. You can set your own identifiers at any time by passing a symbol along with your method.
+
+```ruby
+Student.qq(:student)
+#or
+s = Student.first
+s.qq(:student)
+```
+
+### Matching properties
+
+To match properties, use hashes of properties and values. If you want to do a regex match or use greater than, less than, etc,... you can use a string. Make sure you set your integer fields as Integer (or Date or something other than String) in your models or your Cypher comparisons won't work.
+
+These can be passed during any traversal or by using the `where` method. If you omit an identifier in `where`, it will assume you mean the newest identifier in the chain (the "node on deck") and enter it for you.
+
+```ruby
+Student.qq.where(age: 30)
+#or
+Student.qq.where(:n1, age: 30)
+#or
+Student.qq(:student).where(age: 30)
+#or
+Student.qq(:student).where(:student, age: 30)
+#or
+Student.qq.where('age > 29')
+#or you can specify an existing identifier in a string
+Student.qq.where('n1.age > 29')
+```
+
+`where` can be used at any place in your traversal if you want to use an identifier.
+
+### Relationship Traversal
+
+QuickQuery uses relationships defined in models to generate chainable traversal methods. They expect your relationships to have explicitly defined source and destination classes:
+
+```ruby
+class Student
+  include Neo4j::ActiveNode
+  property :name
+  has_n(:lessons).to(Lesson)
+end
+
+class Lesson
+  include Neo4j::ActiveNode
+  property :name
+  has_n(:students).from(Student, :lessons)
+  has_n(:teachers).from(Teacher, :teaching)
+end
+
+class Teacher
+  include Neo4j::ActiveNode
+  property :name
+  has_n(:teaching).to(Lesson, :teachers)
+end
+```
+
+Creating relationships in this way allows QuickQuery to anticipate where your relationship is going and insert the appropriate Label into the query. If you do not want to define relationships, see the section on the `match` method.
+
+Traversing a relationship is easy. 
+```ruby
+#all students, age greater than 29, taking history
+Student.qq(:students).where('students.age > 29').lessons(name: 'history')
+#starting from a single student, find all of their classmates who are older than 21
+#this time, we don't need to specify an identifier in the string because it will see it's missing and add it for us
+s.qq(:me).lessons.students('age > 29')
+```
+
+You can also specify properties of relationships by using `rel_as` to set an identifier and `rel_where` to set parameters.
+
+```ruby
+#all students with grades equal to a+
+Student.qq(:students).lessons(rel_as: :lesson_stats, rel_where: { grade: 'a+' })
+```
+
+### Returning Objects
+
+To return, call `return`, `to_a`, or `to_a!`. They all return an array of complete objects but have some subtle differences.
+
+**return** accepts an optional symbol of the identifier to return as well as a boolean if you want distinct results. Very often, traversals overlap on nodes, so enabling distinct is helpful.
+
+**to_a** also returns an array but does not accept a return symbol. Use it when you're in a hurry. It will automatically return the last object you worked with.
+
+**to_a!** is identical to **to_a** except **distinct** is turned on. 
+
+```ruby
+#return all teachers who have students aged 21. Implicit return of teachers because it is the last link in the chain.
+Student.qq(:student).where(:student, age: 21).lessons.teachers.return
+#or
+Student.qq(:student).where(:student, age: 21).lessons.teachers.to_a
+#or
+Student.qq(:student).where(:student, age: 21).lessons.teachers.to_a!
+
+#return all lessons with students age 21 that are taught by Mr Smith, explicit return with distinct
+Student.qq(:student).where(:student, age: 21).lessons(:l).teachers(name: 'Mr Smith').return(:l, true)
+```
+
+It is NOT possible to return relationships at the moment.
+
+### Setting properties
+
+Use `set_props` to set specific properties that match criteria. Use `set` to completely overwrite ALL properties that match the criteria.
+
+```ruby
+#mark all lessons with fewer than 20 students enrolled as having seats available
+Lesson.qq.where('students_enrolled < 20').set_props(seats_available: true).return
+```
+
+You must call `return` to commit changes.
+
+### Skip, Limit, and Order
+
+It is possible to skip or limit results to a certain number of records as well as set the order in which they are returned to you. At the moment, it is not possible to Skip and Limit but that will be fixed soon.
+
+Pass `skip` or `limit` an integer to use them. 
+Pass `order` a symbol of the property and a boolean `true` if you want it to descend. It ascends by default, per Neo4j default settings.
+
+```ruby
+Student.qq.lessons.teachers.limit(10).order(:age, true)
+```
+
+### Match
+
+If you want to perform a Cypher match that is not part of your models or do something not explicitly supported, you can use the `match` method. Pass it a string of Cypher. Beware, though: once you do this, behavior may be unpredictable since QuickQuery will not be able to increment your nodes for you. 
+
+```ruby
+Student.qq.lessons.teachers(:t).match('t-[:likes]-o').return(:o)
+```
+
+If you find yourself doing this often, you should consider using Neo4j::Core::Query directly using the `query_as` method on any class or node.
+
+### to_cypher
+
+At any time except after a `return` or `to_a`, call `to_cypher` to see the Cypher query generated by your method chain.
+
 ## Inheritance
 
 Index, properties and declared relationships (#has_n and #has_one) are inherited.
