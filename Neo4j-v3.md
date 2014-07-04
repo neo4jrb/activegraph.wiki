@@ -290,8 +290,9 @@ Person.all(conditions: {address: my_address})
 QuickQuery (find in the query branch, not yet in Master) is intended as Cypher shorthand for quick query retrieval and property setting over defined models. It is friendly for ActiveRecord users who may not be Cypher experts and anyone who wants to return whole objects for inclusion in Views. Its methods generate queries using Neo4j::Core::Query, which is the preferred method of performing Cypher queries for maximum flexibility and power.
 
 **Limitations as of July 4, 2014**
-Does not work with Embedded Database
-Does not return relationship objects
+
+* Does not work with Embedded Database
+* Does not return relationship objects
 
 ### Getting Started
 
