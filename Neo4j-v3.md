@@ -472,8 +472,8 @@ Example:
 
 ### Neo4j with devise
 
-See https://github.com/cheerfulstoic/devise-neo4j
-Soon released ...
+See https://github.com/benjackson/devise-neo4j.
+Use the 2.0.0.alpha.X versions.
 
 ### Rails Example
 
