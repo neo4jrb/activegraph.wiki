@@ -474,6 +474,7 @@ Example:
 
 See https://github.com/benjackson/devise-neo4j.
 Use the 2.0.0.alpha.X versions.
+See example application: https://github.com/andreasronge/rails-devise
 
 ### Rails Example
 
