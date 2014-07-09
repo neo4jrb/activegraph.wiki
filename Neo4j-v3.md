@@ -171,28 +171,50 @@ Support the Active Model validation, such as:
 
 ## Query
 
-The `Neo4j::ActiveNode` module has two query methods: `find` and `all`, which accepts the same arguments as `Neo4j::Session#query` in [neo4j-core](http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Session#query-instance_method)
+The `Neo4j::ActiveNode` module has a few ways to query:
 
-### all
-```
-# Find all blog models
-Blog.all
-
-# Find all blog models with the exact title: neo4j
-Blog.all(conditions: { title: "neo4j" })
-```
-
-### find
+### Finding a node
 
 Find returns one ruby object or nil if none was found.
 
 ```
-# find one blog node having the exact title 'neo4j.rb v3.0':
-Blog.find(conditions: { title: "neo4j" })
-
 # Example, find by id
 Blog.find(4242)
 ```
+
+
+### Basic querying
+
+All of the following result in enumerable results:
+```
+# Find all blog models
+Blog.all
+
+# Limit results
+Blog.where(title: 'neo4j')
+
+# Order
+Person.where(age: 30).order(age: :desc).limit(5)
+```
+
+### Detailed querying
+
+The ActiveNode.query_as and ActiveNode#query_as methods return Query objects which allow you to chain together query clauses and then determine how you'd like the results to be returned.
+
+```
+# Find all comments for any blog which have the world "pottery"
+result = Blog.query_as(:blog).match("blog<-[:COMMENTS_ON]-(comment:Comment)").where(comment: {body: /pottery/}).pluck(:blog, :comment)
+result.first.blog     # First blog
+result.first.comment  # Comment
+
+# Find all comment authors who's age is greater than 30
+blog.query_as(:blog).match("blog<-[:COMMENTS_ON]-(:Comment)<-[:AUTHORED]-(author:Person)").where("author.age > 30").pluck(:author)
+
+# You can even get start with basic query methods and then transfer to detailed querying
+blog.where(title: 'neo4j').query_as(:blog).match("blog<--(comment:Comment)").where("comment.created_at >= '2014-07-09'").pluck(:comment)
+```
+
+
 
 ### Orm_Adapter
 
