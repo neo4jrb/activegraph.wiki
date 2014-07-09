@@ -188,7 +188,7 @@ Find returns one ruby object or nil if none was found.
 
 ```
 # find one blog node having the exact title 'neo4j.rb v3.0':
-Blog.find(conditions: title: "neo4j")
+Blog.find(conditions: {title: "neo4j"})
 
 # Example, find by id
 Blog.find(4242)
