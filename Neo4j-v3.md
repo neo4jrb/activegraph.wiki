@@ -148,7 +148,7 @@ You can specify before and after callback methods on all declared relationships.
 * If your before callback explicitly returns `false`, the relationship will not be created.
 * *has_n* relationship setters will return false if a callback explicitly returns `false`, *has_one* will always return the object passed into the setter, so check for failure if you need to take action in your app
 
-```
+```ruby
 class Topic
   include Neo4j::ActiveNode
   property :last_post, type: DateTime
