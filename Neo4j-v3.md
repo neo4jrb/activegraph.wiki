@@ -140,27 +140,64 @@ class Blog
 end
 ```
 
-User defined callbacks for relationships:
+## Relationship callbacks
+
+You can specify before and after callback methods on all declared relationships. There are some simple guidelines:
+
+* Your callback methods must accept two parameters: the first for the "from" node, the second for the "to" node.
+* If your before callback explicitly returns `false`, the relationship will not be created.
+* *has_n* relationship setters will return false if a callback explicitly returns `false`, *has_one* will always return the object passed into the setter, so check for failure if you need to take action in your app
 
 ```
-class Blog
+class Topic
   include Neo4j::ActiveNode
-  has_n(:comments, on_updated :handle_update_rel, on_created: :handle_create_rel)
-  property :updated_at  # will automatically be set when model changes
+  property :last_post, type: DateTime
 
-  def handle_update_rel(relationship, changed_props)
-   # this method is called when a relationship is changed
+  has_n(:posts, before: :check_poster, after: :set_topic_stats).from(Post, :topics)
+  has_one(:poster).to(User)
+
+  private
+
+  def check_poster(from, to)
+    return false if from.poster.nil?
   end
 
-  def handle_create_rel(relationship, changed_props, other_node)
-   # this method is called when a relationship is created
+  def set_topic_stats(from, to)
+   self.poster = from.poster
+   self.last_post = DateTime.now
+   self.save
   end
-
 end
-```
 
-The reason why we don't want active model compliant relationship objects is because the code is very complex, 
-and maybe not much used.
+class Post
+  include Neo4j::ActiveNode
+
+  has_one(:poster, before: :check_post_privileges, after: :notify_friends).from(User)
+
+  def check_post_privileges(from, to)
+    return false if to.allowed_to_post == false
+  end
+
+  def notify_friends(from, to)
+    # call a method to notify the poster's friends of a new post
+    from.notify_friends(self)
+  end
+end
+
+# elsewhere in the app...
+
+if !(@topic.posts << post)
+  #raise an error, notify someone, do something...
+end
+
+# but what if...
+@post.poster = @user
+# has_one callbacks do not return false, so check after setting
+if @topic.poster.nil?
+  notify_admins_banned_user_is_being_shady
+end
+
+```
 
 ## Validation
 
@@ -308,13 +345,14 @@ Person.create(address: my_address)
 Person.all(conditions: {address: my_address})
 ```
 
+Also see the section on *relationship callbacks* from more info and examples.
+
 ## QuickQuery (work in progress)
 
-QuickQuery (find in the query branch, not yet in Master) is intended as Cypher shorthand for quick query retrieval and property setting over defined models. It is friendly for ActiveRecord users who may not be Cypher experts and anyone who wants to return whole objects for inclusion in Views. Its methods generate queries using Neo4j::Core::Query, which is the preferred method of performing Cypher queries for maximum flexibility and power.
+QuickQuery is intended as Cypher shorthand for quick query retrieval and property setting over defined models and declared relationships. It is friendly for ActiveRecord users who may not be Cypher experts and anyone who wants to return whole objects for inclusion in Views. Its methods generate queries using Neo4j::Core::Query, which is the preferred method of performing Cypher queries for maximum flexibility and power.
 
-**Limitations as of July 4, 2014**
+**Limitations as of July 11, 2014**
 
-* Does not work with Embedded Database
 * Does not return relationship objects
 
 ### Getting Started
@@ -400,54 +438,56 @@ s.qq(:me).lessons.students('age > 29')
 You can also specify properties of relationships by using `rel_as` to set an identifier and `rel_where` to set parameters.
 
 ```ruby
-#all students with grades equal to a+
-Student.qq(:students).lessons(rel_as: :lesson_stats, rel_where: { grade: 'a+' })
+#all students who have lessons with grades equal to a+
+Student.qq(:students).lessons(rel_as: :lesson_stats, rel_where: { grade: 'a+' }).return(:students)
 ```
 
 ### Returning Objects
 
-To return, call `return`, `to_a`, or `to_a!`. They all return an array of complete objects but have some subtle differences.
+Return options are specified by an optional `return` method and either `to_a` or `to_a!`.
 
-**return** accepts an optional symbol of the identifier to return as well as a boolean if you want distinct results. Very often, traversals overlap on nodes, so enabling distinct is helpful.
+**return** is optional and accepts a symbol of the identifier to return as well as a boolean if you want distinct results. Very often, traversals overlap on nodes, so enabling distinct is helpful.
 
-**to_a** also returns an array but does not accept a return symbol. Use it when you're in a hurry. It will automatically return the last object you worked with.
+**to_a** returns an array, as you'd probably guess. If you specified return parameters, it will respect those; otherwise, it will return the last object touched in your traversal.
 
 **to_a!** is identical to **to_a** except **distinct** is turned on. 
 
 ```ruby
 #return all teachers who have students aged 21. Implicit return of teachers because it is the last link in the chain.
-Student.qq(:student).where(:student, age: 21).lessons.teachers.return
-#or
 Student.qq(:student).where(:student, age: 21).lessons.teachers.to_a
-#or
+#or for distinct results...
 Student.qq(:student).where(:student, age: 21).lessons.teachers.to_a!
 
 #return all lessons with students age 21 that are taught by Mr Smith, explicit return with distinct
-Student.qq(:student).where(:student, age: 21).lessons(:l).teachers(name: 'Mr Smith').return(:l, true)
+Student.qq(:student).where(:student, age: 21).lessons(:l).teachers(name: 'Mr Smith').return(:l, true).to_a
 ```
 
 It is NOT possible to return relationships at the moment.
 
 ### Setting properties
 
-Use `set_props` to set specific properties that match criteria. Use `set` to completely overwrite ALL properties that match the criteria.
+Use `set_props` to set specific properties that match criteria. Use `set` to completely overwrite ALL properties that match the criteria. Call `to_a` to commit.
 
 ```ruby
 #mark all lessons with fewer than 20 students enrolled as having seats available
-Lesson.qq.where('students_enrolled < 20').set_props(seats_available: true).return
+Lesson.qq.where('students_enrolled < 20').set_props(seats_available: true).to_a
+
+#mark all students enrolled in history with grades greater than 'b+' as honor students
+Student.qq(:students).lessons(name: 'history 101', rel_where: { 'grade > b+' }.set_props(:students, honor_student: true).to_a
 ```
 
-You must call `return` to commit changes.
+You must call `to_a` to commit changes.
 
 ### Skip, Limit, and Order
 
-It is possible to skip or limit results to a certain number of records as well as set the order in which they are returned to you. At the moment, it is not possible to Skip and Limit but that will be fixed soon.
+It is possible to skip or limit results to a certain number of records as well as set the order in which they are returned to you.
 
 Pass `skip` or `limit` an integer to use them. 
 Pass `order` a symbol of the property and a boolean `true` if you want it to descend. It ascends by default, per Neo4j default settings.
 
 ```ruby
-Student.qq.lessons.teachers.limit(10).order(:age, true)
+#return 10 distinct teachers, skipping 5, sort by teacher age, who teach lessons that have students. 
+Student.qq.lessons.teachers.limit(10).skip(5).order(:age, true).to_a!
 ```
 
 ### Match
@@ -455,7 +495,7 @@ Student.qq.lessons.teachers.limit(10).order(:age, true)
 If you want to perform a Cypher match that is not part of your models or do something not explicitly supported, you can use the `match` method. Pass it a string of Cypher. Beware, though: once you do this, behavior may be unpredictable since QuickQuery will not be able to increment your nodes for you. 
 
 ```ruby
-Student.qq.lessons.teachers(:t).match('t-[:likes]-o').return(:o)
+Student.qq.lessons.teachers(:t).match('t-[:likes]-o').return(:o).to_a
 ```
 
 If you find yourself doing this often, you should consider using Neo4j::Core::Query directly using the `query_as` method on any class or node.
