@@ -117,6 +117,28 @@ end
 
 Properties can be indexed using the `index` method, see example above.
 
+## Property Serialization
+
+Pass a property name as a symbol to the `serialize` method if you want to save a hash to the database.
+
+```ruby
+class Student
+  include Neo4j::ActiveNode
+
+  property :links
+
+  serialize :links
+end
+
+s = Student.create(links: { neo4j: 'http://www.neo4j.org', neotech: 'http://www.neotechnology.com' })
+s.links
+# => {"neo4j"=>"http://www.neo4j.org", "neotech"=>"http://www.neotechnology.com"}
+s.links.class
+# => Hash
+```
+
+Neo4j.rb serializes as JSON. Note that the type of your serialized property should not be specified, it will be handled automatically.
+
 ## Callbacks
 
 Implements like Active Records the following callback hooks:
