@@ -119,7 +119,7 @@ Properties can be indexed using the `index` method, see example above.
 
 ## Property Serialization
 
-Pass a property name as a symbol to the `serialize` method if you want to save a hash to the database.
+Pass a property name as a symbol to the `serialize` method if you want to save a hash or an array with mixed object types* to the database.
 
 ```ruby
 class Student
@@ -136,8 +136,9 @@ s.links
 s.links.class
 # => Hash
 ```
+Neo4j.rb serializes as JSON by default but pass it the constant Hash as a second parameter to serialize as YAML. Those coming from ActiveRecord will recognize this behavior, though Rails serializes as YAML by default.
 
-Neo4j.rb serializes as JSON. Note that the type of your serialized property should not be specified, it will be handled automatically.
+*Neo4j allows you to save Ruby arrays to undefined or String types but their contents need to all be of the same type. You can do `user.stuff = [1, 2, 3]` or `user.stuff = ["beer, "pizza", "doritos"]` but not `user.stuff = [1, "beer", "pizza"]`. If you wanted to do that, you could call serialize on your property in the model.
 
 ## Callbacks
 
