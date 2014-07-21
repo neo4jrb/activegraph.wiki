@@ -1,4 +1,4 @@
-### has_many
+### has_many (outgoing)
 
 A `has_many` declaration is used to generate accessor methods for traversing relationships as well as creating new relationships.
 
@@ -25,9 +25,31 @@ This could also be achieved without using the accessor method, example
 ```ruby
 p = Person.create
 # example 1
-p.outgoing(:friends) << Person.create
+p.outgoing(:friends) << Person.create  # Notice you don't have to declare the relationship !
 
 # example 2
 # See http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Node#create_rel-instance_method
 p.create_rel(:friends, Person.create, {}) # last argument is the properties of the relationship
+```
+
+Example: To retrieve all nodes using the `friends` accessor method
+
+```ruby
+p.friends.to_a # [Person object, ...]
+```
+
+It is also possible to retrieve nodes without using the accessor method.
+```ruby
+p.outgoing(:friends).to_a 
+
+# or, see http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Node#nodes-instance_method
+p.nodes(...)
+```
+
+To retrieve the relationship object instead of the nodes, use the generated `friends_rels` method.
+Example
+```ruby
+p.friends_rels.to_a  # [Neo4j::Relationship objects]
+
+# this can also be done using the Neo4j::Node.rels method
 ```
