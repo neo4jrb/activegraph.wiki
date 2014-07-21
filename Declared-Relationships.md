@@ -112,3 +112,32 @@ class Lesson
   has_many :teachers, model: Teacher, from: :lessons
 end
 ```
+
+Example, To traverse the lessons method:
+
+```ruby
+jimmy = Teacher.create
+math = Lesson.create
+
+jimmy.lessons << math
+
+# same as
+jimmy.create_rel(:lessons, math)
+```
+
+### has_many class:
+
+It is possible to map Neo4j::Relationships to your own ruby class.
+
+```ruby
+class Person
+  include Neo4j::ActiveNode
+  has_many :friends, class: Friendship
+end
+
+class Friendship
+  include Neo4j::ActiveRel
+  property :since
+end
+
+```
