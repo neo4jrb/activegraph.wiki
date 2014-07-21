@@ -1,4 +1,4 @@
-### has_many (outgoing)
+### has_many
 
 A `has_many` declaration is used to generate accessor methods for traversing relationships as well as creating new relationships.
 
@@ -54,7 +54,7 @@ p.friends_rels.to_a  # [Neo4j::Relationship objects]
 # this can also be done using the Neo4j::Node.rels method
 ```
 
-### has_many to: 
+### has_many :to 
 
 The `has_many` method has an `to` parameter which can be used to generate accessor method for different outgoing relationships.
 
@@ -67,7 +67,7 @@ end
 ```
 
  
-### has_many (incoming)
+### has_many :from
 
 The `has_many` method can also be used to generate accessor methods for incoming relationships.
 
