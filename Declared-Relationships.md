@@ -53,3 +53,27 @@ p.friends_rels.to_a  # [Neo4j::Relationship objects]
 
 # this can also be done using the Neo4j::Node.rels method
 ```
+
+### has_many to: 
+
+The `has_many` method has an `to` parameter which can be used to generate accessor method for different outgoing relationships.
+
+```ruby
+class Person
+  include Neo4j::ActiveNode
+  # map accessor method people_i_know to outgoing relationship :knows
+  has_many :people_i_know, to: :knows  
+end
+```
+
+ 
+### has_many (incoming)
+
+The `has_many` method can also be used to generate accessor methods for incoming relationships.
+
+```ruby
+class Person
+  include Neo4j::ActiveNode
+  has_many :known_by, from: :knows
+end
+```
