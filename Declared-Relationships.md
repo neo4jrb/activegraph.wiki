@@ -90,3 +90,25 @@ p2.known_by.to_a # => [p1]
 p1.people_i_know << p2
 p2.known_by.to_a # => [p1]
 ```
+
+### has_many :model
+
+In the examples above the accessor method allows adding any type of nodes to the relationships.
+
+Example
+```ruby
+p1.people_i_know << Neo4j::Node.create 
+```
+
+If you want to declare how two model classes are related you can use the `model` parameter.
+This will also make sure that only nodes of declared types are added to the relationship.
+
+```ruby
+class Teacher
+  has_many :lessons, model: Lesson
+end
+
+class Lesson
+  has_many :teachers, model: Teacher, from: :lessons
+end
+```
