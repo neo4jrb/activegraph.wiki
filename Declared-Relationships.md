@@ -77,3 +77,16 @@ class Person
   has_many :known_by, from: :knows
 end
 ```
+
+Example, To create incoming relationships
+
+```ruby
+p1 = Person.create
+p2 = Person.create
+p2.known_by << p1
+p2.known_by.to_a # => [p1]
+
+# this is the same as:
+p1.people_i_know << p2
+p2.known_by.to_a # => [p1]
+```
