@@ -117,7 +117,10 @@ end
 
 Properties can be indexed using the `index` method, see example above.
 
-## Property Serialization
+### Property Index
+
+
+### Property Serialization
 
 Pass a property name as a symbol to the `serialize` method if you want to save a hash or an array with mixed object types* to the database.
 
@@ -282,56 +285,24 @@ For more information on Query objects, see the Neo4j::Core::Query documentation 
 You can also use the orm_adapter API, by calling #to_adapter on your class.
 See the API, https://github.com/ianwhite/orm_adapter
 
-### Where, Order, Fluent API - NOT IMPLEMENTED
-
-**Not Implemented Yet**
-
-```
-# Simple helper for the cypher where clause, http://docs.neo4j.org/chunked/stable/query-where.html
-Blog.where(:n, 'n.name = {name} XOR (n.age < {age} AND n.name = "Tobias") OR NOT (n.name = "Tobias" OR
-  n.name={name}', name: 'Peter', age: 30)
-
-# Order
-Blog.order(created_at: :desc)
-
-# Chaining methods
-Blog.where(:n, 'n.name = {name}', name: 'Andreas').order(:name, text: :asc)
-```
-
-### Match
-
-**Not Implemented Yet**
-Not sure we should impl. this:
-
-```
-# Return all blogs with comments, same as 'MATCH (n:Blog) -[:comments]->(comment) RETURN n' 
-Blog.match(outgoing: :comments)
-
-# Find all comments for blogs made by user andreas
-Blog.comments(user: 'andreas')
-
-# Find all comments made for blogs made last day
-Blog.comments_rels(created_at: [Time.now - 1.day ... Time.now])
-# TODO more possibilities to explore
-```
-
-Can be combined with where and sort
-
-
 ## Cypher
 
-Same as in neo4j-core
+Same as in neo4j-core, see Neo4j::Session.query
 
 ## Relationship
 
-Same as the Neo4j-core API, see https://github.com/andreasronge/neo4j-core
-
+Relationships does not have to be declared in advanced before using them (just like properties).
+Example:
 
 ```
 blog.rels(dir: :outgoing, type: :comments)
 ```
 
+See [Neo4j-core API](https://github.com/andreasronge/neo4j-core)
+
 ### Declared Relationships
+
+Will be changed !
 
 ```
 class Blog
