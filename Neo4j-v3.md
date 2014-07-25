@@ -98,14 +98,12 @@ Example:
 ```ruby
 class Post
   include Neo4j::ActiveNode
-  property :title
+  property :title, index: :exact
   property :text, default: 'bla bla bla'
   property :score, type: Integer, default: 0
 
   validates :title, :presence => true
   validates :score, numericality: { only_integer: true }
-
-  index :title
 
   before_save do
     self.score = score * 100
@@ -115,9 +113,32 @@ class Post
 end
 ```
 
-Properties can be indexed using the `index` method, see example above.
+Properties can be indexed using the `index` argument on the property method, see example above.
 
 ### Property Index
+
+To declare a index on a property
+
+```ruby
+class Person
+  include Neo4j::ActiveNode
+  property :name, index: :exact
+end
+```
+
+Only exact index is currently possible.
+
+### Property Constraint
+
+You can declare that a property should have a unique value.
+
+```ruby
+class Person
+  property :id_number, constraint: :unique # will raise an exception if id_number is not unique
+end
+```
+
+Notice an unique validation is not enough to be 100% sure that a property is unique (because of concurrency issues, just like ActiveRecord). 
 
 
 ### Property Serialization
