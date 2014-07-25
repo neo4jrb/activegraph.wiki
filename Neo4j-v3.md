@@ -257,15 +257,54 @@ Support the Active Model validation, such as:
 
 The `Neo4j::ActiveNode` module has a few ways to query:
 
-### Finding a node
+
+##  id_property
+
+Nodes and relationships have unique ids - `neo_id`.
+Since neo4j ids may be recycled you can instead define the id.
+
+### UUID
+
+An id can be generated for you and stored as an indexed property.
+
+Example
+
+```ruby
+class Person
+  include Neo4j::ActiveNode
+  id_property :my_uuid, auto: :uuid
+end
+```
+
+### User Defined Id
+
+
+The `on` parameter tells which method is used to generate the unique id.
+
+```ruby
+class Person
+  include Neo4j::ActiveNode
+  id_property :personal_id, on: :phone_and_name
+
+  property :name
+  property :phone
+
+  def phone_and_name
+    self.name + self.phone # strange example ...      
+  end
+end
+```
+
+There will always be a unique contraint on all id_properties.
+
+## Finding a node
 
 Find returns one ruby object or nil if none was found.
 
 ```
-# Example, find by id
+# Example, find by id (neo_id or defined by id_property)
 Blog.find(4242)
 ```
-
 
 ### Basic querying
 
