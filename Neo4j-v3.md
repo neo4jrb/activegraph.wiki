@@ -128,6 +128,15 @@ end
 
 Only exact index is currently possible.
 
+Indexes can also be declared like this:
+```ruby
+class Person
+  include Neo4j::ActiveNode
+  property :name
+  index :name
+end
+```
+
 ### Property Constraint
 
 You can declare that a property should have a unique value.
@@ -139,7 +148,7 @@ end
 ```
 
 Notice an unique validation is not enough to be 100% sure that a property is unique (because of concurrency issues, just like ActiveRecord). 
-
+Constraints can also be declared just like indexes separately, see above.
 
 ### Property Serialization
 
