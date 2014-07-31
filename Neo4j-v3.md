@@ -258,10 +258,11 @@ Support the Active Model validation, such as:
 The `Neo4j::ActiveNode` module has a few ways to query:
 
 
-##  id_property
+##  id_property (Primary Key)
 
 Nodes and relationships have unique ids - `neo_id`.
-Since neo4j ids may be recycled you can instead define the id.
+Since Neo4j's id may be recycled you can define which key should act as primary key on `Neo4j::ActiveNode` classes instead of using the internal Neo4j ids. The Neo4j internal id can always be accessed using `Neo4j::ActiveNode#neo_id` 
+You can define which key should act as primary key either (`Neo4j::ActiveNode#id`) on your models or globally in Neo4j::Config or Rails configuration, for example see [config/application.rb](https://github.com/andreasronge/neo4j/blob/master/example/blog/config/application.rb) or [model](https://github.com/andreasronge/neo4j/blob/master/example/blog/app/models/post.rb)
 
 ### UUID
 
