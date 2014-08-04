@@ -178,6 +178,7 @@ Neo4j.rb serializes as JSON by default but pass it the constant Hash as a second
 Implements like Active Records the following callback hooks:
 
 * initialize
+* validation
 * find
 * save
 * create
