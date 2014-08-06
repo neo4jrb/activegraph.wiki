@@ -2,4 +2,5 @@ Neo4j.rb (@neo4j@ gem) is a Ruby wrapper for the [[Neo4j|http://neo4j.org]] grap
 
 h2. Content
 
-* [[neo4j 2.x|Neo4j-2.x]] - Using neo4j together with Rails
+* [[neo4j 3.x|Neo4j.rb-v3-Introduction]] - Unstable 
+* [[neo4j 2.x|Neo4j-2.x]] - Old stable release
