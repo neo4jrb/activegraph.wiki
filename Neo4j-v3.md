@@ -41,11 +41,18 @@ Example of a rails `config/application.rb` file:
 config.neo4j.session_options = { basic_auth: { username: 'foo', password: 'bar'} } 
 config.neo4j.session_type = :server_db 
 config.neo4j.session_path = 'http://localhost:7474'
+config.neo4j[:cache_class_names] = true #improves Cypher performance
 ```
 
 All options from HTTParty are available. For more Information see http://rdoc.info/github/jnunemaker/httparty/HTTParty/ClassMethods  
 
 See https://gist.github.com/andreasronge/11189170 how to configure the Neo4j::Session with basic authentication from a none rails application.
+
+The `cache_class_names` adds a `_classname` property to all nodes during node creation that stores the object's class name. This prevents an extra query to the database when wrapping the node in a Ruby class. To change the property name, add this to `application.rb`:
+
+```
+config.neo4j[:class_name_property] = :new_name
+```
 
 ### Usage from heroku
 Add a Neo4j db to your application:
