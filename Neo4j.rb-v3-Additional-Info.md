@@ -1,3 +1,7 @@
+#### Screen Casts
+
+* [Rails Tv: Getting Started with Neo4j for Ruby on Rails](https://www.rails.tv/videos/7488083/getting-started-with-neo4j-for-ruby-on-rails)
+
 #### Neo4j with devise
 
 See https://github.com/benjackson/devise-neo4j.
