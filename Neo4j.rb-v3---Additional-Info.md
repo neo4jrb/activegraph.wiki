@@ -1,0 +1,18 @@
+### Neo4j with devise
+
+See https://github.com/benjackson/devise-neo4j.
+Use the 2.0.0.alpha.X versions.
+See example application: https://github.com/andreasronge/rails-devise
+
+### neo4j-will_paginate
+
+See https://github.com/subvertallchris/neo4j-will_paginate
+
+### Rails Example
+
+See Rails 4 example: https://github.com/andreasronge/neo4j/tree/3.0/example/blog
+
+### Neo4j Core
+
+The neo4j gem uses the neo4j-core gem, see https://github.com/andreasronge/neo4j-core
+See https://github.com/andreasronge/neo4j-core/tree/3.0
