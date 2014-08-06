@@ -2,6 +2,7 @@ h1. Neo4j v3.0
 
 * [[Neo4j v3.0|Neo4j-v3]]
 * [[Basic Setup|Neo4j-v3-Setup]]
+* [[ActiveNode|Neo4j::ActiveNode]]
 
 h1. Neo4j v2.3
 
