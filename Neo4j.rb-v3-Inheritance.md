@@ -2,7 +2,7 @@ Index, properties and declared relationships (`has_many` and `has_one`) are inhe
 
 Example:
 
-```
+```ruby
   class Vehicle
     include Neo4j::ActiveNode
     property :name, type: String
