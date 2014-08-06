@@ -1,5 +1,3 @@
-# Setup and Basic Use
-
 ### Usage from Ruby
 
 Installation of Neo4j Server and start server:
