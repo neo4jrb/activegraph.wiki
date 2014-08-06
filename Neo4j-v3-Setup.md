@@ -10,7 +10,7 @@ rake neo4j:start
 Example, Open a session to the neo4j server database (in IRB for example)
 
 ```ruby
-  Neo4j::Session.open(:server_db, "http://localhost:7474")
+  Neo4j::Session.open(:server_db)
 ```
 
 After you have created a session you can now use the database, see below.
