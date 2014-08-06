@@ -1,10 +1,16 @@
 There are a few ways to find and return nodes.
 
-Find returns one ruby object or nil if none was found.
+`find` returns one ruby object or nil if none was found.
 
 ```
 # Example, find by id (neo_id or defined by id_property)
 Blog.find(4242)
+```
+
+`find_by` and `find_by!` behave as they do in ActiveRecord, returning the first object matching the criteria or either nil or an error in the case of `find_by!`
+
+```ruby
+Blog.find_by(title: 'Neo4j.rb is awesome')
 ```
 
 ### Basic querying
