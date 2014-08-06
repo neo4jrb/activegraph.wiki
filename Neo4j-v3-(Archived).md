@@ -1,3 +1,5 @@
+THIS PAGE WAS ARCHIVED AUGUST 6, 2014
+
 The Neo4j V3 is a complete rewrite and will work on MRI since you can run it using either the Neo4j server or embedded API. The Neo4j embedded API is only available if running on JRuby.
 
 ### Neo4j-core
