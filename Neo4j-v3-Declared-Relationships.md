@@ -3,6 +3,8 @@
 
 This documentation describes features of the `query_experiment` branch, which are nearing completing and will be merged soon. For the current (August 7, 2014) behavior in master, see [the old docs](https://github.com/andreasronge/neo4j/wiki/Neo4j%3A%3ARails-Relationships) referencing `has_n` and `has_one`.
 
+***
+
 Declare relationships in your models to create methods for getting, setting, and traversing relationships.
 
 There are a few configurable options possible in all relationship declarations. A basic understanding of Neo4j relationships is helpful, bordering on necessary, so see [http://docs.neo4j.org/chunked/stable/graphdb-neo4j-relationships.html](http://docs.neo4j.org/chunked/stable/graphdb-neo4j-relationships.html).
