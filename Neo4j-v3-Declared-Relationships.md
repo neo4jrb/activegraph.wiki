@@ -1,8 +1,13 @@
+## Not yet merged into master!
+**The following describes behavior not yet merged into Master.** 
+
+This documentation describes features of the `query_experiment` branch, which are nearing completing and will be merged soon. For the current (August 7, 2014) behavior in master, see [the old docs](https://github.com/andreasronge/neo4j/wiki/Neo4j%3A%3ARails-Relationships) referencing `has_n` and `has_one`.
+
 Declare relationships in your models to create methods for getting, setting, and traversing relationships.
 
 There are a few configurable options possible in all relationship declarations. A basic understanding of Neo4j relationships is helpful, bordering on necessary, so see [http://docs.neo4j.org/chunked/stable/graphdb-neo4j-relationships.html](http://docs.neo4j.org/chunked/stable/graphdb-neo4j-relationships.html).
 
-### All has_many/has_one methods begin with declaration of direction
+### All has_many/has_one method calls begin with declaration of direction
 Those can be:
 * :in
 * :out
@@ -10,10 +15,9 @@ Those can be:
 
 `:both` comes with the caveat that the relationship created will be outgoing but matches will omit the direction.
 
-Direction is too important to overlook because Neo4j relationships are so different from ActiveRecord, it should be at the forefront. 
-
 ```ruby
 class Show
+  include Neo4j::ActiveNode
   has_many :in, :bands
 end
 ```
@@ -21,6 +25,7 @@ end
 ### Second parameter is a symbol that sets the method and defaults: relationship type and expected object class
 ```ruby
 class Show
+  include Neo4j::ActiveNode
   has_many :in, :bands
 end
 ```
@@ -30,13 +35,16 @@ end
 These are only DEFAULTS, though. All can be overridden.
 
 ### Automatically generated relationship types are prefixed with "#"
-In the above example, the type is "#bands". The reason it is that and not just "bands" is because it acts as a reminder that this relationship type was created by ActiveNode. In practice, the idea is that if you come across this relationship through a match, you don't have to wonder what it is or where it came from, since you will not have specified it explicitly anywhere. It signifies that it was automatically generated.
+In the above example, the relationship type is "#bands". The reason it is that and not just "bands" is because it acts as a reminder that this relationship type was created by ActiveNode. In practice, the idea is that if you come across this relationship through a match, you don't have to wonder what it is or where it came from, since you will not have specified it explicitly anywhere. It signifies that it was automatically generated.
+
+It is considered a best practice to specify a relationship type and not rely on automatic naming. Automatic naming, while helpful, runs the risk of reusing types and just generally making Cypher queries a bit cumbersome (and let's be honest, ugly) should you ever need to use them. 
 
 ### Polymorphic matches and overriding the model
 By default, the second parameter defines the methods to be created and tells the association to look for a class of that name. Use the `model_class` option to specify a target class.
 
 ```ruby
 class Show
+  include Neo4j::ActiveNode
   has_many :in, :bands
   # looks for Band
 
@@ -50,37 +58,42 @@ end
 To define a polymorphic association, pass `model_class` boolean false.
 ```ruby
 class User
-  has_many :out, :managed_objects, model_class: false
+  include Neo4j::ActiveNode
+  has_many :out, :managed_objects, type: 'manages', model_class: false
 end
 
 class Show
-  has_many :in, :admins, type: '#managed_objects', model_class: User
+  include Neo4j::ActiveNode
+  has_many :in, :admins, model_class: User, type: 'manages'
+  # see the notes on "origin" below for a better way of doing this
 end
 
 class Band
-  has_many :in, :admins, type: '#managed_objects', model_class: User
+  include Neo4j::ActiveNode
+  has_many :in, :admins, model_class: User, type: 'manages'
 end
 ```
 
 ### Declaring relationship type
 
-By default, it bases relation type off of the symbol passed. Use `type` to declare a specific type.
+By default, it bases relation type off of the symbol passed. Use `type` to declare a specific type. Doing this is considered a best practice.
 
 ```ruby
 class Show
+  include Neo4j::ActiveNode
   has_many :out, :people_playing_instruments, type: 'performing_bands', model_class: Band
 end
 ```
 
 ### Declaring Origin
 
-Rather than declaring the full relationship on two models, you can use `origin` to reference a starting point.
+Rather than declaring the full relationship on two models, you can use `origin` to reference a "master" association.
 
 ```ruby
 class Show
   include Neo4j::ActiveNode
   has_many :out, :bands, type: 'performing_bands'
-  has_one :out, :headliner, model_class: Band, type: 'headliner'
+  has_one :out, :headliner, model_class: Band, type: 'headlined_by'
 end
 
 class Band
@@ -90,4 +103,65 @@ class Band
 end
 ```
 
-The benefit of this is that changing the relationship types declared on Show will not require updates to Band. There is still a dependency -- changing the method on Show will break Band -- but this is testable and easy to catch.
+The benefit of this is that changing the relationship types declared on Show will not require updates to Band. There is still a dependency -- changing the method on Show will break Band -- but this is testable and very easy to catch.
+
+## Relationship callbacks
+**pending implementation**
+
+You can specify before and after callback methods on all declared relationships. There are some simple guidelines:
+
+* Your callback methods must accept two parameters: the first for the "from" node, the second for the "to" node.
+* If your before callback explicitly returns `false`, the relationship will not be created.
+* *has_n* relationship setters will return false if a callback explicitly returns `false`, *has_one* will always return the object passed into the setter, so check for failure if you need to take action in your app
+
+```ruby
+class Topic
+  include Neo4j::ActiveNode
+  property :last_post, type: DateTime
+
+  has_many :in, :posts, before: :check_poster, after: :set_topic_stats
+  has_one :out, :poster, model_class: User
+
+  private
+
+  def check_poster(from, to)
+    return false if from.poster.nil?
+  end
+
+  def set_topic_stats(from, to)
+    #in this example, to == self. Use whichever feels right for you.
+    self.poster = from.poster
+    self.last_post = DateTime.now
+    self.save
+  end
+end
+
+class Post
+  include Neo4j::ActiveNode
+
+  has_one :in, :poster, model_class: User, origin: :posts, before: :check_post_privileges, after: :notify_friends
+
+  def check_post_privileges(from, to)
+    return false if to.allowed_to_post == false
+  end
+
+  def notify_friends(from, to)
+    # call a method to notify the poster's friends of a new post
+    from.notify_friends(self)
+  end
+end
+
+# elsewhere in the app...
+
+if !(@topic.posts << post)
+  #raise an error, notify someone, do something...
+end
+
+# but what if...
+@post.poster = @user
+# has_one callbacks do not return false, so check after setting
+if @topic.poster.nil?
+  notify_admins_banned_user_is_being_shady
+end
+
+```
