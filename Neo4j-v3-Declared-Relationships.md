@@ -54,7 +54,7 @@ class User
 end
 
 class Show
-  has_many :in, :admins, rel_type: '#managed_objects', model_class: User
+  has_many :in, :admins, type: '#managed_objects', model_class: User
 end
 
 class Band
@@ -64,11 +64,11 @@ end
 
 ### Declaring relationship type
 
-By default, it bases relation type off of the symbol passed. Use `rel_type` to declare a specific type.
+By default, it bases relation type off of the symbol passed. Use `type` to declare a specific type.
 
 ```ruby
 class Show
-  has_many :out, :people_playing_instruments, rel_type: 'performing_bands', model_class: Band
+  has_many :out, :people_playing_instruments, type: 'performing_bands', model_class: Band
 end
 ```
 
@@ -79,8 +79,8 @@ Rather than declaring the full relationship on two models, you can use `origin` 
 ```ruby
 class Show
   include Neo4j::ActiveNode
-  has_many :out, :bands, rel_type: 'performing_bands'
-  has_one :out, :headliner, model_class: Band, rel_type: 'headliner'
+  has_many :out, :bands, type: 'performing_bands'
+  has_one :out, :headliner, model_class: Band, type: 'headliner'
 end
 
 class Band
