@@ -47,7 +47,7 @@ class Show
   # overrides default
 end
 ```
-To define a polymorphic association, pass `model` boolean false.
+To define a polymorphic association, pass `model_class` boolean false.
 ```ruby
 class User
   has_many :out, :managed_objects, model_class: false
