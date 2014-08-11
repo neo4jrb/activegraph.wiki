@@ -177,13 +177,18 @@ from_node.create_rel("FRIENDS", to_node)
 
 ...and add properties to the relationship.
 
-```
+```ruby
 from_node.create_rel("FRIENDS", to_node, :weight=>1)
 ```
 
 Querying an undeclared relationship is same as querying any declared relationship.  
 
-```
+```ruby
 from_node.rels(dir: :outgoing, type: "FRIENDS")
 to_node.rels(dir: :incoming, type: "FRIENDS")
+
+from_node.rels(dir: :outgoing, type: "FRIENDS").each do |rel|
+   puts rel.start_node # from_node itself
+   puts rel.end_node # to_node
+end
 ```
