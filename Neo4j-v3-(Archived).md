@@ -359,6 +359,47 @@ blog.where(title: 'neo4j').query_as(:blog).match("blog<--(comment:Comment)").whe
 
 For more information on Query objects, see the Neo4j::Core::Query documentation (LINK TO YARD DOCS NEEDED)
 
+### Associations
+
+`has_many` and `has_one` associations can also be defined on ActiveNode models to make querying and creating relationships easier.
+
+```ruby
+class Post
+  include Neo4j::ActiveNode
+  has_many :in, :comments, origin: :post
+  has_one :out, :author, type: :author, model_class: Person
+end
+
+class Comment
+  include Neo4j::ActiveNode
+  has_one :out, :post, type: :post
+  has_one :out, :author, type: :author, model_class: Person
+end
+
+class Person
+  include Neo4j::ActiveNode
+  has_many :in, :posts, origin: :author
+  has_many :in, :comments, origin: :author
+end
+```
+
+You can query associations:
+
+```ruby
+post.comments.to_a          # Array of comments
+comment.post                # Post object
+comment.post.comments       # Original comment and all of it's siblings.  Makes just one query
+post.comments.authors.posts # All posts of people who have commented on the post.  Still makes just one query
+```
+
+You can create associations
+
+```ruby
+post.comments = [comment1, comment2]  # Removes all existing relationships
+post.comments << comment3             # Creates new relationship
+
+comment.post = post1                  # Removes all existing relationships
+```
 
 ### Orm_Adapter
 
