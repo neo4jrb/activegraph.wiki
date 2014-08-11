@@ -36,7 +36,7 @@ end
 * Looks for constant Band
 These are only DEFAULTS, though. All can be overridden.
 
-### Automatically generated relationship types are prefixed with "#"
+### Declared (auto-generated) relationship types are prefixed with "#"
 In the above example, the relationship type is "#bands". The reason it is that and not just "bands" is because it acts as a reminder that this relationship type was created by ActiveNode. In practice, the idea is that if you come across this relationship through a match, you don't have to wonder what it is or where it came from, since you will not have specified it explicitly anywhere. It signifies that it was automatically generated.
 
 It is considered a best practice to specify a relationship type and not rely on automatic naming. Automatic naming, while helpful, runs the risk of reusing types and just generally making Cypher queries a bit cumbersome (and let's be honest, ugly) should you ever need to use them. 
