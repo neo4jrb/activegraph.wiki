@@ -165,5 +165,25 @@ end
 if @topic.poster.nil?
   notify_admins_banned_user_is_being_shady
 end
+```
 
+### Creating and querying undeclared relationships
+
+You can create an undeclared relationship between two `Neo4j::ActiveNode` models.
+
+```
+from_node.create_rel("FRIENDS", to_node)
+```
+
+...and add properties to the relationship.
+
+```
+from_node.create_rel("FRIENDS", to_node, :weight=>1)
+```
+
+Querying an undeclared relationship is same as querying any declared relationship.  
+
+```
+from_node.rels(dir: :outgoing, type: "FRIENDS")
+to_node.rels(dir: :incoming, type: "FRIENDS")
 ```
