@@ -112,7 +112,7 @@ The benefit of this is that changing the relationship types declared on Show wil
 
 You can specify before and after callback methods on all declared relationships. There are some simple guidelines:
 
-* Your callback methods must accept two parameters: the first for the "from" node, the second for the "to" node.
+* Your callback methods must accept one parameter that represents the other node in the relationship. Use `self` for the node where the method is defined.
 * If your before callback explicitly returns `false`, the relationship will not be created.
 * *has_n* relationship setters will return false if a callback explicitly returns `false`, *has_one* will always return the object passed into the setter, so check for failure if you need to take action in your app
 
@@ -126,13 +126,12 @@ class Topic
 
   private
 
-  def check_poster(from, to)
-    return false if from.poster.nil?
+  def check_poster(other)
+    return false if other.poster.nil?
   end
 
-  def set_topic_stats(from, to)
-    #in this example, to == self. Use whichever feels right for you.
-    self.poster = from.poster
+  def set_topic_stats(other)
+    self.poster = other.poster
     self.last_post = DateTime.now
     self.save
   end
@@ -143,13 +142,13 @@ class Post
 
   has_one :in, :poster, model_class: User, origin: :posts, before: :check_post_privileges, after: :notify_friends
 
-  def check_post_privileges(from, to)
-    return false if to.allowed_to_post == false
+  def check_post_privileges(other)
+    return false if other.allowed_to_post == false
   end
 
   def notify_friends(from, to)
     # call a method to notify the poster's friends of a new post
-    from.notify_friends(self)
+    other.notify_friends(self)
   end
 end
 
