@@ -166,7 +166,7 @@ if @topic.poster.nil?
 end
 ```
 
-### Creating and querying undeclared relationships
+## Creating and querying undeclared relationships
 
 You can create an undeclared relationship between two `Neo4j::ActiveNode` models.
 
@@ -191,3 +191,18 @@ from_node.rels(dir: :outgoing, type: "FRIENDS").each do |rel|
    puts rel.end_node # to_node
 end
 ```
+
+## Returning relationships
+
+There are a few different ways to return a relationship object. If you traversing a relationship between two nodes and want to work with the relationship between them at the same time, an easy way to do that is with `each_with_rel`.
+
+```ruby
+student = Student.first
+student.lessons(:node, :rel).each_with_rel do |node, rel|
+  puts n.name
+  puts rel[:name] #at the moment, rel props are only accessible by keys, not accessor methods
+end
+```
+Note that you must assign node and relationship identifiers in your association method call.
+
+The result is one query and one method call instead of two.
