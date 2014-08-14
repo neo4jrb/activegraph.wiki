@@ -1,6 +1,4 @@
-Transactions is implemented in neo4j-core.
 All operations are automatically wrapped in transactions.
-
 Example of how to rollback a transaction:
 
 ```ruby
@@ -15,6 +13,8 @@ end
 
 * [Neo4j::Transaction](http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Transaction#new-instance_method)
 * [Neo4j::Transaction instance](http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Transaction/Instance)
+
+`Neo4j::Transaction` is implemented in [neo4j-core](https://github.com/andreasronge/neo4j-core).
 
 ### Limitations
 
