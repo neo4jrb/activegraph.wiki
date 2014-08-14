@@ -6,6 +6,7 @@ h1. Neo4j v3.0
 * [[Declared Relationships|Neo4j-v3-Declared-Relationships]]
 * [[Inheritance|Neo4j.rb-v3-Inheritance]]
 * [[Search and Match|Search-and-Match]]
+* [[Transaction|Transaction]]
 * [[Additional Info|Neo4j.rb-v3-Additional-Info]]
 
 h1. Neo4j v2.3
