@@ -1,4 +1,3 @@
-
 Transactions is implemented in neo4j-core.
 All operations are automatically wrapped in transactions.
 
@@ -19,7 +18,7 @@ end
 
 ### Limitations
 
-* The query api (example `Neo4j::Session.query` or `Person.where`) can only return properties since limitations in the Neo4j Server Rest API (this works in the embedded db).
+* The query api (example `Neo4j::Session.query` or `Person.where`) can only return properties because limitations in the Neo4j Server Rest API (this works in the embedded db).
 * Transactions are thread confined and can be nested as ["flat nested transactions"](http://docs.neo4j.org/chunked/milestone/transactions-interaction.html)
 
 
