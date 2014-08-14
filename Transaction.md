@@ -1,0 +1,25 @@
+
+Transactions is implemented in neo4j-core.
+All operations are automatically wrapped in transactions.
+
+Example of how to rollback a transaction:
+
+```ruby
+Neo4j::Transaction.run do |tx|
+   Neo4j::Node.create
+   Person.create
+   tx.fail
+end
+```
+
+### API
+
+* [Neo4j::Transaction](http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Transaction#new-instance_method)
+* [Neo4j::Transaction instance](http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Transaction/Instance)
+
+### Limitations
+
+* The query api (example `Neo4j::Session.query` or `Person.where`) can only return properties since limitations in the Neo4j Server Rest API (this works in the embedded db).
+* Transactions are thread confined and can be nested as ["flat nested transactions"](http://docs.neo4j.org/chunked/milestone/transactions-interaction.html)
+
+
