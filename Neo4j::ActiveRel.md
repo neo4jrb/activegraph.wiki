@@ -3,6 +3,12 @@ The following contain notes for the code currently (8/14/2014) in the `activerel
 
 **ActiveRel** is Neo4j.rb 3.0's the relationship wrapper. It allows one to create relationship models, from which point you gain validations, callbacks, and easy access to properties and associated nodes.
 
+## Benefits
+
+* Separation of relationship logic instead of shoehorning it into Node models
+* Validations, callbacks, custom methods, etc.
+* Centralize relationship type, no longer need to use `:type` or `:origin` options in models
+
 ## Setup
 
 ActiveRel model definitions have four requirements:
@@ -41,7 +47,7 @@ end
 
 ### From an ActiveRel Model
 
-Once setup, ActiveRel models follow the same rules as ActiveNode in regard to properties: properties must be explicitly defined with the `property` method, property types are not required unless you want something other than String.
+Once setup, ActiveRel models follow the same rules as ActiveNode in regard to properties. Declare them to create setter/getter methods, set them to `created_at` or `updated_at` for automatic timestamps.
 
 ActiveRel instances require related nodes before they can be saved. Set these using the `from_node` and `to_node` methods.
 
@@ -61,14 +67,14 @@ rel = EnrolledIn.create(from_node: student, to_node: lesson)
 
 ### From a `has_many` or `has_one` association
 
-Pass the `:rel_type` option in a declared association with the constant of an ActiveRel model. When that relationship is created, it will add a hidden `_classname` property with that model's name. 
+Pass the `:rel_type` option in a declared association with the constant of an ActiveRel model. When that relationship is created, it will add a hidden `_classname` property with that model's name. The association will use the type declared in the ActiveRel model and it will raise an error if it is included in more than one place. 
 
-**Note that the relationship's creation is not delegated to the ActiveRel model in this case!** This means that callbacks and validations will not be run. Additionally, the type declared in your model will be used. To take advantage of callbacks and validations, declare your relationship using your ActiveRel model as described above.
+To take advantage of callbacks and validations, declare your relationship using your ActiveRel model as described above.
 
 ```ruby
 class Student
   include Neo4j::ActiveNode
-  has_many :out, :lessons, type: 'enrolled_in',  rel_class: EnrolledIn
+  has_many :out, :lessons, rel_class: EnrolledIn
 end
 ```
 
