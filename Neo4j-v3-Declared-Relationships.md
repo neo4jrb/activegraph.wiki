@@ -101,7 +101,6 @@ end
 The benefit of this is that changing the relationship types declared on Show will not require updates to Band. There is still a dependency -- changing the method on Show will break Band -- but this is testable and very easy to catch.
 
 ## Relationship callbacks
-**pending implementation**
 
 You can specify before and after callback methods on all declared relationships. There are some simple guidelines:
 
@@ -199,3 +198,7 @@ end
 Note that you must assign node and relationship identifiers in your association method call.
 
 The result is one query and one method call instead of two.
+
+## Advanced Functionality
+
+See [[Neo4j::ActiveRel|Neo4j::ActiveRel]] for notes about using ActiveRel models for advanced options.
