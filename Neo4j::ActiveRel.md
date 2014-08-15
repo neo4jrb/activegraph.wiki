@@ -3,7 +3,9 @@ The following contain notes for the code currently (8/14/2014) in the `activerel
 
 **ActiveRel** is Neo4j.rb 3.0's the relationship wrapper. ActiveRel objects share most of their behavior with ActiveNode objects. It is purely optional and offers advanced functionality for complex relationships.
 
-## Benefits
+## When to Use?
+
+It is not always necessary to use ActiveRel models but if you have the need for validation, callback, or working with properties on unpersisted relationships, it is the solution.
 
 * Separation of relationship logic instead of shoehorning it into Node models
 * Validations, callbacks, custom methods, etc.
