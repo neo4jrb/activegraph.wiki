@@ -12,6 +12,11 @@ See example application: https://github.com/andreasronge/rails-devise
 
 See https://github.com/subvertallchris/neo4j-will_paginate
 
+#### neo4jrb-paperclip
+
+Leo Lou's original gem updated for Neo4j.rb 3.0.
+See https://github.com/subvertallchris/neo4jrb-paperclip
+
 #### Rails Example
 
 See Rails 4 example: https://github.com/andreasronge/neo4j/tree/3.0/example/blog
