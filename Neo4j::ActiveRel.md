@@ -1,6 +1,3 @@
-# PRERELEASE NOTES
-The following contain notes for the code currently (8/17/2014) in the `master` branch.
-
 **ActiveRel** is Neo4j.rb 3.0's the relationship wrapper. ActiveRel objects share most of their behavior with ActiveNode objects. It is purely optional and offers advanced functionality for complex relationships.
 
 ## When to Use?
