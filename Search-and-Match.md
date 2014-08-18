@@ -27,6 +27,15 @@ Blog.where(title: 'neo4j')
 Person.where(age: 30).order(age: :desc).limit(5)
 ```
 
+Use the `params` method to perform more detailed searches.
+
+```
+Student.where(age: '{age}', name: '{name}', home_town: '{home_town}').params(age: params[:age], name: params[:name], home_town: params[:home_town]).first
+Student.query_as(:s).where("s.age < {age} AND s.name = {name} AND s.home_town = {home_town}").params(age: params[:age], name: params[:name], home_town: params[:home_town]).pluck(:s)
+```
+
+When using quotes within a `where` clause, you can use full cypher syntax. See http://docs.neo4j.org/chunked/stable/query-syntax.html.
+
 ### Detailed querying
 
 The ActiveNode.query_as and ActiveNode#query_as methods return Query objects which allow you to chain together query clauses and then determine how you'd like the results to be returned.
