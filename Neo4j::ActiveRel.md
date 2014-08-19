@@ -146,6 +146,11 @@ class User
   has_many :out, :managed_teachers, model_class: Teacher, rel_class: ManagedRel
   has_many :out, :managed_events,   model_class: Event,   rel_class: ManagedRel
   has_many :out, :managed_objects,  model_class: false,   rel_class: ManagedRel
+  
+  def update_stats
+    managed_stats += 1
+    save
+  end
 end
 
 class ManagedRel
@@ -157,8 +162,7 @@ class ManagedRel
   type 'manages'
 
   def update_user_stats
-    from_node.managed_stats += 1
-    from_node.save
+    from_node.update_stats
   end
  
   def manageable_object
