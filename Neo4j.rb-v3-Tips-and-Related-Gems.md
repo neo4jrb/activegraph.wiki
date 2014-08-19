@@ -1,3 +1,13 @@
+#### Preventing Cypher Injection
+
+Always use `params` with queries to protect yourself from Cypher injection. It also allows the server to cache execution paths, which will lead to better performance.
+
+```
+Student.lessons(:l, :r).where("r.grade > '{grade}'").params(grade: 89)
+```
+
+### Related Gems
+
 #### Screen Casts
 
 * [Rails Tv: Getting Started with Neo4j for Ruby on Rails](https://www.rails.tv/videos/7488083/getting-started-with-neo4j-for-ruby-on-rails)
