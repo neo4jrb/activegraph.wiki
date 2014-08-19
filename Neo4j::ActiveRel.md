@@ -151,6 +151,7 @@ end
 class ManagedRel
   include Neo4j::ActiveRel
   after_create :update_user_stats
+  validate :manageable_object
   from_class User
   to_class :any
   type 'manages'
@@ -159,12 +160,21 @@ class ManagedRel
     from_node.managed_stats += 1
     from_node.save
   end
+ 
+  def manageable_object
+    errors.add(:to_node) unless to_node.respond_to?(:managed_by)
+  end
 end
 
-ManagedRel.create(from_node: user, to_node: lesson)
-```
+# elsewhere
+rel = ManagedRel.new(from_node: user, to_node: any_node)
+if rel.save
+  # validation passed, to_node is a manageable object
+else
+  # something is wrong
+end
 
-Since associations are responsible for generating their own queries to related objects, `User.managed_lessons` will always look for nodes with label `:Lesson`.
+```
 
 ## Additional methods
 
