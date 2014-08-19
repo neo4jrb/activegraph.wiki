@@ -131,6 +131,41 @@ rel.to_node
 ```
 As you can see, this returns objects of type `RelatedNode` which delegate to the nodes. This allows for lazy loading when a relationship is returned in the future: the nodes are not loaded until you interact with them, which is beneficial with something like `each_with_rel` where you already have access to the nodes and do not want superfluous calls to the server.
 
+## Advanced Usage
+
+#### Separation of Relationship Logic
+
+ActiveRel really shines when you have multiple associations that share a relationship type. You can use a rel model to separate the relationship logic and just let the node models be concerned with the labels of related objects.
+
+```ruby
+class User
+  include Neo4j::ActiveNode
+  property :managed_stats, type: Integer #store the number of managed objects to improve performance
+
+  has_many :out, :managed_lessons,  model_class: Lesson,  rel_class: ManagedRel
+  has_many :out, :managed_teachers, model_class: Teacher, rel_class: ManagedRel
+  has_many :out, :managed_events,   model_class: Event,   rel_class: ManagedRel
+  has_many :out, :managed_objects,  model_class: false,   rel_class: ManagedRel
+end
+
+class ManagedRel
+  include Neo4j::ActiveRel
+  after_create :update_user_stats
+  from_class User
+  to_class :any
+  type 'manages'
+
+  def update_user_stats
+    from_node.managed_stats += 1
+    from_node.save
+  end
+end
+
+ManagedRel.create(from_node: user, to_node: lesson)
+```
+
+Since associations are responsible for generating their own queries to related objects, `User.managed_lessons` will always look for nodes with label `:Lesson`.
+
 ## Additional methods
 
 `:type` instance method, `_:type` class method: return the relationship type of the model
