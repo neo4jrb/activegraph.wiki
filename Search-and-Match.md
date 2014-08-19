@@ -27,7 +27,7 @@ Blog.where(title: 'neo4j')
 Person.where(age: 30).order(age: :desc).limit(5)
 ```
 
-Use the `params` method to perform more detailed searches.
+You should use `params` method whenever dealing with user-submitted data in a `where` clause to prevent Cypher injection.
 
 ```
 Student.where(age: '{age}', name: '{name}', home_town: '{home_town}').params(age: params[:age], name: params[:name], home_town: params[:home_town]).first
