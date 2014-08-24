@@ -123,11 +123,6 @@ Support the Active Model validation, such as:
 * validates :age, presence: true
 * validates_uniqueness_of :name, :scope => :adult
 
-## Query
-
-The `Neo4j::ActiveNode` module has a few ways to query:
-
-
 ##  id_property (Primary Key)
 
 Nodes and relationships have unique ids - `neo_id`.
