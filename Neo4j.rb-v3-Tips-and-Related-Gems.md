@@ -1,10 +1,36 @@
-#### Preventing Cypher Injection
+### Preventing Cypher Injection
 
 Always use `params` with queries to protect yourself from Cypher injection. It also allows the server to cache execution paths, which will lead to better performance.
 
 ```
 Student.lessons(:l, :r).where("r.grade > '{grade}'").params(grade: 89)
 ```
+
+### Testing
+
+## Testing
+
+Install a Neo4j test server
+
+```
+rake neo4j:install[community-2.1.3,test]
+```
+
+Configure it using a different server port e.g. 7475
+
+```
+rake neo4j:config[test,7475]
+```
+
+Edit the test configuration `config/environments/test'
+
+```
+config.neo4j.session_type = :server_db
+config.neo4j.session_path = 'http://localhost:7475'
+```
+
+See example: [Rails Blog Example](https://github.com/andreasronge/neo4j/tree/master/example/blog)
+
 
 ### Related Gems
 
