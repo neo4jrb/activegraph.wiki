@@ -8,8 +8,6 @@ Student.lessons(:l, :r).where("r.grade > '{grade}'").params(grade: 89)
 
 ### Testing
 
-## Testing
-
 Install a Neo4j test server
 
 ```
