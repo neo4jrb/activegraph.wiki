@@ -1,19 +1,7 @@
-Example of how to rollback a transaction:
+Neo4j.rb (@neo4j@ gem) is a Ruby wrapper for the [[Neo4j|http://neo4j.org]] graph database.
 
-```ruby
-Neo4j::Transaction.run do |tx|
-   Neo4j::Node.create
-   Person.create
-   tx.fail
-end
-```
+h2. Content
 
-**There are many limitations using transaction together with the Neo4j Server. See core wiki. **
-
-### API
-
-
-* [Neo4j::Transaction class YARD](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Transaction.html)
-* [Neo4j::Transaction instance YARD](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Transaction/Instance.html)
-* [Neo4j::Transaction Core Wiki](https://github.com/andreasronge/neo4j-core/wiki/Transaction)
+* [[neo4j 3.x|Neo4j.rb-v3-Introduction]]
+* [[neo4j 2.x|Neo4j-2.x]] - Old stable release
 
