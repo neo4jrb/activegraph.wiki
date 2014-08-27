@@ -1,4 +1,5 @@
 Neo4j.rb (@neo4j@ gem) is a Ruby wrapper for the [[Neo4j|http://neo4j.org]] graph database.
+It is a "Drop in" replacement for Rails Active Record.
 
 h2. Content
 
