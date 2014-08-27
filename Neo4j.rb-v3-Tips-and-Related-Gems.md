@@ -6,6 +6,10 @@ Always use `params` with queries to protect yourself from Cypher injection. It a
 Student.lessons(:l, :r).where("r.grade > '{grade}'").params(grade: 89)
 ```
 
+### Rails Example
+
+* [a very basic rails app](https://github.com/andreasronge/neo4j/tree/3.0/example/blog)
+* [Enrollment Demot](https://github.com/cheerfulstoic/neo4j_enrollment_demo)
 
 ### Related Gems
 
@@ -27,10 +31,6 @@ See https://github.com/subvertallchris/neo4j-will_paginate
 
 Leo Lou's original gem updated for Neo4j.rb 3.0.
 See https://github.com/subvertallchris/neo4jrb-paperclip
-
-#### Rails Example
-
-See Rails 4 example: https://github.com/andreasronge/neo4j/tree/3.0/example/blog
 
 #### Neo4j Core
 
