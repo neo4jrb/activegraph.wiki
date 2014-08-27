@@ -8,7 +8,7 @@ Neo4j::Transaction.run do |tx|
 end
 ```
 
-**There are many limitations using the transaction together with the Neo4j Server.**
+**There are many limitations using the transaction together with the Neo4j Server. See the core wiki.**
 
 ### API
 
