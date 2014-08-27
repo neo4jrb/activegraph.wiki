@@ -8,9 +8,12 @@ Neo4j::Transaction.run do |tx|
 end
 ```
 
+**There are many limitations using the transaction together with the Neo4j Server.**
+
 ### API
 
 
-* [Neo4j::Transaction YARD](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Transaction.html)
+* [Neo4j::Transaction class YARD](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Transaction.html)
+* [Neo4j::Transaction instance YARD](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Transaction/Instance.html)
 * [Neo4j::Transaction Core Wiki](https://github.com/andreasronge/neo4j-core/wiki/Transaction)
 
