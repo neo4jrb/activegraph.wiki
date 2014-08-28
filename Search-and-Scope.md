@@ -1,4 +1,4 @@
-## ActiveRecord styled scope
+Scope allows you to reuse queries and make them more readable. It is also possible to combine scope queries with declared relationships, e.g. `friends.top_students`, see below.
 
 Neo4j.rb implements scope in a similar way to [ActiveRecord scope](http://guides.rubyonrails.org/active_record_querying.html#scopes)
 
