@@ -3,7 +3,7 @@
 Neo4j.rb implements scope in a similar way to [ActiveRecord scope](http://guides.rubyonrails.org/active_record_querying.html#scopes)
 
 
-### Examples
+### Example, parameters
 
 ```ruby
 class Person
@@ -15,7 +15,7 @@ end
 Person.level(3)
 ```
 
-### 
+### Example, scope chain
 
 ```ruby
 class Person
