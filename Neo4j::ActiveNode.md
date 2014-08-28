@@ -161,9 +161,11 @@ class Person
 end
 ```
 
-There will always be a unique contraint on all id_properties.
+There will always be a unique constraint on all id_properties.
 
 ### Associations
+
+What follows is an overview of adding associations to models. For more detailed information, see [[Declared Relationships|Neo4j-v3-Declared-Relationships]].
 
 `has_many` and `has_one` associations can also be defined on ActiveNode models to make querying and creating relationships easier.
 
