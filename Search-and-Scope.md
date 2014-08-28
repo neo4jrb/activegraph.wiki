@@ -9,7 +9,7 @@ Neo4j.rb implements scope in a similar way to [ActiveRecord scope](http://guides
 class Person
   include Neo4j::ActiveNode
   property :level_num
-  scope :level, -> (num) { where(level_num: num)}
+  scope :level, ->(num){ where(level_num: num)}
 end
 
 Person.level(3)
