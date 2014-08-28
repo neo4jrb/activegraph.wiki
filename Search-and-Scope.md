@@ -1,0 +1,47 @@
+## ActiveRecord styled scope
+
+Neo4j.rb implements scope in a similar way to [ActiveRecord scope](http://guides.rubyonrails.org/active_record_querying.html#scopes)
+
+
+### Examples
+
+```ruby
+class Person
+  include Neo4j::ActiveNode
+  property :level_num
+  scope :level, -> (num) { where(level_num: num)}
+end
+
+Person.level(3)
+```
+
+### 
+
+```ruby
+class Person
+  include Neo4j::ActiveNode
+  property :name
+  property :score
+  property :level_num
+  has_many :out, :friends, model_class: self
+  scope :top_students, -> { where(score: 1000)}
+end
+
+# from one person node
+a_person.friends.top_students.friends
+
+# from all person nodes
+Person.top_students.friends
+```
+
+
+### Example, order
+
+```ruby
+class Person
+  include Neo4j::ActiveNode
+  scope :in_order, -> (identifier){ order("#{identifier}.level_num DESC")}
+end
+Person.as(:people).in_order(:people)
+```
+
