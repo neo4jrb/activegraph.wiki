@@ -40,7 +40,7 @@ Person.top_students.friends
 ```ruby
 class Person
   include Neo4j::ActiveNode
-  scope :in_order, -> (identifier){ order("#{identifier}.level_num DESC")}
+  scope :in_order, ->(identifier){ order("#{identifier}.level_num DESC")}
 end
 Person.as(:people).in_order(:people)
 ```
