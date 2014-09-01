@@ -7,7 +7,7 @@ h1. Neo4j v3.0
 * [[Neo4j::ActiveRel|Neo4j::ActiveRel]]
 * [[Declared Relationships|Neo4j-v3-Declared-Relationships]]
 * [[Inheritance|Neo4j.rb-v3-Inheritance]]
-* [[Search and Match|Search-Match-with-the-Cypher-DSL]]
+* [[Search and Match with the Cypher DSL|Search-and-Match]]
 * [[Search and Scope|Search-and-Scope]]
 * [[Transaction|Transaction]]
 * [[Optimized Methods|Optimized Methods]]
