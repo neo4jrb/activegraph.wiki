@@ -67,7 +67,7 @@ If you want something other than the last object or you want distinct results, u
 
 `pluck` is used to return matched nodes or relationships in queries. There are two reasons to use it:
 
-*You want to return a node or group of nodes from a query other than just the nodes at the end of the chain.*
+**You want to return a node or group of nodes from a query other than just the nodes at the end of the chain.**
 
 ```ruby
 #pluck not needed, returns the lessons that are level 101 of all users who are age 30
@@ -80,7 +80,7 @@ User.as(:u).where(age: 30).lessons.where(level: 101).pluck(:u)
 #return both the users and the lessons
 User.as(:u).where(age: 30).lessons(:l).where(level: 101).pluck(:u, :l)
 ```
-*You want distinct results.*
+**You want distinct results.**
 ```ruby
 #assign your node an identifier, call pluck with a string
 User.where(age: 30).lessons(:l).where(level: 101).pluck('DISTINCT l')
