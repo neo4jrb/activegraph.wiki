@@ -53,10 +53,55 @@ blog.query_as(:blog).match("blog<-[:COMMENTS_ON]-(:Comment)<-[:AUTHORED]-(author
 blog.where(title: 'neo4j').query_as(:blog).match("blog<--(comment:Comment)").where("comment.created_at >= '2014-07-09'").pluck(:comment)
 ```
 
-Note that you can return/pluck with strings as well as use DISTINCT (i.e. `.pluck('field1, DISTINCT field2')`).  When you return `DISTINCT field` the value will be available via the field name's method (without the DISTINCT). 
 
-For more information on Query objects, see the Neo4j::Core::Query documentation (LINK TO YARD DOCS NEEDED)
+For more information on Query objects, see the (Neo4j::Core::Query documentation)[https://github.com/neo4jrb/neo4j-core/wiki/Queries#examples].
 
+### Returning objects
+An explicit return method does not need to be called if you want to return the last matching node in a query chain.
+```ruby
+User.where(age: 30).lessons.where(level: 101)
+```
+Calling `each` on this would iterate through objects of class Lesson, no need to tell it what to return.
+
+If you want something other than the last object or you want distinct results, use `pluck` or `return`. `return` is a method from *neo4j-core* and is usable after calling `query` or `query_as`, so see [neo4j-core docs](https://github.com/neo4jrb/neo4j-core/wiki/Queries#examples) for examples. This will focus on `pluck`.
+
+`pluck` is used to return matched nodes or relationships in queries. There are two reasons to use it:
+
+*You want to return a node or group of nodes from a query other than just the nodes at the end of the chain.*
+
+```ruby
+#pluck not needed, returns the lessons that are level 101 of all users who are age 30
+User.where(age: 30).lessons.where(level: 101)
+#call each, first, include?, etc,...
+
+#return the users who are age 30 and have lessons with level 101
+User.as(:u).where(age: 30).lessons.where(level: 101).pluck(:u)
+
+#return both the users and the lessons
+User.as(:u).where(age: 30).lessons(:l).where(level: 101).pluck(:u, :l)
+```
+*You want distinct results.*
+```ruby
+#assign your node an identifier, call pluck with a string
+User.where(age: 30).lessons(:l).where(level: 101).pluck('DISTINCT l')
+```
+In both cases, pluck expects a node identifier.
+
+You can also pluck relationships based on their identifiers.
+
+```ruby
+# return the relationship between users, age 30, who have lessons with level 101
+User.where(age: 30).lessons(:l, :rel).where(level: 101).pluck(:rel)
+```
+Note that plucking the relationship may not be necessary if you plan on iterating through the results with `each`.
+
+```ruby
+User.where(age: 30).lessons(:l, :rel).where(level: 101).pluck(:rel).each do |rel|
+# is equivalent to...
+User.where(age: 30).lessons.where(level: 101).each_rel do |rel|
+# or with both nodes and relationships
+User.where(age: 30).lessons.where(level: 101).each_with_rel do |lesson, rel|
+```
 
 ### Orm_Adapter
 
