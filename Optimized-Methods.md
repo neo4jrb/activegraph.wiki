@@ -19,6 +19,7 @@ Optional second parameter, a symbol matching an existing identifier in your Quer
 ```ruby
 # Starting from a specific student, count (non-distinct) their lessons that have other students of age 21.
 s.lessons(:l).students.where(age: '21').count(nil, :l)
+```
 
 * include?
 
@@ -40,6 +41,7 @@ s.lessons(:l).teachers(:t, :r).where(r: {since: 2001}).include?(a_lesson, :l)
 * exists?
 
 `exists?` runs with or without a parameter, which is expected to be a neo_id. It is mostly used with queries to determine whether any nodes match a given condition.
+
 ```ruby
 s.lessons.teachers(:t, :r).where(r: { since: 2001 }).exists?
 => true
