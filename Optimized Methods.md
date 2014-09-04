@@ -37,6 +37,7 @@ Optional second parameter of an identifier to look for inclusion in an earlier p
 ```ruby
 # Is this matched by this query? 
 s.lessons(:l).teachers(:t, :r).where(r: {since: 2001}).include?(a_lesson, :l)
+```
 
 * exists?
 
