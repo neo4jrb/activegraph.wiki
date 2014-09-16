@@ -41,9 +41,12 @@ s.lessons(:l).teachers(:t, :r).where(r: {since: 2001}).include?(a_lesson, :l)
 
 * exists?
 
-`exists?` runs with or without a parameter, which is expected to be a neo_id. It is mostly used with queries to determine whether any nodes match a given condition.
+`exists?` runs with or without a parameter, which is expected to be a neo_id OR a hash, `{property: 'value'}`. It is mostly used with queries to determine whether any nodes match a given condition.
 
 ```ruby
 s.lessons.teachers(:t, :r).where(r: { since: 2001 }).exists?
+s.lessons.teachers.exists?(name: 'Mr. Rogers')
 => true
 ```
+
+Also accepts a second optional parameter, a symbol matching an earlier portion of the query proxy chain.
