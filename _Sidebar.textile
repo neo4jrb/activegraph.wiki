@@ -2,16 +2,16 @@ h1. Neo4j v3.0
 
 * [[Neo4j v3.0 Introduction|Neo4j.rb-v3-Introduction]]
 * [[Basic Setup|Neo4j-v3-Setup]]
-* "Core: Nodes & Rels":http://github.com/andreasronge/neo4j-core/wiki
 * [[Neo4j::ActiveNode|Neo4j::ActiveNode]]
 * [[Neo4j::ActiveRel|Neo4j::ActiveRel]]
 * [[Declared Relationships|Neo4j-v3-Declared-Relationships]]
-* [[Inheritance|Neo4j.rb-v3-Inheritance]]
 * [[Search and Match, Cypher DSL|Search-and-Match]]
 * [[Search and Scope|Search-and-Scope]]
-* [[Transaction|Transaction]]
 * [[Optimized Methods|Optimized Methods]]
-* [[How to test|How To Test]]
+* [[Inheritance|Neo4j.rb-v3-Inheritance]]
+* [[Transaction|Transaction]]
+* [[How to Test|How To Test]]
+* "Core: Nodes & Rels":http://github.com/andreasronge/neo4j-core/wiki
 * [[Roadmap|Roadmap]]
 * [[Additional Info|Neo4j.rb-v3-Tips-and-Related-Gems]]
 
