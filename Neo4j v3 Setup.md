@@ -58,8 +58,10 @@ config.neo4j[:class_name_property] = :new_name
 ### Usage from heroku
 Add a Neo4j db to your application:
 ```
-heroku addons:add graphenedb
+# Substitute "chalk" with the plan of your choice
+heroku addons:add graphenedb:chalk
 ```
+See https://devcenter.heroku.com/articles/graphenedb for more info, https://addons.heroku.com/graphenedb for plans.
 
 Example of a rails `config/application.rb` file:
 ```
