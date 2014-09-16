@@ -3,7 +3,7 @@ Include in your gemfile:
 ```
 # for rubygems
 gem install 'neo4j', '~> 3.0.0.rc.3'
-# for master, is stable 99.9% of the time
+# for master, is stable 99.9% of the time:
 gem install 'neo4j', github: 'neo4jrb/neo4j'
 ```
 
