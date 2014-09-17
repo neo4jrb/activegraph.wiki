@@ -34,8 +34,8 @@ In the above example, the relationship type is "#bands". The reason it is that a
 
 It is considered a best practice to specify a relationship type and not rely on automatic naming. Automatic naming, while helpful, runs the risk of reusing types and just generally making Cypher queries a bit cumbersome (and let's be honest, ugly) should you ever need to use them. 
 
-### Polymorphic matches and overriding the model
-By default, the second parameter defines the methods to be created and tells the association to look for a class of that name. Use the `model_class` option to specify a target class.
+### Association names, polymorphic matches and overriding the model
+By default, the second parameter defines the methods to be created and tells the association to look for a class of that name. If you choose to use an association name that does not match the singular or pluralized version of the model name, use the `model_class` option to specify a target class.
 
 ```ruby
 class Show
