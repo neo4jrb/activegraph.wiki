@@ -69,7 +69,7 @@ class Band
 end
 ```
 
-Self referencing the model (e.g.m parent child relations) is also possible using `model_class`.
+Self referencing the model (e.g., parent child relations) is also possible. For example, here is how you would declare the relationship "Band inspired by Band":
 
 ```ruby
 class Band
