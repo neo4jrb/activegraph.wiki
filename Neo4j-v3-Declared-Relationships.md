@@ -37,6 +37,8 @@ It is considered a best practice to specify a relationship type and not rely on 
 ### Association names, polymorphic matches and overriding the model
 By default, the second parameter defines the methods to be created and tells the association to look for a class of that name. If you choose to use an association name that does not match the singular or pluralized version of the model name, use the `model_class` option to specify a target class.
 
+`model_class` can be a constant or a string. A string is recommended if you have model subclasses due to possible circular dependency issues.
+
 ```ruby
 class Show
   include Neo4j::ActiveNode
