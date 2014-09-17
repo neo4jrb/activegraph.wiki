@@ -69,6 +69,15 @@ class Band
 end
 ```
 
+Self referencing the model (e.g.m parent child relations) is also possible using `model_class`.
+
+```ruby
+class Band
+  include Neo4j::ActiveNode
+  has_many :out, :inspirations, model_class: Band
+end
+```
+
 ### Declaring relationship type
 
 By default, it bases relation type off of the symbol passed. Use `type` to declare a specific type. Doing this is considered a best practice.
