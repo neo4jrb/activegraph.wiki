@@ -30,4 +30,4 @@ This will always add a unique constraint and index, so you should not do either 
 
 ### Adding IDs to Existing Data
 
-A migration task is in place if you have old or imported data in need of IDs. See the (`add_id_property` migration)[https://github.com/neo4jrb/neo4j/wiki/Neo4j-v3-Migrations#add_id_property].
+A migration task is in place if you have old or imported data in need of IDs. See the [`add_id_property` migration](https://github.com/neo4jrb/neo4j/wiki/Neo4j-v3-Migrations#add_id_property]).
