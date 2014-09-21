@@ -1,4 +1,4 @@
-## Migrations
+# Migrations
 
 **The following documents pre-rerelease features. Documentation is being added ahead of time so it doesn't slip through the cracks after merge.**
 
@@ -16,9 +16,9 @@ In the file, your class must inherit from `Neo4j::Migration` and contain a `migr
 
 If you have other tasks that may be helpful, such as setup, define those as instance methods in your class and call from command line as `rake neo4j:migrate[your_task,extra_method]`. 
 
-### Gem-Provided Tasks
+## Gem-Provided Tasks
 
-## add_id_property
+### add_id_property
 
 To use, run `rake neo4j:migrate[add_id_property,setup]` and modify `add_id_property.yml`, created in your Rails app's `db/neo4j-migrate/` folder. It contains one line, `models = []`. Add the names of models that need IDs generated to that array.
 ```ruby
