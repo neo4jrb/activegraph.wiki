@@ -6,9 +6,7 @@ To work around this, you can define which key should act as primary key on `Neo4
 
 You can define a global or per-model generation methods if you do not want to use the default. Additionally, you can change the property that will be aliased to the `id` method. This can be done through `Neo4j::Config`, Rails configuration, or models themselves. For example see [config/application.rb](https://github.com/andreasronge/neo4j/blob/master/example/blog/config/application.rb) or [model](https://github.com/andreasronge/neo4j/blob/master/example/blog/app/models/post.rb)
 
-### UUID
-
-An id can be generated for you and stored as an indexed property.
+Unique IDs are **not** generated for relationships or ActiveRel models because their IDs should not be used. To query for a relationship, generate a match based from nodes. If you find yourself in situations where you need relationship IDs, you probably need to define a new ActiceNode class!
 
 ### Defining your own ID
 
