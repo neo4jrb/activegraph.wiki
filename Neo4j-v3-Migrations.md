@@ -4,8 +4,6 @@ Migrations are an easy way to make database-wide changes. Unlike ActiveRecord, N
 
 Usage is simple.
 
-Include require 'neo4j/tasks/rails' in your Rakefile.
-
 To run, `rake neo4j:migrate[task_name,subtask]`
 
 Gem-provided migrations are found in `neo4j/migration.rb` but if you have a custom task, put it in `/db/neo4j-migrate/` and name it to match your task name. The contents of your file should be the classified version of the task name: task `add_id_property` would have file `add_id_property.rb` and contain class `AddIdProperty`.
