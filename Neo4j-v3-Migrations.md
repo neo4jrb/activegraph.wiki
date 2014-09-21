@@ -1,7 +1,5 @@
 # Migrations
 
-**The following documents pre-rerelease features. Documentation is being added ahead of time so it doesn't slip through the cracks after merge.**
-
 Migrations are an easy way to make database-wide changes. Unlike ActiveRecord, Neo4j.rb does not (yet?) keep track of migrations to run during a new deployment; rather, it offers a process for performing one-time or scheduled tasks as needed.
 
 Usage is simple.
@@ -21,6 +19,7 @@ If you have other tasks that may be helpful, such as setup, define those as inst
 ### add_id_property
 
 To use, run `rake neo4j:migrate[add_id_property,setup]` and modify `add_id_property.yml`, created in your Rails app's `db/neo4j-migrate/` folder. It contains one line, `models = []`. Add the names of models that need IDs generated to that array.
+
 ```ruby
 models = [Student,Lesson,Exam]
 ```
