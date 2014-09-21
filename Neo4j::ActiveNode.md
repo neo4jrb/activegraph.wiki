@@ -123,45 +123,9 @@ Support the Active Model validation, such as:
 * validates :age, presence: true
 * validates_uniqueness_of :name, :scope => :adult
 
-##  id_property (Primary Key)
+## id property (primary key)
 
-Nodes and relationships have unique ids - `neo_id`.
-Since Neo4j's id may be recycled you can define which key should act as primary key on `Neo4j::ActiveNode` classes instead of using the internal Neo4j ids. The Neo4j internal id can always be accessed using `Neo4j::ActiveNode#neo_id` 
-You can define which key should act as primary key  (`Neo4j::ActiveNode#id`) either on your models or globally in Neo4j::Config or Rails configuration, for example see [config/application.rb](https://github.com/andreasronge/neo4j/blob/master/example/blog/config/application.rb) or [model](https://github.com/andreasronge/neo4j/blob/master/example/blog/app/models/post.rb)
-
-### UUID
-
-An id can be generated for you and stored as an indexed property.
-
-Example
-
-```ruby
-class Person
-  include Neo4j::ActiveNode
-  id_property :my_uuid, auto: :uuid
-end
-```
-
-### User Defined Id
-
-
-The `on` parameter tells which method is used to generate the unique id.
-
-```ruby
-class Person
-  include Neo4j::ActiveNode
-  id_property :personal_id, on: :phone_and_name
-
-  property :name
-  property :phone
-
-  def phone_and_name
-    self.name + self.phone # strange example ...      
-  end
-end
-```
-
-There will always be a unique constraint on all id_properties.
+Unique IDs are automatically created for all nodes using `SecureRandom::uuid`. See [[Unique IDs|Neo4j-v3-Unique-IDs]] for details.
 
 ### Associations
 
