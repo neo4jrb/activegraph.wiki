@@ -24,4 +24,4 @@ To use, run `rake neo4j:migrate[add_id_property,setup]` and modify `add_id_prope
 ```ruby
 models = [Student,Lesson,Exam]
 ```
-`rake neo4j:migrate[add_id_property]` to execute. It will load the model, find its given ID property and generation method, and populate that property on all nodes of that class where an ID is not already assigned. It does this in batches of up to 900 at a time by default, but this can be changed with the MAX_PER_BATCH environment variable (batch time taken standardized per node will be shown to help you tune batch size for your DB configuration)
+`rake neo4j:migrate[add_id_property]` to execute. It will load the model, find its given ID property and generation method, and populate that property on all nodes of that class where an ID is not already assigned. It does this in batches of up to 900 at a time by default, but this can be changed with the `MAX_PER_BATCH` environment variable (batch time taken standardized per node will be shown to help you tune batch size for your DB configuration)
