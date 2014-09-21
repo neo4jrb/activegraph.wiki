@@ -45,7 +45,9 @@ config.neo4j.session_type = :server_db
 config.neo4j.session_path = 'http://localhost:7474'
 ```
 
-All options from HTTParty are available. For more Information see http://rdoc.info/github/jnunemaker/httparty/HTTParty/ClassMethods  
+For more configuration options, use the `initialize` session option parameter which is used to initialize a [Faraday](https://github.com/lostisland/faraday) session.
+
+Example: `config.neo4j.session_options = {initialize: { ssl: { verify: true  }}`
 
 See https://gist.github.com/andreasronge/11189170 how to configure the Neo4j::Session with basic authentication from a none rails application.
 
