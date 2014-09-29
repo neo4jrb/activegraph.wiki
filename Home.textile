@@ -3,6 +3,6 @@ It is a "Drop in" replacement for Rails Active Record.
 
 h2. Content
 
-* [[neo4j 3.x|Neo4j.rb-v3-Introduction]]
-* [[neo4j 2.x|Neo4j-2.x]]
+* [[neo4j 3.x|Neo4j.rb-v3-Introduction]] - Released September 2014, actively maintained.
+* [[neo4j 2.x|Neo4j-2.x]] - Legacy, supports Neo4j 1.9 embedded only, no updates since 2013.
 
