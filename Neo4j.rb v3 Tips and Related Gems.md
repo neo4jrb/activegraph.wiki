@@ -13,6 +13,7 @@ Student.lessons(:l, :r).where("r.grade > '{grade}'").params(grade: 89)
 
 ### Blogs
 
+* [Neo4j 3.0 Released](http://neo4j.com/blog/neo4j-rb-3-0-released/)
 * [Neo4j.rb 3.0.0.rc.3](http://www.jayway.com/2014/09/06/neo4j-rb-3-0-rc/)
 
 #### Screen Casts
