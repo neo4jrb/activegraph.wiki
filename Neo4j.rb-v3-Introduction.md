@@ -4,5 +4,4 @@ Compared to Neo4j.rb 2.x, 3.0 is a complete rebuild that boasts support for Ruby
 
 ### Neo4j-core
 
-Please read the [neo4j-core](https://github.com/andreasronge/neo4j-core) README.
-The neo4j gem uses the neo4j-core gem. Neo4j gem provides an active model compliant api which means it will work great together with rails. Neo4j-core gem contains many useful methods and classes.
+Neo4j.rb uses [neo4j-core](https://github.com/neo4jrb/neo4j-core) for database communication, its Cypher DSL, and many of its basic methods and classes. Please see that gem's README for more information, as familiarity with it will be helpful as you learn this gem.
