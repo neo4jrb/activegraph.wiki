@@ -8,4 +8,4 @@ h2. Content
 
 h3. Additional Documentation
 
-This gem is tested thoroughly and the specs make great documentation. In particular, see "this":https://github.com/neo4jrb/neo4j/tree/master/spec/e2e for general examples but everything in "https://github.com/neo4jrb/neo4j/tree/master/spec/e2e":https://github.com/neo4jrb/neo4j/tree/master/spec/e2e should be helpful.
+This gem is tested thoroughly and the specs make great documentation. In particular, see "this":https://github.com/neo4jrb/neo4j/blob/master/spec/e2e/active_model_spec.rb for general examples but everything in "https://github.com/neo4jrb/neo4j/tree/master/spec/e2e":https://github.com/neo4jrb/neo4j/tree/master/spec/e2e should be helpful.
