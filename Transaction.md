@@ -8,7 +8,20 @@ Neo4j::Transaction.run do |tx|
 end
 ```
 
-**There are many limitations using the transaction together with the Neo4j Server. See the core wiki.**
+Or:
+
+```ruby
+begin
+  tx = Neo4j::Transaction.new
+  # your code
+rescue MyErrorClass
+  tx.failure
+ensure
+  tx.close
+end
+```
+
+When version 3.0 of this gem was released. There were limitations that prevented full transactional endpoint support with Neo4j Server. These were resolved in neo4j-core 3.0.1.
 
 ### API
 
