@@ -2,7 +2,7 @@ Include in your gemfile:
 
 ```
 # for rubygems
-gem install 'neo4j', '~> 3.0.0.rc.3'
+gem install 'neo4j'
 # for master, is stable 99.9% of the time:
 gem install 'neo4j', github: 'neo4jrb/neo4j'
 ```
@@ -12,7 +12,7 @@ gem install 'neo4j', github: 'neo4jrb/neo4j'
 Installation of Neo4j Server and start server:
 
 ```
-rake neo4j:install[community-2.1.3]
+rake neo4j:install[community-2.1.5]
 rake neo4j:start
 ```
 
