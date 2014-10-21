@@ -2,6 +2,11 @@ Neo4j.rb 3.0 is an ActiveRecord replacement for Rails supporting Neo4j 2.1+.
 
 Compared to Neo4j.rb 2.x, 3.0 is a complete rebuild that boasts support for Ruby MRI using the Neo4j REST endpoint, a smaller and simpler codebase, improved Cypher Query DSL, and a more ActiveRecord-like feel. Neo4j embedded is still supported for those seeking its performance benefits under JRuby and the Neo4j embedded traversal API. See the Setup section for configuration.
 
+### Getting Started Resources
+
+Introduction screencast: [https://www.youtube.com/watch?v=bDjbqRL9HcM](https://www.youtube.com/watch?v=bDjbqRL9HcM)
+Introduction blog: [http://www.jayway.com/2014/09/06/neo4j-rb-3-0-rc/](http://www.jayway.com/2014/09/06/neo4j-rb-3-0-rc/)
+
 ### What does it look like?
 
 ```ruby
