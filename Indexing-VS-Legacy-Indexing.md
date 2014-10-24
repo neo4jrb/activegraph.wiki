@@ -8,7 +8,9 @@ We support the 2.0+ property indexes and labels. These, under the hood, are Luce
 
 ### Why doesn't this gem support legacy indexes?
 
-The big reason is because we do not think the technical debt of implementing a feature described as "legacy" is worth what it provides. Legacy indexing changes the way you query and adds expectations of support and features that, frankly, we're not prepared to provide. Labels and exact indexes are suitable for most cases, so we support those. This isn't to say we would reject a pull request if somebody wanted to add support, but it is to say it's not on the roadmap.
+The big reason is because we do not think the technical debt of implementing a feature described as "legacy" is worth what it provides. Legacy indexing changes the way you query and adds expectations of support and features that, frankly, we're not prepared to provide. Labels and exact indexes are suitable for most cases, so we support those. Beyond that, the "legacy" designation implies a looming removal from the code base so depending on it feels dangerous. 
+
+None of this is to say we would immediately reject a pull request if somebody added comprehensive support, but it is to say it's not on the project's roadmap.
 
 ### I really need full-text searches. What can I do?
 
