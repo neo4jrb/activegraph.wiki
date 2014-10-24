@@ -8,6 +8,7 @@ h1. Neo4j v3.0
 * [[Search and Match, Cypher DSL|Search-and-Match]]
 * [[Search and Scope|Search-and-Scope]]
 * [[Validation, Uniqueness, and Case Sensitivity|Validation-and-Case-Sensitivity-in-Neo4j.rb-3.0]]
+* [[Indexing VS Legacy Indexing|Indexing-VS-Legacy-Indexing]]
 * [[Unique IDs|Neo4j-v3-Unique-IDs]]
 * [[Optimized Methods|Optimized Methods]]
 * [[Inheritance|Neo4j.rb-v3-Inheritance]]
