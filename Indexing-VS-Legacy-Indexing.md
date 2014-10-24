@@ -1,5 +1,7 @@
 There's a lot of confusion about how indexing works with Neo4j. If you read the documentation, you'll find indexes described but you'll also find a lot about "legacy indexing." You'll also see that to get full-text search, you need legacy indexing. Naturally, this leads to the question of what this gem supports, why, and what that means. Let's go through that.
 
+This restates some of the information presented [here](https://github.com/neo4jrb/neo4j/wiki/Validation-and-Case-Sensitivity-in-Neo4j.rb-3.0), so you may want to review that for some specifics.
+
 ### What type of indexes do this gem support?
 
 We support the 2.0+ property indexes and labels. These, under the hood, are Lucene exact. They are case-sensitive and do not provide partial-word support. When you do a regex or range search in Cypher, you're stepping outside of an index and may take a performance hit. You can mitigate that by writing your query in such a way that it searches through a limited subset of your data, but that's another story.
