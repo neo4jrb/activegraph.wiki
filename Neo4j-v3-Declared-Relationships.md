@@ -210,6 +210,15 @@ Note that you must assign node and relationship identifiers in your association 
 
 The result is one query and one method call instead of two.
 
+Query a certain relationship with a certain direction between two nodes at hand:
+
+```ruby
+node.rels(dir: :outgoing, between: another_node).each do |rel|
+   puts rel[:name]
+end
+```
+
+
 ## Advanced Functionality
 
 See [[Neo4j::ActiveRel|Neo4j::ActiveRel]] for notes about using ActiveRel models for advanced options.
