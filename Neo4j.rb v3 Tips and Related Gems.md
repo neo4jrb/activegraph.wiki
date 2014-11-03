@@ -26,9 +26,9 @@ See https://github.com/benjackson/devise-neo4j.
 Use the 2.0.0.alpha.X versions.
 See example application: https://github.com/andreasronge/rails-devise
 
-#### neo4j-will_paginate
+#### neo4j-will_paginate_redux
 
-See https://github.com/subvertallchris/neo4j-will_paginate
+See https://github.com/neo4jrb/neo4j-will_paginate_redux
 
 #### neo4jrb-paperclip
 
