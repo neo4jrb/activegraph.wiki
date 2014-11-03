@@ -6,9 +6,11 @@ Always use `params` with queries to protect yourself from Cypher injection. It a
 Student.lessons(:l, :r).where("r.grade > '{grade}'").params(grade: 89)
 ```
 
+Using a hash in a `where` method will automatically generate a parameterized query. Be careful with strings as illustrated above!
+
 ### Rails Example
 
-* [a very basic rails app](https://github.com/andreasronge/neo4j/tree/3.0/example/blog)
+* [a very basic rails app](https://github.com/neo4jrb/neo4j/tree/3.0/example/blog)
 * [Enrollment Demot](https://github.com/cheerfulstoic/neo4j_enrollment_demo)
 
 ### Blogs
@@ -22,8 +24,7 @@ Student.lessons(:l, :r).where("r.grade > '{grade}'").params(grade: 89)
 
 #### Neo4j with devise
 
-See https://github.com/benjackson/devise-neo4j.
-Use the 2.0.0.alpha.X versions.
+See https://github.com/benjackson/devise-neo4j and use the 2.0.0.alpha.X versions for support with Neo4jrb 3.0.
 See example application: https://github.com/andreasronge/rails-devise
 
 #### neo4j-will_paginate_redux
@@ -33,9 +34,9 @@ See https://github.com/neo4jrb/neo4j-will_paginate_redux
 #### neo4jrb-paperclip
 
 Leo Lou's original gem updated for Neo4j.rb 3.0.
-See https://github.com/subvertallchris/neo4jrb-paperclip
+See https://github.com/neo4jrb/neo4jrb-paperclip
 
 #### Neo4j Core
 
 The neo4j gem uses the neo4j-core gem, see https://github.com/andreasronge/neo4j-core
-See https://github.com/andreasronge/neo4j-core/tree/3.0
+See https://github.com/neo4jrb/neo4j-core/tree/3.0
