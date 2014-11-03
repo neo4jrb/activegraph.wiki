@@ -139,6 +139,9 @@ User.where(age: 30).lessons.where(level: 101).each_rel do |rel|
 User.where(age: 30).lessons.where(level: 101).each_with_rel do |lesson, rel|
 ```
 
+### Finding in Batches
+
+Finding in batches will soon be supported in the neo4j gem, but for now is provided in the neo4j-core gem ([documentation](https://github.com/neo4jrb/neo4j-core/wiki/Finding-in-batches))
 ### Orm_Adapter
 
 You can also use the orm_adapter API, by calling #to_adapter on your class.
