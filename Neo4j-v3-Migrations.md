@@ -8,7 +8,12 @@ To run, `rake neo4j:migrate[task_name,subtask]`
 
 Gem-provided migrations are found in `neo4j/migration.rb` but if you have a custom task, put it in `/db/neo4j-migrate/` and name it to match your task name. The contents of your file should be the classified version of the task name: task `add_id_property` would have file `add_id_property.rb` and contain class `AddIdProperty`.
 
-In the file, your class must inherit from `Neo4j::Migration` and contain a `migrate` method, to be executed when no subtask is provided at the command line. As an example `rake neo4j:migrate[add_id_property]` is essentially equivalent to `Neo4j::Migration::AddIdProperty.new.migrate`.
+Your migration class has a few simple requirements. 
+* Inherit from `Neo4j::Migration`
+* `initialize` needs to accept one argument, the path from which the rake task was called
+* Contain a `migrate` instance method, to be executed when no subtask is provided at the command line.
+
+As an example `rake neo4j:migrate[add_id_property]` is essentially equivalent to `Neo4j::Migration::AddIdProperty.new.migrate`.
 
 If you have other tasks that may be helpful, such as setup, define those as instance methods in your class and call from command line as `rake neo4j:migrate[your_task,extra_method]`. 
 
