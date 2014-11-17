@@ -51,7 +51,7 @@ This command will provide a list of indexes and constraints
     DROP INDEX ON (n:Tag);
     CREATE CONSTRAINT ON (n:Tag) ASSERT n.uuid IS UNIQUE;
 
-**Step 3: Add an id_property to your `ActiveNode`**
+**Step 3: Add an id_property to your ActiveNode**
 
     id_property :uuid, auto: :uuid
 
