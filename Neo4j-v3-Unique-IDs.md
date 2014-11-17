@@ -40,17 +40,18 @@ If you had a property called `uuid`, you'll have to change it or remove it since
 
 You'll need to use the Neo4J shell or Web Interface.
 
-*Step 1: Check Indexes and Constraints*
+**Step 1: Check Indexes and Constraints**
+
 This command will provide a list of indexes and constraints
 
     schema
 
-*Step 2: Clean up any indexes that are not unique
+**Step 2: Clean up any indexes that are not unique**
 
     DROP INDEX ON (n:Tag);
     CREATE CONSTRAINT ON (n:Tag) ASSERT n.uuid IS UNIQUE;
 
-*Step 3: Add an id_property to your `ActiveNode`
+**Step 3: Add an id_property to your `ActiveNode`**
 
     id_property :uuid, auto: :uuid
 
