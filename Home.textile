@@ -3,6 +3,9 @@ It is a "Drop in" replacement for Rails Active Record.
 
 h2. Content
 
+As of November 21, 2014, the master branch reflects v4 of the gem. See the first link below for information on its changes. Otherwise, the v3 documentation is accurate.
+
+* [[neo4j 4.x|Neo4j.rb-v4-ComingSoon]] - Expected December 2014, already merged into master.
 * [[neo4j 3.x|Neo4j.rb-v3-Introduction]] - Released September 2014, actively maintained.
 * [[neo4j 2.x|Neo4j-2.x]] - Legacy, supports Neo4j 1.9 embedded only, no updates since 2013.
 
