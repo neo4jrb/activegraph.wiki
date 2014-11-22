@@ -17,19 +17,23 @@ In versions 2 and 3 of this gem, there was a `_classname` property on each node 
 
 In Neo4jrb 4.0, the `_classname` property only exists for legacy support and as an option if you want to override defaults. We call the process of turning a returned Neo4j db object into a usable model as "wrapping." Below, we'll give an overview of how the logic used by the gem to determine which model is responsible for an object. It is far from an exhaustive technical analysis but the code is pretty clear, so please check that or get in touch if you have any questions.
 
-### A node or rel with _classname property
+## If the database returns...
+
+### ...a node or rel with _classname property
 
 These would be legacy objects or objects that have their defaults modified. These will always be wrapped by whatever model is given as the property's value.
 
-### A node without _classname
+### ...a node without `_classname`
 
 If a node does not have a `_classname` property, the gem uses the node's labels to determine the model to use. This is handled in [node_wrapper.rb](https://github.com/neo4jrb/neo4j/blob/master/lib/neo4j/active_node/node_wrapper.rb) and also makes use of [labels.rb](https://github.com/neo4jrb/neo4j/blob/master/lib/neo4j/active_node/labels.rb).
 
-### If you want to change the node-to-model mapping...
+#### If you want to change the node-to-model mapping...
 
 Use the `set_mapped_label_name` method within your model to redefine the label used by the model. This is also defined in `labels.rb`, linked above.
 
-### A rel without _classname
+## If the database returns...
+
+### ...a rel without _classname
 
 Relationships are mapped to models in a slightly more complicated process. This is necessary because  a relationship can only have one type, so we have to provide extra configuration options to come close to the flexibility offered by multiple labels and subclasses.
 
