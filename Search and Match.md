@@ -52,6 +52,15 @@ class Teacher
   has_many :in, :lessons, origin: :teachers
 end
 
+class EnrolledIn
+  include Neo4j::ActiveRel
+  from_class: Student
+  to_class: Lesson
+  type: 'enrolled_in'
+  property: :start_date, type: Date
+  property: :end_date, type: Date
+end
+  
 s = Student.first
 # find all the student's lessons
 s.lessons
@@ -61,6 +70,8 @@ s.lessons.teachers
 s.lessons.teachers.where(age: 34)
 # find all of the teachers, age greater than 34, who teach lessons of level 102, but return the lessons
 s.lessons(:l).where(level: 102).teachers(:t).where('t.age > 34').pluck(:l)
+# find all of the lessons the student was enrolled in on 2014-11-22
+s.lessons(:l, :r).where("r.start_date < {the_date} and r.end_date >= {the_date}").params(the_date: '2014-11-22').pluck(:l)
 ```
 
 When using quotes within a `where` clause, you can use full cypher syntax. See http://docs.neo4j.org/chunked/stable/query-syntax.html.
