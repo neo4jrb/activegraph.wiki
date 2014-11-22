@@ -34,6 +34,9 @@ models = [Student,Lesson,Exam]
 
 ### add_classnames
 
+**PLEASE NOTE!**
+`_classname` is not needed if you are using the master branch from this repo and Neo4j v2.1.5 or greater. Please see [https://github.com/neo4jrb/neo4j/wiki/Neo4j.rb-v4-Introduction](https://github.com/neo4jrb/neo4j/wiki/Neo4j.rb-v4-Introduction) for more info.
+
 **Purpose**
 To prevent n+1 queries to load a single node, a `_classname` property is added to every node or relationship created by an ActiveNode or ActiveRel model. The value of this property matches the name of the model that created it. If you change a model's name, decide to start using ActiveRel on an existing relationship, or want to use Neo4j.rb with a database that it did not create, you need to add `_classname` properties.
 
