@@ -57,6 +57,8 @@ A `_classname` property is added to all nodes during creation to store the objec
 config.neo4j[:class_name_property] = :new_name
 ```
 
+*NOTE* The above is not true when using the master branch and Neo4j v2.1.5 or greater. See [https://github.com/neo4jrb/neo4j/wiki/Neo4j.rb-v4-Introduction](https://github.com/neo4jrb/neo4j/wiki/Neo4j.rb-v4-Introduction) for more info.
+
 ### Usage from heroku
 Add a Neo4j db to your application:
 ```
