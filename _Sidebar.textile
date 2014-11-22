@@ -20,7 +20,7 @@ h1. Neo4jrb v3.0+
 * [[Roadmap|Roadmap]]
 * [[Additional Info|Neo4j.rb-v3-Tips-and-Related-Gems]]
 
-h1. Neo4jrb v2.3
+h1. LEGACY: Neo4jrb v2.3
 
 h2. Neo4j::Rails
 
