@@ -4,8 +4,14 @@ As of November 21, 2014, we began merging code for v4 of the gem into the master
 
 The changes are:
 
-(November 21, 2014)
-* _classname is no longer required for Neo4j 2.1.5+ unless explicitly added to a model
+November 27, 2014
+* You can now call custom methods and scopes within a QueryProxy chain. This works with both class and instance methods.
+* Method improvements: `match_to` and `first_rel_to` both accept strings representing IDs in additional to full nodes.
+* `rel_where` was added to QueryProxy. Like standard `where` (which is also aliased to `node_where` for consistency), it will target the most recent link in the QP chain but it uses the last relationship, not node, and makes it easier to generate matches.
+* We are using ActiveSupport's load hooks with names `:active_node` and `:active_rel`.
+
+November 21, 2014
+* _classname is no longer required for Neo4j 2.1.5+ unless explicitly added to a model.
 * Relationships, when loaded, will attempt to look for a camelcased version of the relationship type. 
 * Relationship types, when allowed to be set automatically by the gem, will default to all caps with underscores. There is a global config option that will change this.
 
