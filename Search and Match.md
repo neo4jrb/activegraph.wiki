@@ -23,10 +23,10 @@ All of the following result in enumerable results:
 Blog.all
 
 # Where results
-Blog.where(title: 'neo4j')
+Blog.all.where(title: 'neo4j')
 
 # Order
-Person.where(age: 30).order(age: :desc).limit(5)
+Person.all.where(age: 30).order(age: :desc).limit(5)
 ```
 
 ### QueryProxy with Associations
@@ -76,12 +76,17 @@ s.lessons(:l, :r).where("r.start_date < {the_date} and r.end_date >= {the_date}"
 
 When using quotes within a `where` clause, you can use full cypher syntax. See http://docs.neo4j.org/chunked/stable/query-syntax.html.
 
-### params
-You should use `params` method whenever dealing with user-submitted data in a `where` clause to prevent Cypher injection.
+Another option is `rel_where`, which will target the most recent relationship identifier in a QueryProxy chain.
 
 ```
-Student.where(age: '{age}', name: '{name}', home_town: '{home_town}').params(age: params[:age], name: params[:name], home_town: params[:home_town]).first
-Student.query_as(:s).where("s.age < {age} AND s.name = {name} AND s.home_town = {home_town}").params(age: params[:age], name: params[:name], home_town: params[:home_town]).pluck(:s)
+s.lessons(:l, :r).where(subject: 'Math').rel_where(grade: 85)
+```
+
+### params
+All queries are parameterized when using hashes. If you need to use a string in `where`, you should set the parameter manually.
+```
+Student.all.where(age: params[:age], name: params[:name], home_town: params[:home_town]).first
+Student.all.where("s.age < {age} AND s.name = {name} AND s.home_town = {home_town}").params(age: params[:age], name: params[:name], home_town: params[:home_town]).pluck(:s)
 ```
 
 ### Detailed querying
@@ -150,9 +155,30 @@ User.where(age: 30).lessons.where(level: 101).each_rel do |rel|
 User.where(age: 30).lessons.where(level: 101).each_with_rel do |lesson, rel|
 ```
 
+### Targeting a specific object or returning the first relationship
+
+There are two methods, `match_to` and `first_rel_to` that both make simple patterns easier.
+
+In the most recent release, `match_to` accepts nodes; in the master branch and in future releases, it will accept a node or an ID. It is essentially shorthand for `association.where(neo_id: node.neo_id)` and returns a QueryProxy object.
+
+```ruby
+# starting from a student, match them to a lesson based off of submitted params, then return students in their classes
+student.lessons.match_to(params[:id]).students
+```
+
+`first_rel_to` will return the first relationship found between two nodes in a QueryProxy chain.
+
+```ruby
+student.lessons.first_rel_to(lesson)
+# or in the master branch, future releases
+student.lessons.first_rel_to(lesson.id)
+```
+This returns a relationship object.
+
 ### Finding in Batches
 
 Finding in batches will soon be supported in the neo4j gem, but for now is provided in the neo4j-core gem ([documentation](https://github.com/neo4jrb/neo4j-core/wiki/Finding-in-batches))
+
 ### Orm_Adapter
 
 You can also use the orm_adapter API, by calling #to_adapter on your class.
