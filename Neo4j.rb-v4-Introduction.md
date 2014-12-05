@@ -2,7 +2,9 @@
 
 As of November 21, 2014, we began merging code for v4 of the gem into the master branch. Unlike the jump from v2 to v3, this is not a complete rebuild. Most of v3's documentation is still valid; however, some subtle but potentially significant API changes have occurred that may be surprising if installed accidentally.
 
-The changes are:
+This was merged into master and released as 4.0.0.rc.1 on December 5, 2014.
+
+The most significant API changes are:
 
 November 27, 2014
 * You can now call custom methods and scopes within a QueryProxy chain. This works with both class and instance methods.
@@ -14,6 +16,8 @@ November 21, 2014
 * _classname is no longer required for Neo4j 2.1.5+ unless explicitly added to a model.
 * Relationships, when loaded, will attempt to look for a camelcased version of the relationship type. 
 * Relationship types, when allowed to be set automatically by the gem, will default to all caps with underscores. There is a global config option that will change this.
+
+Scopes and QueryProxy methods can now be chained together. Call `all` at the start of your method to take advantage of this.
 
 A guide for this is below. If any of this is unclear, please do not hesitate to create an issue or reach out to Chris or Brian through email. We have a discussion issue [here](https://github.com/neo4jrb/neo4j/issues/596).
 
