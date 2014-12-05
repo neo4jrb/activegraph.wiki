@@ -6,6 +6,10 @@ This was merged into master and released as 4.0.0.rc.1 on December 5, 2014.
 
 The most significant API changes are:
 
+December 5, 2014
+* Full support for Neo4j 2.2
+* Neo4j-core changes add new rake tasks to support 2.2's basic authentication: `neo4j:enable_auth`, `neo4j:disable_auth`, and `neo4j:change_password`. Auth is disabled by the installation task.
+
 November 27, 2014
 * You can now call custom methods and scopes within a QueryProxy chain. This works with both class and instance methods.
 * Method improvements: `match_to` and `first_rel_to` both accept strings representing IDs in additional to full nodes.
