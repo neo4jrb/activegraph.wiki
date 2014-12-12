@@ -48,7 +48,7 @@ This command will provide a list of indexes and constraints
 
 **Step 2: Clean up any indexes that are not unique**
 
-    DROP INDEX ON (n:Tag);
+    DROP INDEX ON :Tag(uuid);
     CREATE CONSTRAINT ON (n:Tag) ASSERT n.uuid IS UNIQUE;
 
 **Step 3: Add an id_property to your ActiveNode**
