@@ -20,7 +20,7 @@ Using a hash in a `where` method will automatically generate a parameterized que
 
 #### Screen Casts
 
-* [Rails Tv: Getting Started with Neo4j for Ruby on Rails](https://www.rails.tv/videos/7488083/getting-started-with-neo4j-for-ruby-on-rails)
+* [Neo4j.rb 3.0 intro screencast](https://www.youtube.com/watch?v=bDjbqRL9HcM)
 
 #### Neo4j with devise
 
