@@ -6,6 +6,9 @@ This was merged into master and released as 4.0.0.rc.1 on December 5, 2014.
 
 The most significant API changes are:
 
+Mid/late December
+* New [`optional`](https://github.com/neo4jrb/neo4j/blob/ba0763c5f8e25a705c6c8bb5a63adf82df8cb3cf/spec/e2e/query_proxy_methods_spec.rb#L391) QueryProxy method and [`proxy_as`](https://github.com/neo4jrb/neo4j/blob/070e6d9fdec62222f805af4f1b46a729f545e333/spec/e2e/query_spec.rb#L343) Core::Query method! Check out the linked specs for more info, better documentation coming soon.
+
 December 5, 2014
 * Full support for Neo4j 2.2
 * Neo4j-core changes add new rake tasks to support 2.2's basic authentication: `neo4j:enable_auth`, `neo4j:disable_auth`, and `neo4j:change_password`. Auth is disabled by the installation task.
