@@ -7,6 +7,13 @@ gem 'neo4j'
 gem 'neo4j', github: 'neo4jrb/neo4j'
 ```
 
+Include in your rakefile:
+
+```
+load 'neo4j/tasks/neo4j_server.rake'
+load 'neo4j/tasks/migration.rake'
+```
+
 ### Usage from Ruby
 
 Installation of Neo4j Server and start server:
