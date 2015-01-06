@@ -4,7 +4,10 @@ As of November 21, 2014, we began merging code for v4 of the gem into the master
 
 This was merged into master and released as 4.0.0.rc.1 on December 5, 2014.
 
-The most significant API changes are:
+The most significant API and performance changes:
+Jan 6, 2015
+* All Create, Update, and Destroy tasks are now wrapped in transactions. As a result, interrupting any of these tasks with a callback will cause it to fail.
+* There are now `dependent` options, similar to ActiveRecord. See the [Declared Relationships](https://github.com/neo4jrb/neo4j/wiki/Neo4j-v3-Declared-Relationships) section for more info.
 
 Mid/late December
 * New [`optional`](https://github.com/neo4jrb/neo4j/blob/ba0763c5f8e25a705c6c8bb5a63adf82df8cb3cf/spec/e2e/query_proxy_methods_spec.rb#L391) QueryProxy method and [`proxy_as`](https://github.com/neo4jrb/neo4j/blob/070e6d9fdec62222f805af4f1b46a729f545e333/spec/e2e/query_spec.rb#L343) Core::Query method! Check out the linked specs for more info, better documentation coming soon.
