@@ -17,7 +17,7 @@ class Show
 end
 ```
 
-### Second parameter is a symbol that sets the method and defaults: relationship type and expected object class
+### Second argument is a symbol that sets the method and defaults: relationship type and expected object class
 ```ruby
 class Show
   include Neo4j::ActiveNode
@@ -35,7 +35,7 @@ In the above example, the relationship type is "#bands". The reason it is that a
 It is considered a best practice to specify a relationship type and not rely on automatic naming. Automatic naming, while helpful, runs the risk of reusing types and just generally making Cypher queries a bit cumbersome (and let's be honest, ugly) should you ever need to use them. 
 
 ### Association names, polymorphic matches and overriding the model
-By default, the second parameter defines the methods to be created and tells the association to look for a class of that name. If you choose to use an association name that does not match the singular or pluralized version of the model name, use the `model_class` option to specify a target class.
+By default, the second argument defines the methods to be created and tells the association to look for a class of that name. If you choose to use an association name that does not match the singular or pluralized version of the model name, use the `model_class` option to specify a target class.
 
 `model_class` can be a constant or a string. A string is recommended if you have model subclasses due to possible circular dependency issues.
 
@@ -115,7 +115,7 @@ The benefit of this is that changing the relationship types declared on Show wil
 
 You can specify before and after callback methods on all declared relationships. There are some simple guidelines:
 
-* Your callback methods must accept one parameter that represents the other node in the relationship. Use `self` for the node where the method is defined.
+* Your callback methods must accept one argument that represents the other node in the relationship. Use `self` for the node where the method is defined.
 * If your before callback explicitly returns `false`, the relationship will not be created.
 * *has_n* relationship setters will return false if a callback explicitly returns `false`, *has_one* will always return the object passed into the setter, so check for failure if you need to take action in your app
 
