@@ -29,10 +29,22 @@ end
 * Looks for constant Band
 These are only DEFAULTS, though. All can be overridden.
 
-### Declared (auto-generated) relationship types are prefixed with "#"
+### In v3, Declared (auto-generated) relationship types are prefixed with "#"
 In the above example, the relationship type is "#bands". The reason it is that and not just "bands" is because it acts as a reminder that this relationship type was created by ActiveNode. In practice, the idea is that if you come across this relationship through a match, you don't have to wonder what it is or where it came from, since you will not have specified it explicitly anywhere. It signifies that it was automatically generated.
 
 It is considered a best practice to specify a relationship type and not rely on automatic naming. Automatic naming, while helpful, runs the risk of reusing types and just generally making Cypher queries a bit cumbersome (and let's be honest, ugly) should you ever need to use them. 
+
+### In v4, declared (auto-generated) relationship types are all caps
+Similar to ActiveRecord's naming conventions for file names and tables, the association `enrolled_in` would become `ENROLLED_IN`. The `#` prefix is no longer used.
+
+This behavior can be controlled with the `config.neo4j.transform_rel_type` option. Permitted values are:
+
+* `:upcase`, the current default
+* `:downcase`
+* `:legacy`, downcases + leading `#`
+* `:none`, takes the association name exactly as it is
+
+Note that this only pertains to automatic relationship types. If you explicitly call `type`, it will use whatever you give it.
 
 ### Association names, polymorphic matches and overriding the model
 By default, the second argument defines the methods to be created and tells the association to look for a class of that name. If you choose to use an association name that does not match the singular or pluralized version of the model name, use the `model_class` option to specify a target class.
@@ -194,6 +206,26 @@ from_node.rels(dir: :outgoing, type: "FRIENDS").each do |rel|
    puts rel.end_node # to_node
 end
 ```
+
+## Dependent Options (v4)
+
+Similar to ActiveRecord, you can specify four `dependent` options when declaring an association.
+
+```ruby
+class Route
+  include Neo4j::ActiveNode
+  has_many :out, :stops, type: 'STOPPING_AT', dependent: :delete_orphans
+end
+```
+
+The available options are:
+
+* `:delete`, which will delete all associated records in Cypher. Callbacks will not be called. This is the fastest method.
+* `:destroy`, which will call `each` on the association and then `destroy` on each related object. Callbacks will be called. Since this happens in Ruby, it can be a very expensive procedure, so use it carefully.
+* `:delete_orphans`, which will delete only the associated records that have no other relationships of the same type.
+* `:destroy_orphans`, same as above, but it takes place in Ruby.
+
+The two orphan-destruction options are unique to Neo4j.rb. As an example of when you'd use them, imagine you are modeling tours, routes, and stops along those routes. A tour can have multiple routes, a route can have multiple stops, a stop can be in multiple routes but must have at least one. When a route is destroyed, `:delete_orphans` would delete only those related stops that have no other routes.
 
 ## Returning relationships
 
