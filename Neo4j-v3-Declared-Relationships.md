@@ -1,6 +1,25 @@
-Declare relationships in your models to create methods for getting, setting, and traversing relationships.
+Declare relationships (associations) in your models to create methods for getting, setting, and traversing relationships.
 
-There are a few configurable options possible in all relationship declarations. A basic understanding of Neo4j relationships is helpful, bordering on necessary, so see [http://docs.neo4j.org/chunked/stable/graphdb-neo4j-relationships.html](http://docs.neo4j.org/chunked/stable/graphdb-neo4j-relationships.html).
+There are a few configurable options possible in all association declarations. A basic understanding of Neo4j relationships is helpful, bordering on necessary, so see [http://docs.neo4j.org/chunked/stable/graphdb-neo4j-relationships.html](http://docs.neo4j.org/chunked/stable/graphdb-neo4j-relationships.html).
+
+The TL;DR version:
+
+`has_many` and `has_one` are class methods made available by including the `Neo4j::ActiveNode` in a class. The first two arguments are required, the rest are optional.
+
+* First argument is a symbol describe direction: `:in`, `:out`, or `:both`
+* Second argument is a symbol that will create accessor methods and set relationship type if the `type` optional argument is not given. See below.
+
+Optional arguments:
+
+* `:type` with a string or symbol that overrides the default relationship type (based on association name)
+* `:model_class` with a constant, symbol, or string (recommended) representing the model on the other end of this association, use `false` to disable
+* `:rel_class` with a constant, symbol, or string (recommended) representing the ActiveRel model responsible for all relationship configuration. Cannot be used with `type` and `origin`.
+* `:origin` with a symbol, the name of the association in a reciprocal model
+* `:before` and `:after` with a symbol of the callback method to use during relationship creation
+* `unique: true`, which makes Cypher use `CREATE UNIQUE` instead of `CREATE` during relationship creation to permit no more than one relationship of a type between two nodes
+* `:dependent` with a number of symbols to describe what should have when a node is destroyed
+
+See the detailed documentation below for information about all of these options.
 
 ### All has_many/has_one method calls begin with declaration of direction
 Those can be:
@@ -226,6 +245,10 @@ The available options are:
 * `:destroy_orphans`, same as above, but it takes place in Ruby.
 
 The two orphan-destruction options are unique to Neo4j.rb. As an example of when you'd use them, imagine you are modeling tours, routes, and stops along those routes. A tour can have multiple routes, a route can have multiple stops, a stop can be in multiple routes but must have at least one. When a route is destroyed, `:delete_orphans` would delete only those related stops that have no other routes.
+
+## Forcing unique relationships
+
+Cypher has a `CREATE UNIQUE` function that can be used instead of `CREATE`. It ensures that any two nodes cannot have more than one relationship of a specific type between them. To use this, pass `unique: true` as an option in your `has_many` call. Be aware that if you assign additional properties to the relationship on a second creation attempt, they will overwrite existing props.
 
 ## Returning relationships
 
