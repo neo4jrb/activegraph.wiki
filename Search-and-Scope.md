@@ -45,3 +45,4 @@ end
 Person.as(:people).in_order(:people)
 ```
 
+Scope was reworked in the v4 release of the gem. See [this spec](https://github.com/neo4jrb/neo4j/blob/master/spec/e2e/scope_spec.rb) for a good example.
