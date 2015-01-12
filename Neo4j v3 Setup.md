@@ -83,7 +83,7 @@ config.neo4j.session_path = ENV["GRAPHENEDB_URL"] || 'http://localhost:7474'
 ### Usage from Rails
 
 ```ruby
- rails new myapp -m http://neo4jrb.github.com/neo4j/neo4j.rb -O
+ rails new myapp -m http://neo4jrb.io/neo4j/neo4j.rb -O
  cd myapp
  rake neo4j:install[community-2.1.6]
  rake neo4j:start
