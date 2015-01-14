@@ -56,7 +56,7 @@ For more configuration options, use the `initialize` session option parameter wh
 
 Example: `config.neo4j.session_options = {initialize: { ssl: { verify: true  }}`
 
-See https://gist.github.com/andreasronge/11189170 how to configure the Neo4j::Session with basic authentication from a none rails application.
+See https://gist.github.com/andreasronge/11189170 how to configure the Neo4j::Session with basic authentication from a non-rails application.
 
 A `_classname` property is added to all nodes during creation to store the object's class name. This prevents an extra query to the database when wrapping the node in a Ruby class. To change the property name, add this to `application.rb`:
 
