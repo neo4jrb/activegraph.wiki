@@ -19,7 +19,7 @@ load 'neo4j/tasks/migration.rake'
 Installation of Neo4j Server and start server:
 
 ```
-rake neo4j:install[community-2.1.5]
+rake neo4j:install[community-2.1.6]
 rake neo4j:start
 ```
 
