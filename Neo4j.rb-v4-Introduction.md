@@ -2,7 +2,7 @@
 
 As of November 21, 2014, we began merging code for v4 of the gem into the master branch. Unlike the jump from v2 to v3, this is not a complete rebuild. Most of v3's documentation is still valid; however, some subtle but potentially significant API changes have occurred that may be surprising if installed accidentally.
 
-This was merged into master and released as 4.0.0.rc.1 on December 5, 2014.
+This was merged into master and released as 4.0.0.rc.1 on December 5, 2014. v4.0.0 and 4.1.0 were both released on Jan 9, 2015. You can read the announcement message [here](http://neo4jrb.io/blog/2015/01/09/neo4j-rb_v4-1_released.html).
 
 The most significant API and performance changes:
 Jan 6, 2015
