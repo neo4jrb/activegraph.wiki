@@ -2,12 +2,18 @@ Include in your gemfile:
 
 ```
 # for rubygems
-gem 'neo4j'
-# for master, is stable 99.9% of the time:
+gem 'neo4j', '~> 4.1.1'
+# for master, which is typically stable:
 gem 'neo4j', github: 'neo4jrb/neo4j'
 ```
 
-Include in your rakefile:
+If using Rails, include the railtie in `application.rb`:
+
+```
+require 'rails/railtie'
+```
+
+If not using Rails, include the rake tasks in your Rakefile:
 
 ```
 load 'neo4j/tasks/neo4j_server.rake'
@@ -16,17 +22,20 @@ load 'neo4j/tasks/migration.rake'
 
 ### Usage from Ruby
 
-Installation of Neo4j Server and start server:
+With the Rake tasks loaded, install Neo4j and start the server:
 
 ```
 rake neo4j:install[community-2.1.6]
+# OR
+# rake neo4j:install[community-2.2.0-M02]
 rake neo4j:start
 ```
 
-Example, Open a session to the neo4j server database (in IRB for example)
+To open a session to the neo4j server database:
 
 ```ruby
-  Neo4j::Session.open(:server_db)
+# In JRuby or MRI, using Neo4j Server mode
+Neo4j::Session.open(:server_db)
 ```
 
 After you have created a session you can now use the database, see below.
