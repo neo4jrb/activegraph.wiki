@@ -22,6 +22,8 @@ load 'neo4j/tasks/migration.rake'
 
 ### Usage from Ruby
 
+Rake tasks and basic server connection are defined in the [neo4j-core](https://github.com/neo4jrb/neo4j-core) gem. See its [documentation](https://github.com/neo4jrb/neo4j-core/wiki) for more details.
+
 With the Rake tasks loaded, install Neo4j and start the server:
 
 ```
