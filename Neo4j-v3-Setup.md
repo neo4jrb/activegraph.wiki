@@ -34,7 +34,7 @@ rake neo4j:start
 To open a session to the neo4j server database:
 
 ```ruby
-# In JRuby or MRI, using Neo4j Server mode
+# In JRuby or MRI, using Neo4j Server mode. When the railtie is included, this happens automatically.
 Neo4j::Session.open(:server_db)
 ```
 
