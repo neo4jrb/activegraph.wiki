@@ -112,6 +112,8 @@ require 'neo4j/railtie'
 
 module Blog
   class Application < Rails::Application
+     # To use generators:
+     config.generators { |g| g.orm :neo4j }
      # This is for embedded db, only available from JRuby
      #config.neo4j.session_type = :embedded_db # or server_db
      #config.neo4j.session_path = File.expand_path('neo4j-db', Rails.root) # or http://localhost:port
