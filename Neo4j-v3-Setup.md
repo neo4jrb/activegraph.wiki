@@ -10,7 +10,7 @@ gem 'neo4j', github: 'neo4jrb/neo4j'
 If using Rails, include the railtie in `application.rb`:
 
 ```
-require 'rails/railtie'
+require 'neo4j/railtie'
 ```
 
 If not using Rails, include the rake tasks in your Rakefile:
