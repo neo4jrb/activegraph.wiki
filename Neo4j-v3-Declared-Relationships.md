@@ -226,6 +226,11 @@ from_node.rels(dir: :outgoing, type: "FRIENDS").each do |rel|
 end
 ```
 
+Get rel type of all relationships for a given node:
+```ruby
+node.rels.each {|rel| puts rel.rel_type }
+```
+
 ## Dependent Options (v4)
 
 Similar to ActiveRecord, you can specify four `dependent` options when declaring an association.
