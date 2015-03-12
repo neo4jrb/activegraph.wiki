@@ -32,6 +32,9 @@ rake neo4j:install[community-2.1.6]
 # rake neo4j:install[community-2.2.0-M02]
 rake neo4j:start
 ```
+
+(Note that if you are using zsh, you need to prefix any rake tasks with arguments with the noglob command, e.g. `$ noglob bundle exec rake neo4j:install[community-2.2.0-M02]`.)
+
 At this point, it will give you a message that the server has started or an error. Assuming everything is ok, point your browser to `http://localhost:7474` and the Neo4j web console should load up.
 
 To open a session to the neo4j server database:
