@@ -262,7 +262,7 @@ There are a few different ways to return a relationship object. If you traversin
 ```ruby
 student = Student.first
 student.lessons(:node, :rel).each_with_rel do |node, rel|
-  puts n.name
+  puts node.name
   puts rel[:name] #at the moment, rel props are only accessible by keys, not accessor methods
 end
 ```
