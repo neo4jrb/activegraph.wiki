@@ -93,6 +93,28 @@ Neo4j.rb serializes as JSON by default but pass it the constant Hash as a second
 
 *Neo4j allows you to save Ruby arrays to undefined or String types but their contents need to all be of the same type. You can do `user.stuff = [1, 2, 3]` or `user.stuff = ["beer, "pizza", "doritos"]` but not `user.stuff = [1, "beer", "pizza"]`. If you wanted to do that, you could call serialize on your property in the model.
 
+### Label Name
+
+By default, all ActiveNode objects will be labeled in Neo4j with their namespaced class name.
+
+The class `Page` would be labeled `Page`, for instance, and the class `Book::Page` would be labeled `Book::Page`.  These labels can sometimes be inconvenient if you are constructing manual Cypher queries.
+
+If you would like to override the default label for a class, simply define the class method `#name`.
+
+```ruby
+module Outer
+  class Inner
+    include Neo4j::ActiveNode
+
+    # Causes all Outer::Inner objects to have the label 'Inner'
+    # Without this method, they would have the label 'Outer::Inner'
+    def self.name
+      'Inner'
+    end
+  end
+end
+```
+
 ## Callbacks
 
 Implements like Active Records the following callback hooks:
