@@ -13,6 +13,14 @@ If using Rails, include the railtie in `application.rb`:
 require 'neo4j/railtie'
 ```
 
+To use the model generator, modify `application.rb` once more:
+
+```
+class Application < Rails::Application
+  config.generators { |g| g.orm :neo4j }     
+end
+```
+
 If not using Rails, include the rake tasks in your Rakefile:
 
 ```
@@ -27,9 +35,7 @@ Rake tasks and basic server connection are defined in the [neo4j-core](https://g
 With the Rake tasks loaded, install Neo4j and start the server:
 
 ```
-rake neo4j:install[community-2.1.6]
-# OR
-# rake neo4j:install[community-2.2.0-M02]
+rake neo4j:install[community-2.2.0]
 rake neo4j:start
 ```
 
