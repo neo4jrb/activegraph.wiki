@@ -30,7 +30,7 @@ end
 
 By default, a uniqueness constraint will be set for all ID properties. To disable this, you can call `id_property` with `constraint: false` in your third param.
 
-```
+```ruby
 class Student
   include Neo4j::ActiveNode
   id_property :uuid, auto: :uuid, constraint: :false
