@@ -26,7 +26,18 @@ class Person
 end
 ```
 
-This will always add a unique constraint and index, so you should not do either again within your model.
+### A note regarding constraints
+
+By default, a uniqueness constraint will be set for all ID properties. To disable this, you can call `id_property` with `constraint: false` in your third param.
+
+```
+class Student
+  include Neo4j::ActiveNode
+  id_property :uuid, auto: :uuid, constraint: :false
+end
+```
+
+Of course, you can also use `on: :method_name`. Omitting the `constraint` option will set a constraint.
 
 ### Adding IDs to Existing Data
 
