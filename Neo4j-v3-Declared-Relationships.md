@@ -282,7 +282,7 @@ Query a certain relationship with a certain direction between two nodes at hand:
 
 ```ruby
 node.rels(dir: :outgoing, between: another_node).each do |rel|
-   if rel[:name] == "FRIENDS"
+   if rel[:name] == "BEST_FRIEND"
       puts rel[:name]
    end
 end
