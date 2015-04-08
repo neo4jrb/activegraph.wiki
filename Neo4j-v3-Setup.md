@@ -103,6 +103,8 @@ config.neo4j.session_path = ENV["GRAPHENEDB_URL"] || 'http://localhost:7474'
 
 ### Usage from Rails
 
+Rails users are strongly encouraged to enable `eager_load` in their environment config files to prevent issues related to class loading and index declaration.
+
 ```ruby
  rails new myapp -m http://neo4jrb.io/neo4j/neo4j.rb -O
  cd myapp
