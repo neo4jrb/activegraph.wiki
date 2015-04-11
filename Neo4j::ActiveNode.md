@@ -33,6 +33,26 @@ end
 
 Properties can be indexed using the `index` argument on the property method, see example above.
 
+### Property Types
+
+Our types are inherited from `active_attr`, you can see those converters at https://github.com/neo4jrb/active_attr/tree/master/lib/active_attr/typecasting. Additionally, a few others are handled by our [TypeConverters](https://github.com/neo4jrb/neo4j/blob/master/lib/neo4j/shared/type_converters.rb) module.
+
+All together, they are:
+
+* Boolean
+* DateTime
+* Date
+* Float
+* Integer
+* String
+* Time
+
+Note that in v3 and v4, Time properties are actually DateTime properties. This is expected to change in v4.
+
+You can also omit the `type` completely and the gem will attempt to save the property to the database as is, which may have unintended consequences but is perfectly safe for Int and String. When possible, you shouldn't declare a `type` because there is a performance hit.
+
+You can define a custom type serializer as demonstrated at `https://github.com/neo4jrb/neo4j/blob/master/spec/unit/shared/property_spec.rb#L66`, though this may go through a little refactoring soon. Additionally, you can use the `serialize` class method to automatically convert a property to/from JSON or YAML as described at https://github.com/neo4jrb/neo4j/wiki/Neo4j%3A%3AActiveNode#property-serialization.
+
 ### Property Index
 
 To declare a index on a property
