@@ -12,7 +12,7 @@ The TL;DR version:
 Optional arguments:
 
 * `:type` with a string or symbol that overrides the default relationship type (based on association name)
-* `:model_class` with a constant, symbol, or string (recommended) representing the model on the other end of this association, use `false` to disable
+* `:model_class` with a constant, symbol, or string (recommended) representing the NODE model on the other end of this association, use `false` to disable. If you are using ActiveRel, the ActiveRel class is used with the option below.
 * `:rel_class` with a constant, symbol, or string (recommended) representing the ActiveRel model responsible for all relationship configuration. Cannot be used with `type` and `origin`.
 * `:origin` with a symbol, the name of the association in a reciprocal model
 * `:before` and `:after` with a symbol of the callback method to use during relationship creation
