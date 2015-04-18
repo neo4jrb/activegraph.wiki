@@ -1,6 +1,6 @@
 Declare relationships (associations) in your models to create methods for getting, setting, and traversing relationships.
 
-There are a few configurable options possible in all association declarations. A basic understanding of Neo4j relationships is helpful, bordering on necessary, so see [http://docs.neo4j.org/chunked/stable/graphdb-neo4j-relationships.html](http://docs.neo4j.org/chunked/stable/graphdb-neo4j-relationships.html).
+There are a few configurable options possible in all association declarations. A basic understanding of Neo4j relationships is helpful, bordering on necessary, so see [http://neo4j.com/docs/stable/graphdb-neo4j.html#graphdb-neo4j-relationships](http://neo4j.com/docs/stable/graphdb-neo4j.html#graphdb-neo4j-relationships).
 
 The TL;DR version:
 
