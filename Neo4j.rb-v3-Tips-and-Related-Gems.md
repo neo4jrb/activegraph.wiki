@@ -10,7 +10,6 @@ Using a hash in a `where` method will automatically generate a parameterized que
 
 ### Rails Example
 
-* [a very basic rails app](https://github.com/neo4jrb/neo4j/tree/3.0/example/blog)
 * [Enrollment Demo](https://github.com/cheerfulstoic/neo4j_enrollment_demo)
 
 ### Blogs
