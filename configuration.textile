@@ -212,5 +212,6 @@ If you try to associate a node to a non-persisted node, you will get the `Neo4j:
 
 In order to make such assignment possible, you can configure Neo4j.rb to automatically save associated nodes upon assignment:
 
-
-    Neo4j::Config[:autosave_on_assignment] = true
+```
+Neo4j::Config[:autosave_on_assignment] = true
+```
