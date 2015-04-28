@@ -208,7 +208,7 @@ For more info, check "this pull request":https://github.com/andreasronge/neo4j/p
 
 h4. Autosave on assignment
 
-If you try to associate a node to a non-persisted node, you will get the `Neo4j::ActiveNode::HasN::NonPersistedNodeError: Unable to create relationship with non-persisted nodes` error.
+If you try to associate a node to a non-persisted node, you will get the @Neo4j::ActiveNode::HasN::NonPersistedNodeError: Unable to create relationship with non-persisted nodes@ error.
 
 In order to make such assignment possible, you can configure Neo4j.rb to automatically save associated nodes upon assignment:
 
