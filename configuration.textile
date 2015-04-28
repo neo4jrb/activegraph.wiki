@@ -204,3 +204,12 @@ default <tt>.rspec</tt> config is added to make it easier to see the spec result
 Growl 1.3 notifications (Mac only for now).
 
 For more info, check "this pull request":https://github.com/andreasronge/neo4j/pull/85
+
+
+h4. Autosave on assignment
+
+If you try to associate a node to a non-persisted node, you will get the `Neo4j::ActiveNode::HasN::NonPersistedNodeError: Unable to create relationship with non-persisted nodes` error.
+
+In order to make such assignment possible, you can configure Neo4j.rb to automatically save associated nodes upon assignment:
+
+    Neo4j::Config[:autosave_on_assignment] = true
