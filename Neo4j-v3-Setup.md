@@ -21,7 +21,7 @@ class Application < Rails::Application
 end
 ```
 
-If not using Rails, include the rake tasks in your Rakefile:
+If **not using Rails**, include the rake tasks in your Rakefile:
 
 ```
 load 'neo4j/tasks/neo4j_server.rake'
