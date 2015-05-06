@@ -25,10 +25,13 @@ If you have other tasks that may be helpful, such as setup, define those as inst
 Per Neo Tech's guidelines, Neo4j.rb generates unique IDs for all nodes. By default, these are generated using `SecureRandom::uuid` and stored in a property called `uuid`, which has the `id` method aliased to it. If you want to use Neo4j data that was not created by this gem, you need unique IDs.
 
 **Usage**
-Run `rake neo4j:migrate[add_id_property,setup]` and modify `add_id_property.yml`, created in your Rails app's `db/neo4j-migrate/` folder. It contains one line, `models = []`. Add the names of models that need IDs generated to that array.
+Run `rake neo4j:migrate[add_id_property,setup]` and modify `add_id_property.yml`, created in your Rails app's `db/neo4j-migrate/` folder. It contains a YAML representation of a list of models. Add the names of models that need IDs generated to that array.
 
 ```ruby
-models = [Student,Lesson,Exam]
+---
+- Student
+- Lesson
+- Exam
 ```
 `rake neo4j:migrate[add_id_property]` to execute. It will load the model, find its given ID property and generation method, and populate that property on all nodes of that class where an ID is not already assigned. It does this in batches of up to 900 at a time by default, but this can be changed with the `MAX_PER_BATCH` environment variable (batch time taken standardized per node will be shown to help you tune batch size for your DB configuration)
 
