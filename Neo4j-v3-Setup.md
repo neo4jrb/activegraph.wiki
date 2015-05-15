@@ -63,6 +63,7 @@ Example, Open a session to the neo4j embedded database (running in the same JVM)
   session.start
 ```
 
+**NOTE:** Currently if you are using the `neo4j` or `neo4j-core` gems in JRuby you need to also use the `neo4j-community` or `neo4j-enterprise` gems, even if you are using Neo4j is server mode.  We hope to fix this in the future (see [this issue](https://github.com/neo4jrb/neo4j/issues/801#issuecomment-102411529))
 ### Usage with a remote Server
 
 Example of a rails `config/application.rb` file:
