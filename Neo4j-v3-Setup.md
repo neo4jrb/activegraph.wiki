@@ -109,7 +109,7 @@ Rails users are strongly encouraged to enable `eager_load` in their environment 
 ```ruby
  rails new myapp -m http://neo4jrb.io/neo4j/neo4j.rb -O
  cd myapp
- rake neo4j:install[community-2.1.6]
+ rake neo4j:install[community-2.2.1]
  rake neo4j:start
 
  rails generate scaffold User name:string email:string
