@@ -50,6 +50,12 @@ To open a session to the neo4j server database:
 Neo4j::Session.open(:server_db)
 ```
 
+If you have set a username and password during the Neo4j installation process then you will also need to pass these credentials as options:
+
+```ruby
+Neo4j::Session.open(:server_db, "http://localhost:4747", { basic_auth: { username: 'neo4j', password: 'your-password'} })
+```
+
 After you have created a session you can now use the database, see below.
 
 ### Usage from JRuby
