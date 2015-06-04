@@ -18,11 +18,11 @@ Example:
    volvo = Car.create(name: 'volvo', model: 'v60')
    saab = Car.create(name: 'saab', model: '900')
 
-   Car.find(name: 'volvo') # => volvo
-   Vehicle.find(name: 'volvo') # => volvo
+   Car.find_by(name: 'volvo') # => volvo
+   Vehicle.find_by(name: 'volvo') # => volvo
 
-   Car.find(model: '900') # => saab
-   Vehicle.find(model: '900') # => saab
+   Car.find_by(model: '900') # => saab
+   Vehicle.find_by(model: '900') # => saab
 ```
 
 ### Working around circular dependencies
