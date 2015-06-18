@@ -39,7 +39,7 @@ Works also in the embedded db.
 
 Slower, Completely delete the database, 
 
-Include the `require 'neo4j/tasks/neo4j_server' in your rake file.
+Include the `require 'neo4j/tasks/neo4j_server'` in your Rakefile.
 
 ```
 rake neo4j:reset_yes_i_am_sure[test] 
