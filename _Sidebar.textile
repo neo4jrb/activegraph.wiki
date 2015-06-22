@@ -22,7 +22,7 @@ h1. Neo4jrb v3.0+
 
 h1. LEGACY: Neo4jrb v2.3
 
-h2. Neo4j::Rails (Neo4j.rb v2.3 only)
+h2. Neo4j::Rails (Neo4j.rb v2.x only)
 
 * [[Introduction|Neo4j::Rails-Introduction]]
 * [[Persistence|Neo4j::Rails-Persistence]]
@@ -32,21 +32,21 @@ h2. Neo4j::Rails (Neo4j.rb v2.3 only)
 * [[Scaffolding & Generators|Neo4j::Rails-Scaffolds-&-Generators]]
 * [[HA Cluster|Neo4j::Ha-Cluster]]
 
-h2. Neo4j::Wrapper
+h2. Neo4j::Wrapper (Neo4j.rb v2.x only)
 
 * [[Introduction|Neo4j::Wrapper-Introduction]]
 * [[Find : Lucene|Neo4j::Wrapper-Lucene]]
 * [[Find : Rules&Cypher|Neo4j::Wrapper-Rules-and-Functions]]
 * [[Multitenancy]]
 
-h2. Neo4j::Core
+h2. Neo4j::Core (Neo4j.rb v2.x only)
 * [[Introduction|Neo4j::Core-Introduction]] 
 * [[Node, Properties & Relationships|Neo4j::Core-Nodes-Properties-Relationships]] 
 * [[Find : Traverse|Neo4j::Core-Traverse]] 
 * [[Find : Cypher|Neo4j::Core-Cypher]] 
 * [[Find : Lucene|Neo4j::Core-Lucene]] 
 
-h2. Neo4j::Cypher
+h2. Neo4j::Cypher (Neo4j.rb v2.x only)
 
 * [[Introduction|Neo4j::Cypher]], [[API|Neo4j::Cypher-API]]
 * [[Start|Neo4j::Cypher-Start]], [[Match|Neo4j::Cypher-Match]]
@@ -54,7 +54,7 @@ h2. Neo4j::Cypher
 * [[Aggregation|Neo4j::Cypher-Aggregation]], [[Sorting|Neo4j::Cypher-Sorting]], [[With & Mutate|Neo4j::Cypher-With]]
 * [[Examples|Neo4j::Cypher-Examples]]
 
-h2. Other
+h2. Other (Neo4j.rb v2.x only)
 * [[FAQ, Config, etc ...|Neo4j::Rails-Config]]
 * [[Upgrading]]
 * [[Batch Insert]]
