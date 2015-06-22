@@ -1,4 +1,4 @@
-h1. Neo4jrb v3.0+
+h1. Modern: Neo4jrb v3.0+
 
 * [[Project Introduction|Project-Introduction]]
 * [[New in v4|Neo4j.rb-v4-Introduction]]
