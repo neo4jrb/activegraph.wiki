@@ -22,7 +22,7 @@ h1. Neo4jrb v3.0+
 
 h1. LEGACY: Neo4jrb v2.3
 
-h2. Neo4j::Rails
+h2. Neo4j::Rails (Neo4j.rb v2.3 only)
 
 * [[Introduction|Neo4j::Rails-Introduction]]
 * [[Persistence|Neo4j::Rails-Persistence]]
