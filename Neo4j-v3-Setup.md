@@ -2,7 +2,7 @@ Include in your gemfile:
 
 ```
 # for rubygems
-gem 'neo4j', '~> 4.1.1'
+gem 'neo4j', '~> 5.0.0'
 # for master, which is typically stable:
 gem 'neo4j', github: 'neo4jrb/neo4j'
 ```
@@ -35,7 +35,7 @@ Rake tasks and basic server connection are defined in the [neo4j-core](https://g
 With the Rake tasks loaded, install Neo4j and start the server:
 
 ```
-rake neo4j:install[community-2.2.0]
+rake neo4j:install[community-2.2.2]
 rake neo4j:start
 ```
 
@@ -53,7 +53,7 @@ Neo4j::Session.open(:server_db)
 If you have set a username and password during the Neo4j installation process then you will also need to pass these credentials as options:
 
 ```ruby
-Neo4j::Session.open(:server_db, "http://localhost:4747", { basic_auth: { username: 'neo4j', password: 'your-password'} })
+Neo4j::Session.open(:server_db, "http://localhost:7474", { basic_auth: { username: 'neo4j', password: 'your-password'} })
 ```
 
 After you have created a session you can now use the database, see below.
