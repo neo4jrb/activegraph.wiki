@@ -21,6 +21,7 @@ ActiveRel model definitions have four requirements:
 * call `from_class` with a valid model constant or `:any`
 * call `to_class` with a valid model constant or `:any`
 * call `type` with a string to define the relationship type
+
 Name the file as you would any other model.
 
 See the note on `from`/`to` at the end of this page for additional information.
