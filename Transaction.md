@@ -21,7 +21,7 @@ ensure
 end
 ```
 
-When version 3.0 of this gem was released. There were limitations that prevented full transactional endpoint support with Neo4j Server. These were resolved in neo4j-core 3.0.1.
+When version 3.0 of this gem was released, there were limitations that prevented full transactional endpoint support with Neo4j Server. These were resolved in neo4j-core 3.0.1.
 
 ### API
 
