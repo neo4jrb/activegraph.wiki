@@ -21,9 +21,11 @@ class Application < Rails::Application
 end
 ```
 
-If you want to use a custom url you need to modify `application.rb`
+If you want to use a custom url you need to modify `application.rb` and require `NEO4J_URL`
 
 ```
+ENV['NEO4J_URL'] || raise('no NEO4J_URL provided')
+
 class Application < Rails::Application
   config.neo4j.session_type = :server_db
   config.neo4j.session_path = ENV['NEO4J_URL'] || 'http://localhost:7475'
