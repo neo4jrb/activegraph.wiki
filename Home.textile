@@ -3,9 +3,9 @@ It is a "Drop in" replacement for Rails Active Record.
 
 h2. Content
 
-As of Summer 2015, the master branch reflects v5 of the gem. See the first link below for information on its changes. Otherwise, the v3 documentation is accurate.
+As of Summer 2015, the master branch reflects v5 of the gem. All new documentation is on our [readthedocs](http://neo4jrb.readthedocs.org) site, though some old documentation has yet to be moved from this wiki (also there is the [neo4j-core wiki](https://github.com/neo4jrb/neo4j-core/wiki)).
 
-* neo4j 5.x - Released June 2015. Subtle changes to the public API, many performance improvements and feature additions.
+* [neo4j 5.x](https://github.com/neo4jrb/neo4j/blob/master/CHANGELOG.md) - Released June 2015. Subtle changes to the public API, many performance improvements and feature additions.
 * [[neo4j 4.x|Neo4j.rb-v4-Introduction]] - Expected December 2014, already merged into master.
 * [[neo4j 3.x|Project-Introduction]] - Released September 2014.
 * [[neo4j 2.x|Neo4j-2.x]] - Legacy, supports Neo4j 1.9 embedded only, no updates since 2013.
