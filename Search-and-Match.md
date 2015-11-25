@@ -2,7 +2,7 @@ There are a few ways to find and return nodes.
 
 `find` returns one ruby object or nil if none was found.
 
-```
+```ruby
 # Example, find by id (neo_id or defined by id_property)
 Blog.find(4242)
 ```
@@ -18,7 +18,7 @@ Blog.find_by(title: 'Neo4j.rb is awesome')
 The Cypher DSL is referred to within Neo4j.rb as QueryProxy. It is thought of as a "proxy" because it acts as an interface for the Query class in Neo4j::Core. All QueryProxy methods are chainable and lazily executed.
 
 All of the following result in enumerable results:
-```
+```ruby
 # Find all blog models
 Blog.all
 
@@ -78,13 +78,13 @@ When using quotes within a `where` clause, you can use full cypher syntax. See h
 
 Another option is `rel_where`, which will target the most recent relationship identifier in a QueryProxy chain.
 
-```
+```ruby
 s.lessons(:l, :r).where(subject: 'Math').rel_where(grade: 85)
 ```
 
 ### params
 All queries are parameterized when using hashes. If you need to use a string in `where`, you should set the parameter manually.
-```
+```ruby
 Student.all.where(age: params[:age], name: params[:name], home_town: params[:home_town]).first
 Student.all.where("s.age < {age} AND s.name = {name} AND s.home_town = {home_town}").params(age: params[:age], name: params[:name], home_town: params[:home_town]).pluck(:s)
 ```
@@ -93,7 +93,7 @@ Student.all.where("s.age < {age} AND s.name = {name} AND s.home_town = {home_tow
 
 You can move a QueryProxy chain to Neo4j::Core::Query with `query_as` method. From here, you have a Query object which and can use the more explicit Query DSL. See the documentation in the (neo4j-core gem)[https://github.com/neo4jrb/neo4j-core].
 
-```
+```ruby
 # Find all comments for any blog which have the world "pottery"
 result = Blog.query_as(:blog).match("blog<-[:COMMENTS_ON]-(comment:Comment)").where(comment: {body: /pottery/}).pluck(:blog, :comment)
 result.first.blog     # First blog
