@@ -4,7 +4,7 @@ Example of how to rollback a transaction:
 Neo4j::Transaction.run do |tx|
    Neo4j::Node.create
    Person.create
-   tx.fail
+   tx.mark_failed
 end
 ```
 
@@ -15,7 +15,7 @@ begin
   tx = Neo4j::Transaction.new
   # your code
 rescue MyErrorClass
-  tx.failure
+  tx.mark_failed
 ensure
   tx.close
 end
