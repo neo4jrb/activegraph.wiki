@@ -79,7 +79,7 @@ class Show
   has_many :in, :people_playing_music
   # Uninitialized Constant PeoplePlayingMusic
 
-  has_many :in, :people_playing_music, model_class: Band
+  has_many :in, :people_playing_music, model_class: :Band
   # overrides default
 end
 ```
@@ -92,13 +92,13 @@ end
 
 class Show
   include Neo4j::ActiveNode
-  has_many :in, :admins, model_class: User, type: 'manages'
+  has_many :in, :admins, model_class: :User, type: 'manages'
   # see the notes on "origin" below for a better way of doing this
 end
 
 class Band
   include Neo4j::ActiveNode
-  has_many :in, :admins, model_class: User, type: 'manages'
+  has_many :in, :admins, model_class: :User, type: 'manages'
 end
 ```
 
@@ -107,7 +107,7 @@ Self referencing the model (e.g., parent child relations) is also possible. For 
 ```ruby
 class Band
   include Neo4j::ActiveNode
-  has_many :out, :inspirations, model_class: Band
+  has_many :out, :inspirations, model_class: :Band
 end
 ```
 
@@ -118,7 +118,7 @@ By default, it bases relation type off of the symbol passed. Use `type` to decla
 ```ruby
 class Show
   include Neo4j::ActiveNode
-  has_many :out, :people_playing_instruments, type: 'performing_bands', model_class: Band
+  has_many :out, :people_playing_instruments, type: 'performing_bands', model_class: :Band
 end
 ```
 
@@ -130,13 +130,13 @@ Rather than declaring the full relationship on two models, you can use `origin` 
 class Show
   include Neo4j::ActiveNode
   has_many :out, :bands, type: 'performing_bands'
-  has_one :out, :headliner, model_class: Band, type: 'headlined_by'
+  has_one :out, :headliner, model_class: :Band, type: 'headlined_by'
 end
 
 class Band
   include Neo4j::ActiveNode
   has_many :in, :shows, origin: :bands
-  has_many :in, :headlining_shows, model_class: Show, origin: :headliner
+  has_many :in, :headlining_shows, model_class: :Show, origin: :headliner
 end
 ```
 
@@ -156,7 +156,7 @@ class Topic
   property :last_post, type: DateTime
 
   has_many :in, :posts, before: :check_poster, after: :set_topic_stats
-  has_one :out, :poster, model_class: User
+  has_one :out, :poster, model_class: :User
 
   private
 
@@ -174,7 +174,7 @@ end
 class Post
   include Neo4j::ActiveNode
 
-  has_one :in, :poster, model_class: User, origin: :posts, before: :check_post_privileges, after: :notify_friends
+  has_one :in, :poster, model_class: :User, origin: :posts, before: :check_post_privileges, after: :notify_friends
 
   def check_post_privileges(other)
     return false if other.allowed_to_post == false
