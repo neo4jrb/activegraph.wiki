@@ -33,8 +33,8 @@ class EnrolledIn
   include Neo4j::ActiveRel
   before_save :do_this
 
-  from_class Student
-  to_class    Lesson
+  from_class :Student
+  to_class   :Lesson
   type 'enrolled_in'
 
   property :since, type: Integer
@@ -80,7 +80,7 @@ To take advantage of callbacks and validations, declare your relationship using 
 ```ruby
 class Student
   include Neo4j::ActiveNode
-  has_many :out, :lessons, rel_class: EnrolledIn
+  has_many :out, :lessons, rel_class: :EnrolledIn
 end
 ```
 
@@ -164,7 +164,7 @@ class ManagedRel
   include Neo4j::ActiveRel
   after_create :update_user_stats
   validate :manageable_object
-  from_class User
+  from_class :User
   to_class :any
   type 'manages'
 
