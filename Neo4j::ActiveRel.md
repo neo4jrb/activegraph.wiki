@@ -149,10 +149,10 @@ class User
   include Neo4j::ActiveNode
   property :managed_stats, type: Integer #store the number of managed objects to improve performance
 
-  has_many :out, :managed_lessons,  model_class: Lesson,  rel_class: ManagedRel
-  has_many :out, :managed_teachers, model_class: Teacher, rel_class: ManagedRel
-  has_many :out, :managed_events,   model_class: Event,   rel_class: ManagedRel
-  has_many :out, :managed_objects,  model_class: false,   rel_class: ManagedRel
+  has_many :out, :managed_lessons,  model_class: :Lesson,  rel_class: :ManagedRel
+  has_many :out, :managed_teachers, model_class: :Teacher, rel_class: :ManagedRel
+  has_many :out, :managed_events,   model_class: :Event,   rel_class: :ManagedRel
+  has_many :out, :managed_objects,  model_class: false,    rel_class: :ManagedRel
   
   def update_stats
     managed_stats += 1
