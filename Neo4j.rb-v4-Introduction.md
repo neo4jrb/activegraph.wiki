@@ -83,8 +83,8 @@ The second option is to use `set_classname` to intercept the object during its r
 ```ruby
 class Band
   include Neo4j::ActiveNode
-  has_many :out, :shows, rel_class: BandShow
-  has_many :out, :tours, rel_class: BandTour
+  has_many :out, :shows, rel_class: :BandShow
+  has_many :out, :tours, rel_class: :BandTour
   has_many :out, events: model_class: false, type: 'PERFORMING_ON'
 end
 
