@@ -1,3 +1,5 @@
+THIS PAGE IS OUT OF DATE.  IT IS ONLY FOR VERSIONS OF THE NEO4J GEM BEFORE VERSION 3.0.
+
 h3. Using lucene from NodeMixin or Rails::Model
 
 In the @neo4j-core@ gem you declare an index using the @Neo4j::Node.index@ method, see [[Neo4j::Core-Lucene]]
