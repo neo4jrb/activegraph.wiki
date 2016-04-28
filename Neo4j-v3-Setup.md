@@ -35,7 +35,7 @@ end
 If **not using Rails**, include the rake tasks in your Rakefile:
 
 ```
-load 'neo4j/tasks/neo4j_server.rake'
+load 'neo4j/rake_tasks/neo4j_server.rake'
 load 'neo4j/tasks/migration.rake'
 ```
 
