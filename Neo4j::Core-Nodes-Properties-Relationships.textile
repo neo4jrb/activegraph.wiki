@@ -1,6 +1,6 @@
 **WARNING: THIS PAGE MAY BE OUT OF DATE**
 
-See [http://neo4jrb.readthedocs.org/](http://neo4jrb.readthedocs.org/) for the latest docs
+See http://neo4jrb.readthedocs.org for the latest docs
 
 The Neo4j node space consists of three basic elements: nodes, relationships that connect nodes, and properties attached to both nodes and relationships. All relationships have a type. For example, if the node space represents a social network, a relationship type could be *knows*. If a relationship of the type *knows* connects two nodes, that probably represents two people that know each other. A lot of the semantics, or meaning, of a node space is encoded in the relationship types of the application. 
 
