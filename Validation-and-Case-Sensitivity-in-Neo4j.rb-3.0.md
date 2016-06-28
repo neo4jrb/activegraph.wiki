@@ -33,7 +33,7 @@ class Student
   include Neo4j::ActiveNode
 
   property :name
-  property :normalized_name
+  property :normalized_name, constraint: :unique
 
   validates_presence_of :name
   validate :set_normalized_name
