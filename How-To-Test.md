@@ -51,3 +51,14 @@ Make sure you have installed a separate neo4j server test installation
 #### Method 3
 
 Only for the embedded neo4j: stop embedded db, delete the db folder, start embedded db.
+
+#### Method 4 (RSpec)
+
+If you are using RSpec you can perform tests in a transaction as you would using active record. Just add the following to your rspec configuration in `spec/rails_helper.rb` or `spec/spec_helper.rb`
+
+`config.around do |example|
+    Neo4j::Transaction.run do |tx|
+      example.run
+      tx.mark_failed
+    end
+ end`
