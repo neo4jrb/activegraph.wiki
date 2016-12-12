@@ -128,7 +128,7 @@ a.outgoing(:friends).collect{|node| node[:name}}
 As shown in the example above the traversal returns Neo4j nodes. If you instead want to get the path objects.
 
 ```ruby
-a.outgoing(:frineds).paths.to_a
+a.outgoing(:friends).paths.to_a
 ```
 
 
