@@ -1,3 +1,7 @@
+See our [readthedocs page](http://neo4jrb.readthedocs.io/) for our official documentation.
+
+<!--
+
 There are a few ways to find and return nodes.
 
 `find` returns one ruby object or nil if none was found.
@@ -187,3 +191,5 @@ See the API, https://github.com/ianwhite/orm_adapter
 ## Cypher
 
 Same as in neo4j-core, see Neo4j::Session.query
+
+-->
