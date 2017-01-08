@@ -1,5 +1,8 @@
 # Neo4jrb v4: Introduction
 
+Please see our [readthedocs](http://neo4jrb.readthedocs.io/) page for all current documentation
+
+<!---
 As of November 21, 2014, we began merging code for v4 of the gem into the master branch. Unlike the jump from v2 to v3, this is not a complete rebuild. Most of v3's documentation is still valid; however, some subtle but potentially significant API changes have occurred that may be surprising if installed accidentally.
 
 This was merged into master and released as 4.0.0.rc.1 on December 5, 2014. v4.0.0 and 4.1.0 were both released on Jan 9, 2015. You can read the announcement message [here](http://neo4jrb.io/blog/2015/01/09/neo4j-rb_v4-1_released.html).
@@ -145,3 +148,4 @@ If you want to set this from within the app, you can use `Neo4j::Config[:transfo
 These options apply to both associations in ActiveNode models and ActiveRel models. Since ActiveRel models no longer require `type`, if you have `enrolled_in.rb` with `class EnrolledIn`, it will automatically create a relationship type of `ENROLLED_IN` based on the default settings.
 
 See the section dealing with _classname for more information about overriding types.
+-->
