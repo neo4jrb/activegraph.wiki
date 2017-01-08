@@ -1,3 +1,7 @@
+See our [readthedocs page](http://neo4jrb.readthedocs.io/) for our official documentation.
+
+<!--
+
 Declare relationships (associations) in your models to create methods for getting, setting, and traversing relationships.
 
 There are a few configurable options possible in all association declarations. A basic understanding of Neo4j relationships is helpful, bordering on necessary, so see [http://neo4j.com/docs/stable/graphdb-neo4j.html#graphdb-neo4j-relationships](http://neo4j.com/docs/stable/graphdb-neo4j.html#graphdb-neo4j-relationships).
@@ -292,3 +296,5 @@ end
 ## Advanced Functionality
 
 See [[Neo4j::ActiveRel|Neo4j::ActiveRel]] for notes about using ActiveRel models for advanced options.
+
+-->
