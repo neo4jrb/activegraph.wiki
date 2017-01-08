@@ -1,3 +1,5 @@
+**Many of the information in this wiki is out of day.  We are in the process of moving things to [readthedocs](http://neo4jrb.readthedocs.io/)**
+
 h1. Modern: Neo4jrb v3.0+
 
 * [[Project Introduction|Project-Introduction]]
