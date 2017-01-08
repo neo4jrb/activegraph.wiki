@@ -1,3 +1,7 @@
+For current documentation, see the Setup section of our [readthedocs page](http://neo4jrb.readthedocs.io/en/8.0.x/Setup.html).
+
+<!--
+
 Include in your gemfile:
 
 ```
@@ -151,3 +155,5 @@ end
 ```
 
 You can skip Active Record by using the -O flag when generating the rails project.
+
+-->
