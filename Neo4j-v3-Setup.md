@@ -1,4 +1,4 @@
-For current documentation, see the Setup section of our [readthedocs page](http://neo4jrb.readthedocs.io/en/8.0.x/Setup.html).
+For current documentation, see the Setup section of our [readthedocs page](http://neo4jrb.readthedocs.io/).
 
 <!--
 
