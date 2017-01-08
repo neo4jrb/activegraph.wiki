@@ -1,3 +1,7 @@
+See our documentation page on [readthedocs](http://neo4jrb.readthedocs.io/)
+
+<!--
+
 ##  id_property (Primary Key)
 
 The database generates unique IDs and they are accessible from all nodes and relationships using the `neo_id` method. These keys are somewhat volatile and may be reused or change throughout a database's lifetime, so they are unsafe to use within an application.
@@ -67,3 +71,5 @@ This command will provide a list of indexes and constraints
     id_property :uuid, auto: :uuid
 
 Note: If you did not have an index or a constraint, Neo4j.rb will automatically create them for you.
+
+-->
