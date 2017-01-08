@@ -5,7 +5,6 @@ h1. Modern: Neo4jrb v3.0+
 * [[Project Introduction|Project-Introduction]]
 * [[Neo4j::ActiveNode|Neo4j::ActiveNode]]
 * [[Neo4j::ActiveRel|Neo4j::ActiveRel]]
-* [[Search and Match, Cypher DSL|Search-and-Match]]
 * [[Search and Scope|Search-and-Scope]]
 * [[Validation, Uniqueness, and Case Sensitivity|Validation-and-Case-Sensitivity-in-Neo4j.rb-3.0]]
 * [[Indexing VS Legacy Indexing|Indexing-VS-Legacy-Indexing]]
