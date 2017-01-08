@@ -14,7 +14,6 @@ h1. Modern: Neo4jrb v3.0+
 * [[Transaction|Transaction]]
 * [[How to Test|How To Test]]
 * "Core: Nodes & Rels":http://github.com/andreasronge/neo4j-core/wiki
-* [[Roadmap|Roadmap]]
 * [[Additional Info|Neo4j.rb-v3-Tips-and-Related-Gems]]
 
 h1. OLD DOCS: Neo4jrb v2.3
