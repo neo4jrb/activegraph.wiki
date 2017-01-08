@@ -1,7 +1,6 @@
 h1. Modern: Neo4jrb v3.0+
 
 * [[Project Introduction|Project-Introduction]]
-* [[New in v4|Neo4j.rb-v4-Introduction]]
 * [[Basic Setup|Neo4j-v3-Setup]]
 * [[Neo4j::ActiveNode|Neo4j::ActiveNode]]
 * [[Neo4j::ActiveRel|Neo4j::ActiveRel]]
