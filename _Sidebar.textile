@@ -10,7 +10,6 @@ h1. Modern: Neo4jrb v3.0+
 * [[Indexing VS Legacy Indexing|Indexing-VS-Legacy-Indexing]]
 * [[Optimized Methods|Optimized Methods]]
 * [[Inheritance|Neo4j.rb-v3-Inheritance]]
-* [[Migrations|Neo4j-v3-Migrations]]
 * [[Transaction|Transaction]]
 * "Core: Nodes & Rels":http://github.com/andreasronge/neo4j-core/wiki
 * [[Additional Info|Neo4j.rb-v3-Tips-and-Related-Gems]]
