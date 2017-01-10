@@ -1,3 +1,7 @@
+This documentation has been moved to [readthedocs](http://neo4jrb.readthedocs.io/)
+
+<!--
+
 Example of how to rollback a transaction:
 
 ```ruby
@@ -30,3 +34,4 @@ When version 3.0 of this gem was released, there were limitations that prevented
 * [Neo4j::Transaction instance YARD](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Transaction/Instance.html)
 * [Neo4j::Transaction Core Wiki](https://github.com/andreasronge/neo4j-core/wiki/Transaction)
 
+-->
