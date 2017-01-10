@@ -1,3 +1,7 @@
+This documentation has been moved to [readthedocs](http://neo4jrb.readthedocs.io/)
+
+<!--
+
 ### Preventing Cypher Injection
 
 Always use `params` with queries to protect yourself from Cypher injection. It also allows the server to cache execution paths, which will lead to better performance.
@@ -39,3 +43,5 @@ See https://github.com/neo4jrb/neo4jrb-paperclip
 
 The neo4j gem uses the neo4j-core gem, see https://github.com/andreasronge/neo4j-core
 See https://github.com/neo4jrb/neo4j-core/tree/3.0
+
+-->
