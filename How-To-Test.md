@@ -1,3 +1,7 @@
+This documentation has been moved to [readthedocs](http://neo4jrb.readthedocs.io/)
+
+<!--
+
 ### Testing
 
 Install a Neo4j test server
@@ -62,3 +66,5 @@ If you are using RSpec you can perform tests in a transaction as you would using
         tx.mark_failed
       end
     end
+
+-->
