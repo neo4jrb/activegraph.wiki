@@ -12,7 +12,6 @@ h1. Modern: Neo4jrb v3.0+
 * [[Inheritance|Neo4j.rb-v3-Inheritance]]
 * [[Transaction|Transaction]]
 * "Core: Nodes & Rels":http://github.com/andreasronge/neo4j-core/wiki
-* [[Additional Info|Neo4j.rb-v3-Tips-and-Related-Gems]]
 
 h1. OLD DOCS: Neo4jrb v2.3
 
