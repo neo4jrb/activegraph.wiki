@@ -1,3 +1,7 @@
+This documentation has been moved to [readthedocs](http://neo4jrb.readthedocs.io/)
+
+<!--
+
 # Migrations
 
 Migrations are an easy way to make database-wide changes. Unlike ActiveRecord, Neo4j.rb does not (yet?) keep track of migrations to run during a new deployment; rather, it offers a process for performing one-time or scheduled tasks as needed.
@@ -62,3 +66,5 @@ relationships:
 Use `add` keys when importing data that does not a `_classname` set, use `overwrite` when you want to change all matching relationship `_classnames`. `type` is required, `from` and `to` are not but are encouraged. Your database will thank you!
 
 To perform a dry run, use `rake neo4j:migrate[add_classnames,test]` and it will show you the Cypher that would be used to add make the changes based on your migration file. When you're ready, `rake neo4j:migrate[add_classnames]` to perform the migration.
+
+-->
