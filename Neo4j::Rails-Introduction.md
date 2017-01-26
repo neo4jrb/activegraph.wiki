@@ -29,7 +29,7 @@ Example of creating a Neo4j Application from scratch:
 
 ```
  gem install rails
- rails new myapp -m http://andreasronge.github.com/neo4j/rails.rb -O
+ rails new myapp -m http://neo4jrb.github.com/neo4j/rails.rb -O
  cd myapp
  bundle
  rails generate scaffold User name:string email:string
