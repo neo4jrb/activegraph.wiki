@@ -1,3 +1,5 @@
+*WARNING:* Much of the information in this wiki is out of day.  We are in the process of moving things to "readthedocs":http://neo4jrb.readthedocs.io
+
 ## Important!
 
 See [https://github.com/neo4jrb/neo4j/wiki/Neo4j.rb-v4-Introduction](https://github.com/neo4jrb/neo4j/wiki/Neo4j.rb-v4-Introduction) if you are using the master branch from this repo. It contains information about changes to the API.
